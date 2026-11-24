@@ -141,7 +141,7 @@ export default function PageOAuthConsent({
           </p>
           <Checkbox
             checked={isWriteGranted}
-            onCheckedChange={setIsWriteGranted}
+            onCheckedChange={(checked) => setIsWriteGranted(checked === true)}
             disabled={isSubmitting}
           >
             {getScopeLabel(MCP_SCOPES.write)}
