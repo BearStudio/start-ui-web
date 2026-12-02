@@ -12,12 +12,11 @@ import { Spinner } from '@/components/ui/spinner';
 
 import { authClient } from '@/features/auth/client';
 import {
-  getGrantedOAuthScopes,
   isInvalidOAuthQueryError,
-  isOptionalOAuthScope,
   OAUTH_SCOPES_I18N_KEYS,
 } from '@/features/auth/oauth';
 import { getOAuthConsent } from '@/features/auth/oauth-consent';
+import { MCP_SCOPES } from '@/server/mcp/config';
 
 const oauthConsentQueryOptions = (oauthQuery: string) =>
   queryOptions({
@@ -36,19 +35,17 @@ export default function PageOAuthConsent({
 
   const consent = useQuery(oauthConsentQueryOptions(oauthQuery));
 
-  // Optional scopes (write access) are unchecked by default
-  const [checkedOptionalScopes, setCheckedOptionalScopes] = useState<
-    ReadonlySet<string>
-  >(() => new Set());
+  const [isWriteGranted, setIsWriteGranted] = useState(false);
 
-  const toggleOptionalScope = (scope: string, checked: boolean) => {
-    setCheckedOptionalScopes((prev) => {
-      const next = new Set(prev);
-      if (checked) next.add(scope);
-      else next.delete(scope);
-      return next;
-    });
-  };
+  // MCP clients request write access on top of read access: the user chooses
+  // whether to grant it or to keep the client read-only. A client requesting
+  // write without read gets it like any other scope, or it would get nothing
+  const scopes = consent.data?.isValid ? consent.data.scopes : [];
+  const isWriteOptional =
+    scopes.includes(MCP_SCOPES.write) && scopes.includes(MCP_SCOPES.read);
+  const requiredScopes = isWriteOptional
+    ? scopes.filter((scope) => scope !== MCP_SCOPES.write)
+    : scopes;
 
   const getScopeLabel = (scope: string) =>
     scope in OAUTH_SCOPES_I18N_KEYS
@@ -61,16 +58,12 @@ export default function PageOAuthConsent({
     mutationFn: async (accept: boolean) => {
       // The signed query of the page is sent by the oauthProviderClient plugin
       // and the response redirects back to the client. Only the granted
-      // scopes are sent: unchecked optional scopes are left out
+      // scopes are sent (Better Auth rejects a scope that was not requested)
       const { error } = await authClient.oauth2.consent({
         accept,
-        scope:
-          accept && consent.data?.isValid
-            ? getGrantedOAuthScopes(
-                consent.data.scopes,
-                checkedOptionalScopes
-              ).join(' ')
-            : undefined,
+        scope: accept
+          ? (isWriteGranted ? scopes : requiredScopes).join(' ')
+          : undefined,
       });
       if (error) throw new Error(error.message, { cause: error });
     },
@@ -102,9 +95,7 @@ export default function PageOAuthConsent({
     );
   }
 
-  const { client, redirectHost, scopes } = consent.data;
-  const requiredScopes = scopes.filter((scope) => !isOptionalOAuthScope(scope));
-  const optionalScopes = scopes.filter(isOptionalOAuthScope);
+  const { client, redirectHost } = consent.data;
   const isSubmitting = submit.isPending || submit.isSuccess;
 
   return (
@@ -143,26 +134,18 @@ export default function PageOAuthConsent({
         </ul>
       )}
 
-      {optionalScopes.length > 0 && (
+      {isWriteOptional && (
         <div className="flex flex-col gap-2">
           <p className="text-sm text-muted-foreground">
             {t('auth:pageOAuthConsent.optionalScopes', { client: client.name })}
           </p>
-          <ul className="flex flex-col gap-2">
-            {optionalScopes.map((scope) => (
-              <li key={scope}>
-                <Checkbox
-                  checked={checkedOptionalScopes.has(scope)}
-                  onCheckedChange={(checked) =>
-                    toggleOptionalScope(scope, checked)
-                  }
-                  disabled={isSubmitting}
-                >
-                  {getScopeLabel(scope)}
-                </Checkbox>
-              </li>
-            ))}
-          </ul>
+          <Checkbox
+            checked={isWriteGranted}
+            onCheckedChange={setIsWriteGranted}
+            disabled={isSubmitting}
+          >
+            {getScopeLabel(MCP_SCOPES.write)}
+          </Checkbox>
         </div>
       )}
 
