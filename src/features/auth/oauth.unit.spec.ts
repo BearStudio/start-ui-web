@@ -3,6 +3,7 @@ import { makeSignature } from 'better-auth/crypto';
 import { describe, expect, it } from 'vitest';
 
 import {
+  getGrantedOAuthScopes,
   getSignedOAuthQuery,
   isInvalidOAuthQueryError,
   isOAuthFlowSearch,
@@ -121,5 +122,29 @@ describe('isOAuthFlowSearch', () => {
   it('ignores regular login searches', () => {
     expect(isOAuthFlowSearch({ redirect: '/manager' })).toBe(false);
     expect(isOAuthFlowSearch({ email: 'a@b.c', oauthQuery: '' })).toBe(false);
+  });
+});
+
+describe('getGrantedOAuthScopes', () => {
+  const requested = ['openid', 'offline_access', 'mcp:read', 'mcp:write'];
+
+  it('leaves out unchecked optional scopes', () => {
+    expect(getGrantedOAuthScopes(requested, new Set())).toEqual([
+      'openid',
+      'offline_access',
+      'mcp:read',
+    ]);
+  });
+
+  it('keeps checked optional scopes', () => {
+    expect(getGrantedOAuthScopes(requested, new Set(['mcp:write']))).toEqual(
+      requested
+    );
+  });
+
+  it('never grants a scope that was not requested', () => {
+    expect(
+      getGrantedOAuthScopes(['openid', 'mcp:read'], new Set(['mcp:write']))
+    ).toEqual(['openid', 'mcp:read']);
   });
 });

@@ -47,3 +47,26 @@ export const OAUTH_SCOPES_I18N_KEYS = {
   'mcp:read': 'mcpRead',
   'mcp:write': 'mcpWrite',
 } as const;
+
+/**
+ * Scopes the user may leave out on the consent page (unchecked by default):
+ * MCP clients always request write access, the user chooses whether to grant
+ * it or to keep the client read-only.
+ */
+export const OAUTH_OPTIONAL_SCOPES: readonly string[] = ['mcp:write'];
+
+export const isOptionalOAuthScope = (scope: string) =>
+  OAUTH_OPTIONAL_SCOPES.includes(scope);
+
+/**
+ * Scopes granted on consent: every requested scope except the optional ones
+ * the user did not check. Better Auth rejects any scope that was not
+ * originally requested.
+ */
+export const getGrantedOAuthScopes = (
+  requestedScopes: readonly string[],
+  checkedOptionalScopes: ReadonlySet<string>
+) =>
+  requestedScopes.filter(
+    (scope) => !isOptionalOAuthScope(scope) || checkedOptionalScopes.has(scope)
+  );
