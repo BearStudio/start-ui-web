@@ -79,6 +79,10 @@ const handleAuthenticatedRequest = createMcpProtectedRequestHandler(
     jwksUrl: `${authBaseUrl}/jwks`,
     jwtVerifyOptions: { typ: 'at+jwt', requiredClaims: ['azp'] },
     requiredScopes: [MCP_SCOPES.read],
+    // MCP clients request the scopes named in the 401 challenge (MCP spec,
+    // scope selection). It defaults to `requiredScopes`: without this, they
+    // would only ask for `mcp:read` and every write tool would be refused
+    challengeScopes: [MCP_SCOPES.read, MCP_SCOPES.write],
     // Any MCP scope grants access to the endpoint, each tool then checks its
     // own scope (see src/server/orpc.ts)
     isScopeSatisfied: (requiredScope, grantedScopes) =>
