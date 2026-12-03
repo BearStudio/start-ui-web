@@ -22,6 +22,7 @@ vi.mock('@tanstack/react-start/server', () => ({
 
 vi.mock('@/env/client', () => ({
   envClient: {
+    VITE_BASE_URL: 'http://localhost:3000',
     VITE_IS_DEMO: false,
   },
 }));
@@ -30,6 +31,7 @@ vi.mock('@/env/server', () => ({
   envServer: {
     LOGGER_LEVEL: 'error',
     LOGGER_PRETTY: false,
+    MCP_ENABLED: true,
   },
 }));
 

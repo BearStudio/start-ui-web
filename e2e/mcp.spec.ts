@@ -15,7 +15,9 @@ test.describe('MCP server', () => {
     expect(challenge).toContain(
       '/.well-known/oauth-protected-resource/api/mcp'
     );
-    expect(challenge).toContain('scope="mcp:read"');
+    // Both scopes are requested, the user chooses on the consent page whether
+    // to grant write access
+    expect(challenge).toContain('scope="mcp:read mcp:write"');
   });
 
   test('Rejects invalid access tokens', async ({ request }) => {
