@@ -7,7 +7,6 @@ import {
   ScrollAreaViewport,
 } from '@ui-sdk/react/scroll-area';
 import type * as React from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/tailwind/utils';
 
@@ -25,10 +24,8 @@ function ScrollArea({
     className?: string;
     children?: React.ReactNode;
   }) {
-  const { i18n } = useTranslation();
   return (
     <ScrollAreaPrimitive
-      dir={i18n.dir()}
       type={type}
       className={cn('relative', className)}
       {...props}
