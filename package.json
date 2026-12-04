@@ -154,6 +154,7 @@
     "oxc-transform-react": "0.158.0",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
+    "oxlint-plugin-node-security": "6.3.3",
     "playwright": "1.65.1",
     "prisma": "7.10.1",
     "resize-observer-polyfill": "1.5.1",
