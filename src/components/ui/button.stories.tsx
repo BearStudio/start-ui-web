@@ -1,5 +1,6 @@
 import type { Meta } from '@storybook/tanstack-react';
 import { MailIcon } from 'lucide-react';
+import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 
@@ -157,6 +158,26 @@ export const Loading = () => {
           Button
         </Button>
       </div>
+    </div>
+  );
+};
+
+export const Pending = () => {
+  const [loading, setLoading] = useState(false);
+  const wait = (ms: number) =>
+    new Promise((resolve) => setTimeout(resolve, ms));
+  return (
+    <div className="flex gap-4">
+      <Button onClick={() => wait(2000)}>Async onClick</Button>
+      <Button
+        loading={loading}
+        onClick={() => {
+          setLoading(true);
+          setTimeout(() => setLoading(false), 2000);
+        }}
+      >
+        Loading prop
+      </Button>
     </div>
   );
 };

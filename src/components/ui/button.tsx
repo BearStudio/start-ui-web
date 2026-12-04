@@ -68,6 +68,7 @@ function Button({
   variant,
   size,
   disabled,
+  focusableWhenDisabled,
   loading,
   ...props
 }: ButtonProps) {
@@ -75,16 +76,23 @@ function Button({
     <ButtonPrimitive
       className={cn(buttonVariants({ variant, size, className }))}
       disabled={loading || disabled}
+      // Keep focus on the button while it loads, like ui-sdk's own pending state
+      focusableWhenDisabled={loading || focusableWhenDisabled}
+      aria-busy={loading || undefined}
       {...props}
     >
-      {!!loading && (
-        <span className="absolute inset-0 flex items-center justify-center">
-          <Spinner />
-        </span>
-      )}
+      {/* One spinner for both `loading` and ui-sdk's pending state (an async `onClick`) */}
       <span
         className={cn(
-          'flex min-w-0 flex-1 items-center justify-center',
+          'absolute inset-0 hidden items-center justify-center in-data-pending:flex',
+          loading && 'flex'
+        )}
+      >
+        <Spinner />
+      </span>
+      <span
+        className={cn(
+          'flex min-w-0 flex-1 items-center justify-center in-data-pending:opacity-0',
           loading && 'opacity-0'
         )}
       >
