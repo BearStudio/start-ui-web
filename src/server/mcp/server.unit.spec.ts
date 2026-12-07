@@ -74,11 +74,11 @@ const getErrorCode = (result: Awaited<ReturnType<Client['callTool']>>) => {
   return JSON.parse(content?.text ?? '').code;
 };
 
-afterEach(async () => {
-  await Promise.all(clients.splice(0).map((client) => client.close()));
-});
-
 describe('MCP server', () => {
+  afterEach(async () => {
+    await Promise.all(clients.splice(0).map((client) => client.close()));
+  });
+
   it('should only expose the procedures that opted in with mcp.tool()', async () => {
     const client = await connect([MCP_SCOPES.read]);
 

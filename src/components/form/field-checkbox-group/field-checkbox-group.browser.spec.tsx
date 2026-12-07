@@ -1,4 +1,5 @@
-import { expect, test, vi } from 'vitest';
+import type { FieldValues, SubmitHandler } from 'react-hook-form';
+import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
 import {
@@ -18,250 +19,251 @@ const options = [
   { value: 'jemibear', label: 'Mae Jemibear', disabled: true },
 ];
 
-test('should toggle checkbox on click', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
+describe('FieldCheckboxGroup', () => {
+  it('should toggle checkbox on click', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
 
-  await render(
-    <FormMocked
-      schema={z.object({ bears: z.array(z.string()) })}
-      useFormOptions={{ defaultValues: { bears: [] } }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="checkbox-group"
-            control={form.control}
-            name="bears"
-            options={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
+    await render(
+      <FormMocked
+        schema={z.object({ bears: z.array(z.string()) })}
+        useFormOptions={{ defaultValues: { bears: [] } }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="checkbox-group"
+              control={form.control}
+              name="bears"
+              options={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
 
-  const checkbox = page.getByRole('checkbox', { name: 'Buzz Pawdrin' });
-  await expect.element(checkbox).not.toBeChecked();
+    const checkbox = page.getByRole('checkbox', { name: 'Buzz Pawdrin' });
+    await expect.element(checkbox).not.toBeChecked();
 
-  await user.click(checkbox);
-  await expect.element(checkbox).toBeChecked();
+    await user.click(checkbox);
+    await expect.element(checkbox).toBeChecked();
 
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({ bears: ['pawdrin'] });
-});
-
-test('should toggle checkbox on label click', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
-
-  await render(
-    <FormMocked
-      schema={z.object({ bears: z.array(z.string()) })}
-      useFormOptions={{ defaultValues: { bears: [] } }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="checkbox-group"
-            control={form.control}
-            name="bears"
-            options={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
-
-  const checkbox = page.getByRole('checkbox', { name: 'Buzz Pawdrin' });
-  const label = page.getByText('Buzz Pawdrin');
-
-  await expect.element(checkbox).not.toBeChecked();
-  await user.click(label);
-  await expect.element(checkbox).toBeChecked();
-
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({ bears: ['pawdrin'] });
-});
-
-test('should allow selecting multiple checkboxes', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
-
-  await render(
-    <FormMocked
-      schema={z.object({ bears: z.array(z.string()) })}
-      useFormOptions={{ defaultValues: { bears: [] } }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="checkbox-group"
-            control={form.control}
-            name="bears"
-            options={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
-
-  const cb1 = page.getByRole('checkbox', { name: 'Bearstrong' });
-  const cb2 = page.getByRole('checkbox', { name: 'Buzz Pawdrin' });
-
-  await user.click(cb1);
-  await user.click(cb2);
-
-  await expect.element(cb1).toBeChecked();
-  await expect.element(cb2).toBeChecked();
-
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({
-    bears: ['bearstrong', 'pawdrin'],
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({ bears: ['pawdrin'] });
   });
-});
 
-test('keyboard interaction: toggle with space', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
+  it('should toggle checkbox on label click', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
 
-  await render(
-    <FormMocked
-      schema={z.object({ bears: z.array(z.string()) })}
-      useFormOptions={{ defaultValues: { bears: [] } }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="checkbox-group"
-            control={form.control}
-            name="bears"
-            options={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
+    await render(
+      <FormMocked
+        schema={z.object({ bears: z.array(z.string()) })}
+        useFormOptions={{ defaultValues: { bears: [] } }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="checkbox-group"
+              control={form.control}
+              name="bears"
+              options={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
 
-  const cb1 = page.getByRole('checkbox', { name: 'Bearstrong' });
+    const checkbox = page.getByRole('checkbox', { name: 'Buzz Pawdrin' });
+    const label = page.getByText('Buzz Pawdrin');
 
-  await user.tab();
-  await expect.element(cb1).toHaveFocus();
+    await expect.element(checkbox).not.toBeChecked();
+    await user.click(label);
+    await expect.element(checkbox).toBeChecked();
 
-  await user.keyboard(' ');
-  await expect.element(cb1).toBeChecked();
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({ bears: ['pawdrin'] });
+  });
 
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({ bears: ['bearstrong'] });
-});
+  it('should allow selecting multiple checkboxes', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
 
-test('default values', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
+    await render(
+      <FormMocked
+        schema={z.object({ bears: z.array(z.string()) })}
+        useFormOptions={{ defaultValues: { bears: [] } }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="checkbox-group"
+              control={form.control}
+              name="bears"
+              options={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
 
-  await render(
-    <FormMocked
-      schema={z.object({ bears: z.array(z.string()) })}
-      useFormOptions={{
-        defaultValues: { bears: ['grizzlyrin'] },
-      }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="checkbox-group"
-            control={form.control}
-            name="bears"
-            options={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
+    const cb1 = page.getByRole('checkbox', { name: 'Bearstrong' });
+    const cb2 = page.getByRole('checkbox', { name: 'Buzz Pawdrin' });
 
-  const cb = page.getByRole('checkbox', { name: 'Yuri Grizzlyrin' });
-  await expect.element(cb).toBeChecked();
+    await user.click(cb1);
+    await user.click(cb2);
 
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({ bears: ['grizzlyrin'] });
-});
+    await expect.element(cb1).toBeChecked();
+    await expect.element(cb2).toBeChecked();
 
-test('disabled group', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({
+      bears: ['bearstrong', 'pawdrin'],
+    });
+  });
 
-  await render(
-    <FormMocked
-      schema={z.object({ bears: z.array(z.string()) })}
-      useFormOptions={{
-        defaultValues: { bears: ['pawdrin'] },
-      }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="checkbox-group"
-            control={form.control}
-            name="bears"
-            disabled
-            options={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
+  it('keyboard interaction: toggle with space', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
 
-  const cb = page.getByRole('checkbox', { name: 'Buzz Pawdrin' });
-  await expect.element(cb).toBeDisabled();
+    await render(
+      <FormMocked
+        schema={z.object({ bears: z.array(z.string()) })}
+        useFormOptions={{ defaultValues: { bears: [] } }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="checkbox-group"
+              control={form.control}
+              name="bears"
+              options={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
 
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({ bears: undefined });
-});
+    const cb1 = page.getByRole('checkbox', { name: 'Bearstrong' });
 
-test('disabled option', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
+    await user.tab();
+    await expect.element(cb1).toHaveFocus();
 
-  await render(
-    <FormMocked
-      schema={z.object({ bears: z.array(z.string()) })}
-      useFormOptions={{ defaultValues: { bears: [] } }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="checkbox-group"
-            control={form.control}
-            name="bears"
-            options={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
+    await user.keyboard(' ');
+    await expect.element(cb1).toBeChecked();
 
-  const disabledCb = page.getByRole('checkbox', { name: 'Mae Jemibear' });
-  await expect.element(disabledCb).toBeDisabled();
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({ bears: ['bearstrong'] });
+  });
 
-  try {
-    await user.click(disabledCb, { timeout: FAILED_CLICK_TIMEOUT_MS });
-  } catch {
-    expect(disabledCb).not.toBeChecked();
-  }
+  it('default values', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
 
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({ bears: [] });
+    await render(
+      <FormMocked
+        schema={z.object({ bears: z.array(z.string()) })}
+        useFormOptions={{
+          defaultValues: { bears: ['grizzlyrin'] },
+        }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="checkbox-group"
+              control={form.control}
+              name="bears"
+              options={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
+
+    const cb = page.getByRole('checkbox', { name: 'Yuri Grizzlyrin' });
+    await expect.element(cb).toBeChecked();
+
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({ bears: ['grizzlyrin'] });
+  });
+
+  it('disabled group', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
+
+    await render(
+      <FormMocked
+        schema={z.object({ bears: z.array(z.string()) })}
+        useFormOptions={{
+          defaultValues: { bears: ['pawdrin'] },
+        }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="checkbox-group"
+              control={form.control}
+              name="bears"
+              disabled
+              options={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
+
+    const cb = page.getByRole('checkbox', { name: 'Buzz Pawdrin' });
+    await expect.element(cb).toBeDisabled();
+
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({ bears: undefined });
+  });
+
+  it('disabled option', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
+
+    await render(
+      <FormMocked
+        schema={z.object({ bears: z.array(z.string()) })}
+        useFormOptions={{ defaultValues: { bears: [] } }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="checkbox-group"
+              control={form.control}
+              name="bears"
+              options={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
+
+    const disabledCb = page.getByRole('checkbox', { name: 'Mae Jemibear' });
+    await expect.element(disabledCb).toBeDisabled();
+
+    await expect(
+      user.click(disabledCb, { timeout: FAILED_CLICK_TIMEOUT_MS })
+    ).rejects.toThrow('Timeout');
+    await expect.element(disabledCb).not.toBeChecked();
+
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({ bears: [] });
+  });
 });

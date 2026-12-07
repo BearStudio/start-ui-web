@@ -29,7 +29,7 @@ const signQuery = async (entries: Record<string, string>) => {
 const signedSearch =
   '?client_id=abc&scope=openid+mcp%3Aread&exp=1&ba_iat=1000&ba_param=ba_iat&ba_param=ba_param&ba_param=client_id&ba_param=exp&ba_param=scope&sig=s%2Fig%3D';
 
-describe('getSignedOAuthQuery', () => {
+describe(getSignedOAuthQuery, () => {
   it('keeps every signed param', () => {
     const query = getSignedOAuthQuery(signedSearch);
     const params = new URLSearchParams(query);
@@ -66,10 +66,10 @@ describe('getSignedOAuthQuery', () => {
     const search = `?utm_source=newsletter&${signed}&redirect=%2Fmanager`;
 
     // The extra params break the signature of the raw query
-    expect(await verifyOAuthQueryParams(search, SECRET)).toBeFalsy();
-    expect(
-      await verifyOAuthQueryParams(getSignedOAuthQuery(search) ?? '', SECRET)
-    ).toBeTruthy();
+    await expect(verifyOAuthQueryParams(search, SECRET)).resolves.toBeFalsy();
+    await expect(
+      verifyOAuthQueryParams(getSignedOAuthQuery(search) ?? '', SECRET)
+    ).resolves.toBeTruthy();
   });
 
   it('keeps a signed query without signed param names invalid', () => {
@@ -84,7 +84,7 @@ describe('getSignedOAuthQuery', () => {
   });
 });
 
-describe('isInvalidOAuthQueryError', () => {
+describe(isInvalidOAuthQueryError, () => {
   it('detects the expired signed query error of the auth client', () => {
     expect(
       isInvalidOAuthQueryError({
@@ -111,7 +111,7 @@ describe('isInvalidOAuthQueryError', () => {
   });
 });
 
-describe('isOAuthFlowSearch', () => {
+describe(isOAuthFlowSearch, () => {
   it('detects the signed query on the login page', () => {
     expect(isOAuthFlowSearch({ client_id: 'abc', sig: 'xyz' })).toBeTruthy();
   });

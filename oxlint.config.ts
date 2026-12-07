@@ -11,15 +11,10 @@ import vitest from 'ultracite/oxlint/vitest';
 
 // Preset rules the codebase breaks today. Fixed in a separate PR.
 const failingRules = {
-  'anti-slop/no-module-mocking': 'off',
-  'landmines-testing/no-test-doubles': 'off',
-  'landmines-testing/no-unsignaled-poll': 'off',
-  'vitest/no-conditional-expect': 'off',
-  'vitest/prefer-describe-function-title': 'off',
-  'vitest/prefer-expect-resolves': 'off',
   'vitest/prefer-import-in-mock': 'off',
   'vitest/require-mock-type-parameters': 'off',
-  'vitest/require-top-level-describe': 'off',
+  'anti-slop/no-module-mocking': 'off',
+  'landmines-testing/no-test-doubles': 'off',
 } as const;
 
 export default defineConfig({
