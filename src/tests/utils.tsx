@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
-import { userEvent } from 'vitest/browser';
 import { ComponentRenderOptions, render } from 'vitest-browser-react';
+import { userEvent } from 'vitest/browser';
 
 import { Providers } from '@/providers';
 

@@ -58,7 +58,9 @@
     "db:init": "pnpm db:push && pnpm db:seed",
     "db:push": "dotenv -- prisma db push && pnpm gen:prisma",
     "db:ui": "dotenv -- prisma studio",
-    "db:seed": "dotenv -- cross-env node ./run-jiti ./prisma/seed/index.ts"
+    "db:seed": "dotenv -- cross-env node ./run-jiti ./prisma/seed/index.ts",
+    "check": "ultracite check",
+    "fix": "ultracite fix"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
@@ -125,6 +127,7 @@
   },
   "devDependencies": {
     "@faker-js/faker": "10.6.0",
+    "@interfere/landmines": "0.1.1",
     "@modelcontextprotocol/client": "2.4.0",
     "@playwright/test": "1.65.1",
     "@react-email/ui": "6.11.16",
@@ -145,8 +148,6 @@
     "@vueless/storybook-dark-mode": "10.0.8",
     "cross-env": "10.1.0",
     "dotenv-cli": "11.1.0",
-    "eslint-plugin-simple-import-sort": "12.1.1",
-    "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-storybook": "10.6.9",
     "jiti": "2.7.0",
     "lefthook": "2.2.4",
@@ -160,6 +161,7 @@
     "storybook": "10.6.9",
     "tsrs": "0.25.0-ts7.1.0-beta",
     "typescript": "7.0.2",
+    "ultracite": "8.3.2",
     "vite": "8.4.0",
     "vitest": "5.1.2",
     "vitest-browser-react": "2.3.0"

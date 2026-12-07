@@ -5,7 +5,6 @@ import { render, toPlainText } from 'react-email';
 import { envClient } from '@/env/client';
 import { envServer } from '@/env/server';
 
-// eslint-disable-next-line sonarjs/no-clear-text-protocols
 const transport = nodemailer.createTransport(envServer.EMAIL_SERVER);
 
 export const sendEmail = async ({

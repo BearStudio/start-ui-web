@@ -4,7 +4,7 @@ After making changes, run `pnpm lint` and fix all errors.
 
 ## Design system
 
-UI must use the design system in `src/components/ui` and the theme in `src/styles/app.css`. [`@shadcn/lint`](https://github.com/shadcn-ui/lint) enforces it through the `shadcn/*` rules in `.oxlintrc.json`:
+UI must use the design system in `src/components/ui` and the theme in `src/styles/app.css`. [`@shadcn/lint`](https://github.com/shadcn-ui/lint) enforces it through the `shadcn/*` rules in `oxlint.config.ts`:
 
 - Do not restyle design-system components with `className`. Use their variants and sizes. Only layout classes (margin, width, position, flex placement…) are allowed.
 - Use theme tokens and scale values, not arbitrary values such as `p-[13px]` or raw colors such as `bg-[#333]`.

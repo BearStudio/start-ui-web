@@ -53,7 +53,6 @@ export const DemoModeDrawer = () => {
           <p className="text-sm text-muted-foreground">
             You can also check the{' '}
             <a
-              // eslint-disable-next-line sonarjs/no-clear-text-protocols
               href="http://web.start-ui.com"
               className="text-foreground underline underline-offset-4"
               target="_blank"
