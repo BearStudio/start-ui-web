@@ -24,7 +24,6 @@ const failingRules = {
   'anti-slop/require-safety-comment-for-type-assertion': 'off',
   'arrow-body-style': 'off',
   complexity: 'off',
-  curly: 'off',
   'func-style': 'off',
   'import/consistent-type-specifier-style': 'off',
   'import/first': 'off',
@@ -131,6 +130,7 @@ export default defineConfig({
     'eslint-plugin-storybook',
   ],
   rules: {
+    curly: 'off',
     '@tanstack/query/exhaustive-deps': 'error',
     '@tanstack/query/no-rest-destructuring': 'warn',
     '@tanstack/query/stable-query-client': 'error',
