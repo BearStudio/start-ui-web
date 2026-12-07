@@ -12,7 +12,6 @@ import vitest from 'ultracite/oxlint/vitest';
 // Preset rules the codebase breaks today. Fixed in a separate PR.
 const failingRules = {
   'anti-slop/no-module-mocking': 'off',
-  'import/no-cycle': 'off',
   'landmines-testing/no-test-doubles': 'off',
   'landmines-testing/no-unsignaled-poll': 'off',
   'vitest/no-conditional-expect': 'off',
