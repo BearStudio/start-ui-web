@@ -1,6 +1,7 @@
 import { call } from '@orpc/server';
 import { describe, expect, it, vi } from 'vitest';
 
+import type { Auth } from '@/server/auth';
 import { Prisma } from '@/server/db/generated/client';
 import {
   mockDb,
@@ -13,9 +14,9 @@ import userRouter from '@/server/routers/user';
 
 const { mockRemoveUser, mockRevokeUserSessions, mockRevokeUserSession } =
   vi.hoisted(() => ({
-    mockRemoveUser: vi.fn(),
-    mockRevokeUserSessions: vi.fn(),
-    mockRevokeUserSession: vi.fn(),
+    mockRemoveUser: vi.fn<Auth['api']['removeUser']>(),
+    mockRevokeUserSessions: vi.fn<Auth['api']['revokeUserSessions']>(),
+    mockRevokeUserSession: vi.fn<Auth['api']['revokeUserSession']>(),
   }));
 
 vi.mock('@/server/auth', () => ({
@@ -23,10 +24,9 @@ vi.mock('@/server/auth', () => ({
     api: {
       getSession: (...args: unknown[]) => mockGetSession(...args),
       userHasPermission: (...args: unknown[]) => mockUserHasPermission(...args),
-      removeUser: (...args: unknown[]) => mockRemoveUser(...args),
-      revokeUserSessions: (...args: unknown[]) =>
-        mockRevokeUserSessions(...args),
-      revokeUserSession: (...args: unknown[]) => mockRevokeUserSession(...args),
+      removeUser: mockRemoveUser,
+      revokeUserSessions: mockRevokeUserSessions,
+      revokeUserSession: mockRevokeUserSession,
     },
   },
 }));

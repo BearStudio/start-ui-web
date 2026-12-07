@@ -9,14 +9,6 @@ import storybook from 'ultracite/oxlint/storybook';
 import tanstack from 'ultracite/oxlint/tanstack';
 import vitest from 'ultracite/oxlint/vitest';
 
-// Preset rules the codebase breaks today. Fixed in a separate PR.
-const failingRules = {
-  'vitest/prefer-import-in-mock': 'off',
-  'vitest/require-mock-type-parameters': 'off',
-  'anti-slop/no-module-mocking': 'off',
-  'landmines-testing/no-test-doubles': 'off',
-} as const;
-
 export default defineConfig({
   env: core.env,
   extends: [
@@ -117,7 +109,7 @@ export default defineConfig({
       rules: { 'vitest/consistent-test-filename': 'off' },
     },
     {
-      // shadcn/ui primitives keep their upstream markup
+      // shadcn/ui primitives keep their upstream markup and code
       files: ['src/components/ui/**', 'src/components/upload/**'],
       rules: {
         'jsx-a11y/label-has-associated-control': 'off',
@@ -138,9 +130,26 @@ export default defineConfig({
       rules: { 'react/iframe-missing-sandbox': 'off' },
     },
     {
-      files: ['**/*'],
+      // Server unit tests replace Prisma and Better Auth with partial mocks,
+      // which typed `vi.mock(import(...))` factories reject
+      files: ['src/server/**/*.unit.spec.ts'],
       plugins: ['vitest'],
-      rules: failingRules,
+      rules: {
+        'anti-slop/no-module-mocking': 'off',
+        'landmines-testing/no-test-doubles': 'off',
+        'vitest/prefer-import-in-mock': 'off',
+      },
+    },
+    {
+      // Mocks shared by the server unit tests
+      files: [
+        'src/server/routers/test-setup.ts',
+        'src/server/routers/test-utils.ts',
+      ],
+      rules: {
+        'anti-slop/no-module-mocking': 'off',
+        'landmines-testing/no-test-doubles': 'off',
+      },
     },
   ],
 });

@@ -7,8 +7,10 @@ import {
   mockUserHasPermission,
 } from '@/server/routers/test-utils';
 
-vi.mock('@/env/client', () => ({
+vi.mock(import('@/env/client'), () => ({
   envClient: {
+    VITE_BASE_URL: 'http://localhost:3000',
+    VITE_S3_BUCKET_PUBLIC_URL: 'http://localhost:9000/bucket',
     VITE_ENV_NAME: 'TEST',
     VITE_ENV_COLOR: 'blue',
     VITE_ENV_EMOJI: undefined,
