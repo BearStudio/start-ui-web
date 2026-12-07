@@ -1,12 +1,13 @@
-import { Button as ButtonPrimitive } from '@base-ui/react/button';
+import { Button as ButtonPrimitive } from '@ui-sdk/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
+import type * as React from 'react';
 
 import { cn } from '@/lib/tailwind/utils';
 
 import { Spinner } from '@/components/ui/spinner';
 
 const buttonVariants = cva(
-  "group/button relative inline-flex w-fit max-w-full min-w-0 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-40 disabled:grayscale aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-40 data-disabled:grayscale dark:disabled:opacity-20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:data-disabled:opacity-20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>span]:gap-2",
+  "group/button relative inline-flex w-fit max-w-full min-w-0 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-40 disabled:grayscale aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-40 data-disabled:grayscale dark:disabled:opacity-20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:data-disabled:opacity-20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>span]:gap-2",
   {
     variants: {
       variant: {
@@ -51,8 +52,13 @@ const buttonVariants = cva(
   }
 );
 
-type ButtonProps = ButtonPrimitive.Props &
+type ButtonProps = Omit<
+  React.ComponentProps<typeof ButtonPrimitive>,
+  'className' | 'children'
+> &
   VariantProps<typeof buttonVariants> & {
+    className?: string;
+    children?: React.ReactNode;
     loading?: boolean;
   };
 
@@ -62,24 +68,31 @@ function Button({
   variant,
   size,
   disabled,
+  focusableWhenDisabled,
   loading,
   ...props
 }: ButtonProps) {
   return (
     <ButtonPrimitive
-      data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       disabled={loading || disabled}
+      // Keep focus on the button while it loads, like ui-sdk's own pending state
+      focusableWhenDisabled={loading || focusableWhenDisabled}
+      aria-busy={loading || undefined}
       {...props}
     >
-      {!!loading && (
-        <span className="absolute inset-0 flex items-center justify-center">
-          <Spinner />
-        </span>
-      )}
+      {/* One spinner for both `loading` and ui-sdk's pending state (an async `onClick`) */}
       <span
         className={cn(
-          'flex min-w-0 flex-1 items-center justify-center',
+          'absolute inset-0 hidden items-center justify-center in-data-pending:flex',
+          loading && 'flex'
+        )}
+      >
+        <Spinner />
+      </span>
+      <span
+        className={cn(
+          'flex min-w-0 flex-1 items-center justify-center in-data-pending:opacity-0',
           loading && 'opacity-0'
         )}
       >

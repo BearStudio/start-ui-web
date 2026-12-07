@@ -62,7 +62,6 @@ export const PageErrorButtonBack = () => {
         window.history.back();
       }}
       render={<a href="/" />}
-      nativeButton={false}
     >
       <Undo2Icon className="opacity-60" />
       {t('components:pageError.goBack')}
@@ -72,7 +71,7 @@ export const PageErrorButtonBack = () => {
 export const PageErrorButtonHome = () => {
   const { t } = useTranslation(['components']);
   return (
-    <Button variant="link-muted" render={<a href="/" />} nativeButton={false}>
+    <Button variant="link-muted" render={<a href="/" />}>
       <HomeIcon className="opacity-60" />
       {t('components:pageError.goHome')}
     </Button>
