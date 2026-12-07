@@ -35,27 +35,28 @@ const ChevronWrapper = ({ orientation }: ChevronProps) =>
  */
 export function Calendar({
   className,
-  showOutsideDays = true, // by default, we want outside days
+  showOutsideDays = true,
   ...props
 }: DayPickerProps) {
   const { i18n } = useTranslation();
 
   const locale = REACT_DAY_PICKER_LOCALE_MAP[i18n?.language] ?? enUS;
+  const classNames = props.classNames ?? {};
 
-  const _monthsClassName = cn('relative flex', props.classNames?.months);
+  const _monthsClassName = cn('relative flex', classNames.months);
   const _monthCaptionClassName = cn(
     'relative mx-10 flex h-8 items-center justify-center',
-    props.classNames?.month_caption
+    classNames.month_caption
   );
-  const _weekdaysClassName = cn('flex flex-row', props.classNames?.weekdays);
+  const _weekdaysClassName = cn('flex flex-row', classNames.weekdays);
   const _weekdayClassName = cn(
     'w-8 text-sm font-normal text-muted-foreground',
-    props.classNames?.weekday
+    classNames.weekday
   );
-  const _monthClassName = cn('w-full', props.classNames?.month);
+  const _monthClassName = cn('w-full', classNames.month);
   const _captionLabelClassName = cn(
     'flex items-center justify-center gap-1 truncate text-sm font-medium',
-    props.classNames?.caption_label
+    classNames.caption_label
   );
   const buttonNavClassName = buttonVariants({
     variant: 'secondary',
@@ -65,61 +66,58 @@ export function Calendar({
   const _buttonNextClassName = cn(
     buttonNavClassName,
     'right-0',
-    props.classNames?.button_next
+    classNames.button_next
   );
   const _buttonPreviousClassName = cn(
     buttonNavClassName,
     'left-0',
-    props.classNames?.button_previous
+    classNames.button_previous
   );
-  const _navClassName = cn('flex items-start', props.classNames?.nav);
-  const _monthGridClassName = cn('mx-auto mt-4', props.classNames?.month_grid);
-  const _weekClassName = cn(
-    'mt-2 flex w-max items-start',
-    props.classNames?.week
-  );
+  const _navClassName = cn('flex items-start', classNames.nav);
+  const _monthGridClassName = cn('mx-auto mt-4', classNames.month_grid);
+  const _weekClassName = cn('mt-2 flex w-max items-start', classNames.week);
   const _dayClassName = cn(
     'flex size-8 flex-1 items-center justify-center p-0 text-sm',
-    props.classNames?.day
+    classNames.day
   );
   const _dayButtonClassName = cn(
     buttonVariants({ variant: 'ghost' }),
     'size-8 rounded-md p-0 font-normal transition-none aria-selected:opacity-100',
-    props.classNames?.day_button
+    classNames.day_button
   );
   const buttonRangeClassName =
     'bg-accent [&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary [&>button]:hover:text-primary-foreground';
   const _rangeStartClassName = cn(
     buttonRangeClassName,
     'rounded-s-md',
-    props.classNames?.range_start
+    classNames.range_start
   );
   const _rangeEndClassName = cn(
     buttonRangeClassName,
     'rounded-e-md',
-    props.classNames?.range_end
+    classNames.range_end
   );
   const _rangeMiddleClassName = cn(
     'bg-accent text-foreground! [&>button]:bg-transparent [&>button]:text-foreground! [&>button]:hover:bg-transparent [&>button]:hover:text-foreground!',
-    props.classNames?.range_middle
+    classNames.range_middle
   );
   const _selectedClassName = cn(
     '[&>button]:bg-primary [&>button]:font-medium [&>button]:text-primary-foreground [&>button]:hover:bg-primary [&>button]:hover:text-primary-foreground',
-    props.classNames?.selected
+    classNames.selected
   );
   const _todayClassName = cn(
     '[&>button]:bg-accent [&>button]:text-accent-foreground',
-    props.classNames?.today
+    classNames.today
   );
   const _outsideClassName = cn(
     'text-muted-foreground opacity-80 aria-selected:bg-accent/50 aria-selected:text-muted-foreground aria-selected:opacity-30',
-    props.classNames?.outside
+    classNames.outside
   );
   const _disabledClassName = cn(
     'text-muted-foreground opacity-60',
-    props.classNames?.disabled
+    classNames.disabled
   );
-  const _hiddenClassName = cn('invisible flex-1', props.classNames?.hidden);
+  const _hiddenClassName = cn('invisible flex-1', classNames.hidden);
 
   return (
     <DayPicker
@@ -156,13 +154,13 @@ export function Calendar({
 
         dropdowns: cn(
           'flex flex-1 justify-between [&>span]:flex',
-          props.classNames?.dropdowns
+          classNames.dropdowns
         ),
         dropdown: cn(
           'absolute inset-0 m-0 w-full appearance-none border-none p-0 opacity-0',
-          props.classNames?.dropdown
+          classNames.dropdown
         ),
-        dropdown_root: cn('relative', props.classNames?.dropdown_root),
+        dropdown_root: cn('relative', classNames.dropdown_root),
       }}
       components={{
         Chevron: ChevronWrapper,

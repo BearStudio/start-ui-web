@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
 import type { ChangeEvent, ChangeEventHandler, ComponentProps } from 'react';
 import { useState } from 'react';
+import { doNothing } from 'remeda';
 
 import { parseStringToDate } from '@/lib/dayjs/parse-string-to-date';
 
@@ -38,16 +39,15 @@ export const useDatePickerInputManagement = (
     setInputValue(e.currentTarget.value);
     const date = dayjs(e.currentTarget.value, dateFormat);
     if (date.isValid()) {
-      const dateValue = date.startOf('day').toDate();
-      onChange(dateValue);
+      onChange(date.startOf('day').toDate());
     }
   };
 
-  const handleInputBlur = (inputValue: string) => {
-    const date = dayjs(parseStringToDate(inputValue));
+  const handleInputBlur = (blurredValue: string) => {
+    const date = dayjs(parseStringToDate(blurredValue));
 
     if (!date.isValid()) {
-      if (!inputValue) {
+      if (!blurredValue) {
         onChange(null);
         return;
       }
@@ -89,7 +89,7 @@ export const DateInput = ({
 }) => {
   const datePickerInputManagement = useDatePickerInputManagement({
     dateFormat: format,
-    onChange: onChange ?? (() => {}),
+    onChange: onChange ?? doNothing(),
     dateValue: value,
   });
 

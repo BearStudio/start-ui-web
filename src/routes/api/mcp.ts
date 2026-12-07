@@ -15,7 +15,7 @@ import { mcpHandler } from '@/server/mcp/server';
 
 const authBaseUrl = new URL('/api/auth', envClient.VITE_BASE_URL)
   .toString()
-  .replace(/\/$/, '');
+  .replace(/\/$/u, '');
 
 const CORS_ALLOWED_METHODS = ['GET', 'POST', 'DELETE'];
 const CORS_REQUIRED_HEADERS = ['authorization', 'content-type'];
@@ -92,7 +92,8 @@ const handleAuthenticatedRequest = createMcpProtectedRequestHandler(
   },
   (request, claims) => {
     const authInfo: AuthInfo = {
-      token: request.headers.get('authorization')?.replace(/^\S+\s+/, '') ?? '',
+      token:
+        request.headers.get('authorization')?.replace(/^\S+\s+/u, '') ?? '',
       clientId: String(claims.azp ?? claims.client_id ?? ''),
       scopes: typeof claims.scope === 'string' ? claims.scope.split(' ') : [],
       expiresAt: claims.exp,

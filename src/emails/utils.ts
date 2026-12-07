@@ -11,6 +11,6 @@ export const emailAssetSrc = (filename: string) => {
     return path;
   }
 
-  const base = getBaseUrl()?.replace(/\/$/, '') ?? '';
+  const base = getBaseUrl()?.replace(/\/$/u, '') ?? '';
   return base ? `${base}${path}` : path;
 };

@@ -25,7 +25,7 @@ const formOptions = {
   mode: 'onBlur' as const,
   resolver: zodResolver(zFormSchema()),
   defaultValues: {
-    file: null!,
+    file: undefined,
   },
 };
 

@@ -82,7 +82,7 @@ export const WithForm = () => {
           // itself in a popover
           setTimeout(() => {
             form.reset();
-          });
+          }, 0);
         }
       }}
       open={popover.isOpen}

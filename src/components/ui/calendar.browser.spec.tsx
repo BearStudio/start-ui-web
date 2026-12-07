@@ -67,7 +67,8 @@ describe('Calendar', () => {
     await render(
       <Calendar
         mode="single"
-        selected={dayjs().add(2, 'days').toDate()} // just to make sure that today will be selected
+        // Make sure that today is not already selected
+        selected={dayjs().add(2, 'days').toDate()}
         onSelect={(v) => {
           // Start of day is easier to expect
           onSelect(dayjs(v).startOf('day').toDate());

@@ -79,8 +79,8 @@ export function Checkbox({
             'flex transition-transform duration-150 ease-in-out',
             'data-checked:scale-100 data-unchecked:invisible data-unchecked:scale-75'
           )}
-          render={(props, state) => (
-            <span {...props}>
+          render={(indicatorProps, state) => (
+            <span {...indicatorProps}>
               {state.indeterminate ? <MinusIcon /> : <CheckIcon />}
             </span>
           )}

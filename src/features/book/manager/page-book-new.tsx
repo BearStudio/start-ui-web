@@ -76,7 +76,7 @@ export const PageBookNew = () => {
       <PreventNavigation shouldBlock={form.formState.isDirty} />
       <Form
         {...form}
-        onSubmit={async (values) => {
+        onSubmit={(values) => {
           bookCreate.mutate(values);
         }}
       >

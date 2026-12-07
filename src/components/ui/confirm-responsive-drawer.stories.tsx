@@ -1,8 +1,15 @@
 import type { Meta } from '@storybook/tanstack-react';
 import { useState } from 'react';
+import { action } from 'storybook/actions';
 
 import { Button } from '@/components/ui/button';
 import { ConfirmResponsiveDrawer } from '@/components/ui/confirm-responsive-drawer';
+
+const sleep = (ms: number) => {
+  const { promise, resolve } = Promise.withResolvers<undefined>();
+  setTimeout(() => resolve(undefined), ms);
+  return promise;
+};
 
 export default {
   title: 'ConfirmResponsiveDrawer',
@@ -10,7 +17,7 @@ export default {
 
 export function Default() {
   return (
-    <ConfirmResponsiveDrawer onConfirm={() => alert('Custom Action')}>
+    <ConfirmResponsiveDrawer onConfirm={action('Custom Action')}>
       <Button>Confirm</Button>
     </ConfirmResponsiveDrawer>
   );
@@ -21,7 +28,7 @@ export function WithCustomProps() {
     <ConfirmResponsiveDrawer
       title="ConfirmModal Title"
       description="Custom message"
-      onConfirm={() => alert('Custom Action')}
+      onConfirm={action('Custom Action')}
       confirmText="Custom Text"
       confirmVariant="destructive"
     >
@@ -43,7 +50,7 @@ export function EnabledProps() {
         Enabled
       </label>
       <ConfirmResponsiveDrawer
-        onConfirm={() => alert('Custom Action')}
+        onConfirm={action('Custom Action')}
         enabled={enabled}
       >
         <Button>{enabled ? 'Confirm' : 'Without confirm'}</Button>
@@ -55,7 +62,9 @@ export function EnabledProps() {
 export function WithPromise() {
   return (
     <ConfirmResponsiveDrawer
-      onConfirm={async () => new Promise((r) => setTimeout(r, 2000))}
+      onConfirm={async () => {
+        await sleep(2000);
+      }}
     >
       <Button>Confirm</Button>
     </ConfirmResponsiveDrawer>

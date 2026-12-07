@@ -48,12 +48,12 @@ export const UploadButton = ({
 
   const uploadMutation = useMutation({
     mutationKey: ['fileUpload', uploadRoute],
-    mutationFn: async (file: File) =>
+    mutationFn: (file: File) =>
       uploadFile({
         file,
         route: uploadRoute,
-        onFileStateChange: ({ file }) => {
-          onUploadStateChange?.(file);
+        onFileStateChange: ({ file: fileState }) => {
+          onUploadStateChange?.(fileState);
         },
         metadata: getMetadata?.(file),
       }),

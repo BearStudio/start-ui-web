@@ -13,7 +13,8 @@ export const i18nConfig: InitOptions = {
   supportedLngs: keys(locales),
   detection: {
     caches: ['cookie'],
-    cookieMinutes: 43_200, // 30 days
+    // 30 days
+    cookieMinutes: 43_200,
     cookieOptions: { path: '/', sameSite: 'lax' },
   },
 
@@ -22,6 +23,7 @@ export const i18nConfig: InitOptions = {
   returnNull: false,
 
   interpolation: {
-    escapeValue: false, // react already safes from xss
+    // React already escapes values (XSS safe)
+    escapeValue: false,
   },
 };

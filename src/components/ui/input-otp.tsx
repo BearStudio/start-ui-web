@@ -62,7 +62,8 @@ function InputOTP({
           containerClassName
         )}
         className={cn(
-          'text-base!', // Prevent zoom on iOS (no impact on visual render)
+          // Prevent zoom on iOS (no impact on visual render)
+          'text-base!',
           'disabled:cursor-not-allowed',
           className
         )}

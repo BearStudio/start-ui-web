@@ -13,7 +13,7 @@ const SECRET = 'test-secret';
 /** Sign a query the way Better Auth's OAuth provider does (`signParams`) */
 const signQuery = async (entries: Record<string, string>) => {
   const params = new URLSearchParams(entries);
-  for (const name of [...params.keys(), 'ba_param'].sort()) {
+  for (const name of [...params.keys(), 'ba_param'].toSorted()) {
     params.append('ba_param', name);
   }
   // Canonical form: sorted by key then value. sort() is stable and the ba_param values are appended already sorted

@@ -8,8 +8,7 @@ const hoisted = vi.hoisted(() => ({
   mockUserHasPermission: vi.fn(),
 }));
 
-export const mockGetSession = hoisted.mockGetSession;
-export const mockUserHasPermission = hoisted.mockUserHasPermission;
+export const { mockGetSession, mockUserHasPermission } = hoisted;
 
 type ModelKeys = {
   [K in keyof PrismaClient]: PrismaClient[K] extends { findMany: unknown }

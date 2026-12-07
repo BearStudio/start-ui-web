@@ -60,7 +60,7 @@ export const PageUsers = (props: { search: { searchTerm?: string } }) => {
   const ui = getUiState((set) => {
     if (usersQuery.status === 'pending') return set('pending');
     if (usersQuery.status === 'error') return set('error');
-    const searchTerm = props.search.searchTerm;
+    const { searchTerm } = props.search;
     const items = usersQuery.data?.pages.flatMap((p) => p.items) ?? [];
     if (!items.length && searchTerm) {
       return set('empty-search', { searchTerm });

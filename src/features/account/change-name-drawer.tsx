@@ -66,7 +66,7 @@ export const ChangeNameDrawer = (props: { children: ReactElement }) => {
       <ResponsiveDrawerContent className="sm:max-w-xs">
         <Form
           {...form}
-          onSubmit={async ({ name }) => {
+          onSubmit={({ name }) => {
             updateUser.mutate({ name });
           }}
           className="flex flex-col gap-4"

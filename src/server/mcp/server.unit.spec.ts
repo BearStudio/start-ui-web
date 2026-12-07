@@ -66,7 +66,7 @@ const connect = async (scopes: string[]) => {
 const getErrorCode = (result: Awaited<ReturnType<Client['callTool']>>) => {
   expect(result.isError).toBeTruthy();
   const [content] = result.content as { type: string; text: string }[];
-  return JSON.parse(content!.text).code;
+  return JSON.parse(content?.text ?? '').code;
 };
 
 afterEach(async () => {
@@ -79,7 +79,7 @@ describe('MCP server', () => {
 
     const { tools } = await client.listTools();
 
-    expect(tools.map((tool) => tool.name).sort()).toStrictEqual([
+    expect(tools.map((tool) => tool.name).toSorted()).toStrictEqual([
       'book_create',
       'book_deleteById',
       'book_getAll',

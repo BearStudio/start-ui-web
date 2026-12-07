@@ -120,7 +120,8 @@ function RootComponent() {
         <Outlet />
         <TanStackDevtools
           config={{
-            openHotkey: [], // Disable keyboard shortcut
+            // Disable keyboard shortcut
+            openHotkey: [],
           }}
           plugins={[
             { name: 'Tanstack Query', render: <ReactQueryDevtoolsPanel /> },
@@ -140,17 +141,17 @@ function RootComponent() {
 }
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
-  const { i18n } = useTranslation();
-  syncLanguage(i18n.language);
+  const { i18n: i18nInstance } = useTranslation();
+  syncLanguage(i18nInstance.language);
 
   const languageConfig = AVAILABLE_LANGUAGES.find(
-    ({ key }) => key === i18n.language
+    ({ key }) => key === i18nInstance.language
   );
 
   return (
     <html
       suppressHydrationWarning
-      lang={i18n.language}
+      lang={i18nInstance.language}
       dir={languageConfig?.dir ?? 'ltr'}
       style={
         {

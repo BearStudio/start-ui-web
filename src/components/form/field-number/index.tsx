@@ -40,9 +40,9 @@ export const FieldNumber = (
         {...rest}
         {...fieldProps}
         value={formatValue(value, 'from-cents')}
-        onValueChange={(value, event) => {
-          onChange(formatValue(value, 'to-cents'));
-          rest.onValueChange?.(value, event);
+        onValueChange={(newValue, event) => {
+          onChange(formatValue(newValue, 'to-cents'));
+          rest.onValueChange?.(newValue, event);
         }}
         onBlur={(e) => {
           field.onBlur();

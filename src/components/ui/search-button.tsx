@@ -62,7 +62,8 @@ const SearchButtonComponent = ({
             delay={0}
             onChange={setInternalValue}
             size="lg"
-            autoFocus // Force iOS to open the keyboard
+            // Force iOS to open the keyboard
+            autoFocus
             {...inputProps}
             onKeyDown={(event) => {
               if (event.key === 'Enter') {

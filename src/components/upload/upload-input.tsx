@@ -115,6 +115,11 @@ export type UploadInputProps = VariantProps<typeof uploadInputVariants> & {
   'aria-describedby'?: string;
 };
 
+const handleDragOver = (e: React.DragEvent) => {
+  e.preventDefault();
+  e.stopPropagation();
+};
+
 export const UploadInput = ({
   inputProps,
   onUploadStateChange,
@@ -154,12 +159,12 @@ export const UploadInput = ({
 
   const uploadMutation = useMutation({
     mutationKey: ['fileUpload', uploadRoute],
-    mutationFn: async (file: File) =>
+    mutationFn: (file: File) =>
       uploadFile({
         file,
         route: uploadRoute,
-        onFileStateChange: ({ file }) => {
-          onUploadStateChange?.(file);
+        onFileStateChange: ({ file: fileState }) => {
+          onUploadStateChange?.(fileState);
         },
         metadata: getMetadata?.(file),
       }),
@@ -175,7 +180,7 @@ export const UploadInput = ({
 
   const ui = getUiState((set) => {
     if (selectedFile) return set('selected', { file: selectedFile });
-    if (showDefault) return set('default', { defaultValue: defaultValue! });
+    if (showDefault && defaultValue) return set('default', { defaultValue });
     return set('empty');
   });
 
@@ -215,7 +220,7 @@ export const UploadInput = ({
   const handleDragEnter = (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    dragCounterRef.current++;
+    dragCounterRef.current += 1;
     if (e.dataTransfer.items?.length) {
       setIsDragOver(true);
     }
@@ -224,15 +229,10 @@ export const UploadInput = ({
   const handleDragLeave = (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    dragCounterRef.current--;
+    dragCounterRef.current -= 1;
     if (dragCounterRef.current === 0) {
       setIsDragOver(false);
     }
-  };
-
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
   };
 
   const handleDrop = (e: React.DragEvent) => {
@@ -299,10 +299,10 @@ export const UploadInput = ({
             </span>
           </>
         ))
-        .match('default', ({ defaultValue }) => (
+        .match('default', ({ defaultValue: shownValue }) => (
           <>
-            <FilePreview size={size} thumbnailUrl={defaultValue.url ?? null} />
-            <span className="min-w-0 flex-1 truncate">{defaultValue.name}</span>
+            <FilePreview size={size} thumbnailUrl={shownValue.url ?? null} />
+            <span className="min-w-0 flex-1 truncate">{shownValue.name}</span>
           </>
         ))
         .match('empty', () => (

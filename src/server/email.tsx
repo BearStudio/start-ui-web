@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import { createTransport } from 'nodemailer';
 import type { SendMailOptions } from 'nodemailer';
 import type { ReactElement } from 'react';
 import { render, toPlainText } from 'react-email';
@@ -6,7 +6,7 @@ import { render, toPlainText } from 'react-email';
 import { envClient } from '@/env/client';
 import { envServer } from '@/env/server';
 
-const transport = nodemailer.createTransport(envServer.EMAIL_SERVER);
+const transport = createTransport(envServer.EMAIL_SERVER);
 
 export const sendEmail = async ({
   template,

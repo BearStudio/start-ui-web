@@ -66,6 +66,7 @@ export const FieldCombobox = <TItem extends Item>(
   const { t } = useTranslation(['components']);
   const ctx = useFormField();
   const { field, fieldState } = useFormFieldController();
+  const { onBlur: handleFieldBlur } = field;
 
   return (
     <FormFieldContainer {...containerProps}>
@@ -88,7 +89,7 @@ export const FieldCombobox = <TItem extends Item>(
         <ComboboxInput
           {...inputProps}
           disabled={field.disabled}
-          onBlur={field.onBlur}
+          onBlur={handleFieldBlur}
           placeholder={placeholder}
           id={ctx.id}
           aria-invalid={fieldState.invalid ? true : undefined}

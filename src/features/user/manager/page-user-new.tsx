@@ -72,7 +72,7 @@ export const PageUserNew = () => {
       <PreventNavigation shouldBlock={form.formState.isDirty} />
       <Form
         {...form}
-        onSubmit={async (values) => {
+        onSubmit={(values) => {
           userCreate.mutate(values);
         }}
       >

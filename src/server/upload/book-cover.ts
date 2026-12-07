@@ -7,7 +7,8 @@ import { auth } from '@/server/auth';
 
 export const bookCover = route({
   fileTypes: bookCoverAcceptedFileTypes,
-  maxFileSize: 1024 * 1024 * 100, // 100Mb
+  // 100Mb
+  maxFileSize: 1024 * 1024 * 100,
   onBeforeUpload: async ({ req, file }) => {
     const session = await auth.api.getSession({ headers: req.headers });
     if (!session?.user) {

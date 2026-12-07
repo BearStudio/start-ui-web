@@ -143,7 +143,8 @@ test('should handle keyboard navigation', async () => {
 
   await user.keyboard('{ArrowUp}');
   await expect.element(secondRadio).toHaveFocus();
-  await expect.element(secondRadio).toBeChecked(); // Second radio should still be checked
+  // Second radio should still be checked
+  await expect.element(secondRadio).toBeChecked();
 
   await user.click(page.getByRole('button', { name: 'Submit' }));
   expect(mockedSubmit).toHaveBeenCalledWith({ bear: 'pawdrin' });

@@ -37,7 +37,7 @@ export const PageBookUpdate = (props: { params: { id: string } }) => {
     values: {
       title: bookQuery.data?.title ?? '',
       author: bookQuery.data?.author ?? '',
-      genreId: bookQuery.data?.genre?.id ?? null!,
+      genreId: bookQuery.data?.genre?.id ?? '',
       publisher: bookQuery.data?.publisher ?? '',
       coverId: bookQuery.data?.coverId ?? '',
     },
@@ -79,7 +79,7 @@ export const PageBookUpdate = (props: { params: { id: string } }) => {
       <PreventNavigation shouldBlock={form.formState.isDirty} />
       <Form
         {...form}
-        onSubmit={async (values) => {
+        onSubmit={(values) => {
           bookUpdate.mutate({ id: props.params.id, ...values });
         }}
       >

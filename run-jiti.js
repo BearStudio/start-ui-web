@@ -4,12 +4,12 @@ import { fileURLToPath, URL } from 'node:url';
 const moduleFileUrl = import.meta.url;
 
 // eslint-disable-next-line no-undef
-const pathToFile = process.argv[2];
+const pathToFile = process.argv.at(2);
 
 // Allows aliases
 const jiti = createJiti(fileURLToPath(moduleFileUrl), {
   alias: {
-    '@': fileURLToPath(new URL('./src', moduleFileUrl)),
+    '@': fileURLToPath(new URL('src', moduleFileUrl)),
   },
 });
 

@@ -50,8 +50,8 @@ export const UsageWithPopover = () => {
         <Calendar
           mode="single"
           selected={date}
-          onSelect={(date) => {
-            setDate(date);
+          onSelect={(selectedDate) => {
+            setDate(selectedDate);
             datePicker.close();
           }}
           autoFocus
@@ -116,8 +116,8 @@ export const UsageWithDialog = () => {
             mode="single"
             className="p-0"
             selected={date}
-            onSelect={(date) => {
-              setDate(date);
+            onSelect={(selectedDate) => {
+              setDate(selectedDate);
               datePicker.close();
             }}
           />

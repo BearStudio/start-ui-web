@@ -22,18 +22,23 @@ test.describe('OAuth discovery for MCP clients', () => {
   test('Protected resource metadata points to the authorization server', async ({
     request,
   }) => {
-    for (const path of [
+    const paths = [
       '/.well-known/oauth-protected-resource/api/mcp',
       '/.well-known/oauth-protected-resource',
-    ]) {
-      const response = await request.get(path);
+    ];
+    const responses = await Promise.all(paths.map((path) => request.get(path)));
+    const metadatas = await Promise.all(
+      responses.map((response) => response.json())
+    );
+
+    for (const [index, response] of responses.entries()) {
       expect(response).toBeOK();
       expect(response.headers()['access-control-allow-origin']).toBe('*');
 
-      const metadata = await response.json();
-      expect(metadata.resource).toMatch(/\/api\/mcp$/);
+      const metadata = metadatas[index];
+      expect(metadata.resource).toMatch(/\/api\/mcp$/u);
       expect(metadata.authorization_servers).toHaveLength(1);
-      expect(metadata.authorization_servers[0]).toMatch(/\/api\/auth$/);
+      expect(metadata.authorization_servers[0]).toMatch(/\/api\/auth$/u);
       expect(metadata.scopes_supported).toEqual(['mcp:read', 'mcp:write']);
     }
   });
@@ -41,9 +46,10 @@ test.describe('OAuth discovery for MCP clients', () => {
   test('Authorization server metadata supports Client ID Metadata Documents', async ({
     request,
   }) => {
-    const resource = await (
-      await request.get('/.well-known/oauth-protected-resource/api/mcp')
-    ).json();
+    const resourceResponse = await request.get(
+      '/.well-known/oauth-protected-resource/api/mcp'
+    );
+    const resource = await resourceResponse.json();
 
     const response = await request.get(
       '/.well-known/oauth-authorization-server/api/auth'

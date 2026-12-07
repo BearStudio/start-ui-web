@@ -10,7 +10,7 @@ import { match } from 'ts-pattern';
 
 import i18n from '@/lib/i18n';
 
-import TemplateLoginCode from '@/emails/templates/login-code';
+import { TemplateLoginCode } from '@/emails/templates/login-code';
 import { envClient } from '@/env/client';
 import { envServer } from '@/env/server';
 import {
@@ -85,8 +85,8 @@ export const auth = betterAuth({
   socialProviders: {
     github: {
       enabled: !!(envServer.GITHUB_CLIENT_ID && envServer.GITHUB_CLIENT_SECRET),
-      clientId: envServer.GITHUB_CLIENT_ID!,
-      clientSecret: envServer.GITHUB_CLIENT_SECRET!,
+      clientId: envServer.GITHUB_CLIENT_ID ?? '',
+      clientSecret: envServer.GITHUB_CLIENT_SECRET ?? '',
       disableImplicitSignUp: !AUTH_SIGNUP_ENABLED,
     },
   },
@@ -99,7 +99,8 @@ export const auth = betterAuth({
      */
     expo({ disableOriginOverride: true }),
     openAPI({
-      disableDefaultReference: true, // Use custom exposition in /routes/api/openapi folder
+      // Use custom exposition in /routes/api/openapi folder
+      disableDefaultReference: true,
     }),
     admin({
       ...permissions,
@@ -124,17 +125,17 @@ export const auth = betterAuth({
               ),
             });
           })
-          .with('email-verification', async () => {
+          .with('email-verification', () => {
             throw new Error(
               'email-verification email not implemented, update the /app/server/auth.tsx file'
             );
           })
-          .with('forget-password', async () => {
+          .with('forget-password', () => {
             throw new Error(
               'forget-password email not implemented, update the /app/server/auth.tsx file'
             );
           })
-          .with('change-email', async () => {
+          .with('change-email', () => {
             throw new Error(
               'change-email email not implemented, update the /app/server/auth.tsx file'
             );
@@ -196,16 +197,16 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async (user) => {
-          if (envClient.VITE_IS_DEMO) throw new Error('DEMO MODE');
-          return { data: user };
-        },
+        before: (user) =>
+          envClient.VITE_IS_DEMO
+            ? Promise.reject(new Error('DEMO MODE'))
+            : Promise.resolve({ data: user }),
       },
       update: {
-        before: async (user) => {
-          if (envClient.VITE_IS_DEMO) throw new Error('DEMO MODE');
-          return { data: user };
-        },
+        before: (user) =>
+          envClient.VITE_IS_DEMO
+            ? Promise.reject(new Error('DEMO MODE'))
+            : Promise.resolve({ data: user }),
         // Runs once `banned` is committed. Revokes by user, not session:
         // offline_access grants outlive the sessions deleted by the ban.
         after: async (user) => {

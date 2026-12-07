@@ -6,4 +6,4 @@ import { envClient } from '@/env/client';
  */
 export const MCP_RESOURCE = new URL('/api/mcp', envClient.VITE_BASE_URL)
   .toString()
-  .replace(/\/$/, '');
+  .replace(/\/$/u, '');

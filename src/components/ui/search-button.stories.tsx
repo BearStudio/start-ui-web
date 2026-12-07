@@ -26,7 +26,7 @@ export function Default() {
           variant="secondary"
           onClick={() => setSearchTerm('Start UI')}
         >
-          Set to "Start UI"
+          Set to “Start UI”
         </Button>
         <Button
           disabled={searchTerm === 'React'}
@@ -34,7 +34,7 @@ export function Default() {
           variant="secondary"
           onClick={() => setSearchTerm('React')}
         >
-          Set to "React"
+          Set to “React”
         </Button>
         <Button
           disabled={searchTerm === 'TypeScript'}
@@ -42,7 +42,7 @@ export function Default() {
           variant="secondary"
           onClick={() => setSearchTerm('TypeScript')}
         >
-          Set to "TypeScript"
+          Set to “TypeScript”
         </Button>
         <Button
           disabled={searchTerm === ''}

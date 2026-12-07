@@ -83,7 +83,7 @@ export const Locale = () => {
     <div className="flex flex-col gap-2">
       <p>
         The default locale is the one provided by the i18next provider. Take a
-        look at the "Currency" story and change the language in the Storybook
+        look at the “Currency” story and change the language in the Storybook
         addon.
       </p>
       <NumberInput

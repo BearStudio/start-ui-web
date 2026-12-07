@@ -112,7 +112,7 @@ const base = os
     }
   })
   // Middleware to add database Server Timing header
-  .use(async ({ next, context }) =>
+  .use(({ next, context }) =>
     timingStore.run({ prisma: [] }, async () => {
       const result = await next();
 

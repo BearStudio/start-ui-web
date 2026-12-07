@@ -56,7 +56,7 @@ const readLoginCode = async (email: string, sentAfter: number) => {
           e.to.some((to) => to.address.toLowerCase() === recipient) &&
           new Date(e.date).getTime() >= sentAfter - 1000
       );
-      code = latest?.text.match(/\b\d{6}\b/)?.[0];
+      code = latest?.text.match(/\b\d{6}\b/u)?.[0];
       return code;
     })
     .toBeTruthy();

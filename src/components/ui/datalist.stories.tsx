@@ -4,6 +4,7 @@ import {
   PlusIcon,
   Trash2Icon,
 } from 'lucide-react';
+import { action } from 'storybook/actions';
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -206,12 +207,12 @@ export const ErrorState = () => (
       <DataListErrorState />
     </DataList>
     <DataList>
-      <DataListErrorState retry={() => alert('Retry')} />
+      <DataListErrorState retry={action('Retry')} />
     </DataList>
     <DataList>
       <DataListErrorState
         title="Failed to load the users"
-        retry={() => alert('Retry')}
+        retry={action('Retry')}
       >
         Retry or contact the administator
       </DataListErrorState>
@@ -221,8 +222,8 @@ export const ErrorState = () => (
 
 export const RowResults = () => (
   <DataList>
-    <DataListRowResults withClearButton onClear={() => alert('Clear')}>
-      4 results for "Search term"
+    <DataListRowResults withClearButton onClear={action('Clear')}>
+      4 results for “Search term”
     </DataListRowResults>
     {data.map((user) => (
       <DataListRow key={user.id} withHover>

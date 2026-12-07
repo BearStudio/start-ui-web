@@ -34,9 +34,9 @@ export const FieldCheckboxGroup = (
         aria-labelledby={ctx.labelId}
         aria-describedby={ctx.describedBy(fieldState.invalid)}
         value={value}
-        onValueChange={(value, event) => {
-          onChange?.(value);
-          rest.onValueChange?.(value, event);
+        onValueChange={(newValue, event) => {
+          onChange?.(newValue);
+          rest.onValueChange?.(newValue, event);
         }}
         {...rest}
       >

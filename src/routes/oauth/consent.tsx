@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useSyncExternalStore } from 'react';
+import { doNothing } from 'remeda';
 
 import { PageError } from '@/components/errors/page-error';
 import { Spinner } from '@/components/ui/spinner';
@@ -18,7 +19,7 @@ export const Route = createFileRoute('/oauth/consent')({
   errorComponent: () => <PageError type="error-boundary" />,
 });
 
-const noopSubscribe = () => () => {};
+const noopSubscribe = () => doNothing();
 
 function RouteComponent() {
   // The signature covers the raw param values, so read them from the browser:

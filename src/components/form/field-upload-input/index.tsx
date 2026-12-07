@@ -9,6 +9,12 @@ import { UploadInput } from '@/components/upload/upload-input';
 
 import { envClient } from '@/env/client';
 
+const getFieldUrl = (raw: unknown): string | undefined => {
+  if (typeof raw !== 'string' || !raw) return undefined;
+  if (raw.startsWith('http')) return raw;
+  return `${envClient.VITE_S3_BUCKET_PUBLIC_URL}/${raw}`;
+};
+
 export const FieldUploadInput = (
   props: FieldProps<
     {
@@ -20,12 +26,6 @@ export const FieldUploadInput = (
 
   const ctx = useFormField();
   const { field, fieldState } = useFormFieldController();
-
-  const getFieldUrl = (raw: unknown): string | undefined => {
-    if (typeof raw !== 'string' || !raw) return undefined;
-    if (raw.startsWith('http')) return raw;
-    return `${envClient.VITE_S3_BUCKET_PUBLIC_URL}/${raw}`;
-  };
 
   const value = getFieldUrl(field.value);
 

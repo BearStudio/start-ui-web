@@ -70,6 +70,7 @@ export const FieldComboboxMultiple = <TItem extends Item>(
   const { t } = useTranslation(['components']);
   const ctx = useFormField();
   const { field, fieldState } = useFormFieldController();
+  const { onBlur: handleFieldBlur } = field;
 
   return (
     <FormFieldContainer {...containerProps}>
@@ -84,8 +85,8 @@ export const FieldComboboxMultiple = <TItem extends Item>(
         }
         itemToStringLabel={(item) => item.label?.toString() ?? ''}
         itemToStringValue={(item) => item.value}
-        onValueChange={(items, event) => {
-          const values = items?.map((item) => item.value) ?? [];
+        onValueChange={(selectedItems, event) => {
+          const values = selectedItems?.map((item) => item.value) ?? [];
           field.onChange(values, event);
           rest.onValueChange?.(values, event);
         }}
@@ -93,14 +94,14 @@ export const FieldComboboxMultiple = <TItem extends Item>(
       >
         <ComboboxChips ref={anchor}>
           <ComboboxValue>
-            {(items: TItem[]) => (
+            {(selectedItems: TItem[]) => (
               <>
-                {items?.map((item) => (
+                {selectedItems?.map((item) => (
                   <ComboboxChip key={item.value}>{item.label}</ComboboxChip>
                 ))}
                 <ComboboxChipsInput
                   id={ctx.id}
-                  onBlur={field.onBlur}
+                  onBlur={handleFieldBlur}
                   aria-invalid={fieldState.invalid ? true : undefined}
                   aria-describedby={ctx.describedBy(fieldState.invalid)}
                   placeholder={placeholder}
