@@ -338,7 +338,7 @@ export const UploadInput = ({
   );
 };
 
-function FilePreview({
+const FilePreview = ({
   status = 'idle',
   thumbnailUrl,
   size,
@@ -346,7 +346,7 @@ function FilePreview({
   status?: 'idle' | 'pending' | 'error' | 'success';
   thumbnailUrl: string | null;
   size?: VariantProps<typeof filePreviewVariants>['size'];
-}) {
+}) => {
   const previewClass = filePreviewVariants({ size });
 
   return match(status)
@@ -374,4 +374,4 @@ function FilePreview({
       )
     )
     .exhaustive();
-}
+};

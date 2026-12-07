@@ -8,7 +8,7 @@ export default {
   title: 'SearchButton',
 } satisfies Meta<typeof SearchButton>;
 
-export function Default() {
+export const Default = () => {
   const [searchTerm, setSearchTerm] = useState('');
   return (
     <div className="flex flex-col gap-4">
@@ -55,32 +55,24 @@ export function Default() {
       </div>
     </div>
   );
-}
+};
 
-export function Disabled() {
-  return <SearchButton disabled />;
-}
+export const Disabled = () => <SearchButton disabled />;
 
-export function Loading() {
-  return <SearchButton loading />;
-}
+export const Loading = () => <SearchButton loading />;
 
-export function Sizes() {
-  return (
-    <div className="flex gap-4">
-      <SearchButton size="icon-sm" />
-      <SearchButton size="icon" />
-      <SearchButton size="icon-lg" />
-    </div>
-  );
-}
+export const Sizes = () => (
+  <div className="flex gap-4">
+    <SearchButton size="icon-sm" />
+    <SearchButton size="icon" />
+    <SearchButton size="icon-lg" />
+  </div>
+);
 
-export function Variants() {
-  return (
-    <div className="flex gap-4">
-      <SearchButton variant="ghost" />
-      <SearchButton variant="secondary" />
-      <SearchButton variant="default" />
-    </div>
-  );
-}
+export const Variants = () => (
+  <div className="flex gap-4">
+    <SearchButton variant="ghost" />
+    <SearchButton variant="secondary" />
+    <SearchButton variant="default" />
+  </div>
+);

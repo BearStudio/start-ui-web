@@ -53,61 +53,59 @@ const items = [
   },
 ];
 
-export function AppSidebar() {
-  return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                className="h-auto"
-                render={
-                  <a
-                    href="https://start-ui.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>
-                      <Logo className="w-24" />
-                    </span>
-                  </a>
-                }
-              />
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Application</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {items.map((item) => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton
-                      render={
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <item.icon />
-                          <span>{item.title}</span>
-                        </a>
-                      }
-                    />
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <main className="flex flex-1 flex-col p-4">
-          <SidebarTrigger />
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
-  );
-}
+export const AppSidebar = () => (
+  <SidebarProvider>
+    <Sidebar>
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              className="h-auto"
+              render={
+                <a
+                  href="https://start-ui.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>
+                    <Logo className="w-24" />
+                  </span>
+                </a>
+              }
+            />
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Application</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {items.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton
+                    render={
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </a>
+                    }
+                  />
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+    <SidebarInset>
+      <main className="flex flex-1 flex-col p-4">
+        <SidebarTrigger />
+      </main>
+    </SidebarInset>
+  </SidebarProvider>
+);

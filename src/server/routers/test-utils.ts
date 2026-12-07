@@ -40,10 +40,10 @@ export const mockDb: MockedDb = new Proxy({} as ExplicitAny, {
 export const mockUser = { id: 'user-1', name: 'Test User' };
 export const mockSession = { id: 'session-1' };
 
-export function setupAuthenticatedUser() {
+export const setupAuthenticatedUser = () => {
   mockGetSession.mockResolvedValue({
     user: mockUser,
     session: mockSession,
   });
   mockUserHasPermission.mockResolvedValue({ success: true, error: false });
-}
+};

@@ -16,8 +16,8 @@ const levels = {
 
 const CONNECTION_TIME_MILLIS = 10_000;
 
-function createPrisma() {
-  return new PrismaClient({
+const createPrisma = () =>
+  new PrismaClient({
     adapter: new PrismaPg({
       connectionString: envServer.DATABASE_URL,
       connectionTimeoutMillis: CONNECTION_TIME_MILLIS,
@@ -48,7 +48,6 @@ function createPrisma() {
       },
     },
   });
-}
 
 const globalForPrisma = globalThis as unknown as {
   prisma: ReturnType<typeof createPrisma> | undefined;

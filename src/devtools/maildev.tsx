@@ -6,7 +6,7 @@ import { orpc } from '@/lib/orpc/client';
 import { PageError } from '@/components/errors/page-error';
 import { Spinner } from '@/components/ui/spinner';
 
-export function MailDevDevtoolPanel() {
+export const MailDevDevtoolPanel = () => {
   const devtoolsQuery = useQuery(orpc.config.devtools.queryOptions());
 
   const ui = getUiState((set) => {
@@ -43,4 +43,4 @@ export function MailDevDevtoolPanel() {
         .exhaustive()}
     </div>
   );
-}
+};

@@ -40,14 +40,12 @@ const radioVariants = cva(
 
 export type RadioGroupProps = RadioGroupPrimitive.Props;
 
-export function RadioGroup({ className, ...rest }: RadioGroupProps) {
-  return (
-    <RadioGroupPrimitive
-      className={cn('flex flex-col gap-2', className)}
-      {...rest}
-    />
-  );
-}
+export const RadioGroup = ({ className, ...rest }: RadioGroupProps) => (
+  <RadioGroupPrimitive
+    className={cn('flex flex-col gap-2', className)}
+    {...rest}
+  />
+);
 
 export type RadioProps = RadioPrimitive.Root.Props & {
   /**
@@ -58,14 +56,14 @@ export type RadioProps = RadioPrimitive.Root.Props & {
   size?: 'default' | 'sm' | 'lg';
 };
 
-export function Radio({
+export const Radio = ({
   children,
   className,
   noLabel,
   labelProps,
   size,
   ...rest
-}: RadioProps) {
+}: RadioProps) => {
   const Comp = noLabel ? Fragment : 'label';
   const _compId = useId();
   const id = labelProps?.id ?? _compId;
@@ -97,4 +95,4 @@ export function Radio({
       {children}
     </Comp>
   );
-}
+};

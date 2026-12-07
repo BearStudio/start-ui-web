@@ -5,7 +5,7 @@ import { db } from '@/server/db';
 
 import data from './book-data.json';
 
-export async function createBooks() {
+export const createBooks = async () => {
   console.log(`⏳ Seeding genre`);
   const existingGenres = await db.genre.findMany();
 
@@ -76,4 +76,4 @@ export async function createBooks() {
   console.log(
     `✅ ${existingCount} existing books 👉 ${createdCounter} books created`
   );
-}
+};

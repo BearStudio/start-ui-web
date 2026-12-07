@@ -12,17 +12,15 @@ export default {
   title: 'Tooltip',
 } satisfies Meta<typeof Tooltip>;
 
-export function Default() {
-  return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger render={<Button variant="secondary" />}>
-          Hover
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>Add to library</p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
-  );
-}
+export const Default = () => (
+  <TooltipProvider>
+    <Tooltip>
+      <TooltipTrigger render={<Button variant="secondary" />}>
+        Hover
+      </TooltipTrigger>
+      <TooltipContent>
+        <p>Add to library</p>
+      </TooltipContent>
+    </Tooltip>
+  </TooltipProvider>
+);

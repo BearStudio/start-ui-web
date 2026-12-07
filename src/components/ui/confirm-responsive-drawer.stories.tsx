@@ -15,29 +15,25 @@ export default {
   title: 'ConfirmResponsiveDrawer',
 } satisfies Meta<typeof ConfirmResponsiveDrawer>;
 
-export function Default() {
-  return (
-    <ConfirmResponsiveDrawer onConfirm={action('Custom Action')}>
-      <Button>Confirm</Button>
-    </ConfirmResponsiveDrawer>
-  );
-}
+export const Default = () => (
+  <ConfirmResponsiveDrawer onConfirm={action('Custom Action')}>
+    <Button>Confirm</Button>
+  </ConfirmResponsiveDrawer>
+);
 
-export function WithCustomProps() {
-  return (
-    <ConfirmResponsiveDrawer
-      title="ConfirmModal Title"
-      description="Custom message"
-      onConfirm={action('Custom Action')}
-      confirmText="Custom Text"
-      confirmVariant="destructive"
-    >
-      <Button>Trigger Modal</Button>
-    </ConfirmResponsiveDrawer>
-  );
-}
+export const WithCustomProps = () => (
+  <ConfirmResponsiveDrawer
+    title="ConfirmModal Title"
+    description="Custom message"
+    onConfirm={action('Custom Action')}
+    confirmText="Custom Text"
+    confirmVariant="destructive"
+  >
+    <Button>Trigger Modal</Button>
+  </ConfirmResponsiveDrawer>
+);
 
-export function EnabledProps() {
+export const EnabledProps = () => {
   const [enabled, setEnabled] = useState(false);
   return (
     <div className="flex flex-col gap-4">
@@ -57,16 +53,14 @@ export function EnabledProps() {
       </ConfirmResponsiveDrawer>
     </div>
   );
-}
+};
 
-export function WithPromise() {
-  return (
-    <ConfirmResponsiveDrawer
-      onConfirm={async () => {
-        await sleep(2000);
-      }}
-    >
-      <Button>Confirm</Button>
-    </ConfirmResponsiveDrawer>
-  );
-}
+export const WithPromise = () => (
+  <ConfirmResponsiveDrawer
+    onConfirm={async () => {
+      await sleep(2000);
+    }}
+  >
+    <Button>Confirm</Button>
+  </ConfirmResponsiveDrawer>
+);

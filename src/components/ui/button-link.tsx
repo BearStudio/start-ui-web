@@ -7,7 +7,7 @@ import { cn } from '@/lib/tailwind/utils';
 
 import { buttonVariants } from '@/components/ui/button';
 
-function ButtonLink({
+const ButtonLink = ({
   className,
   children,
   variant,
@@ -15,17 +15,12 @@ function ButtonLink({
   ...props
 }: VariantProps<typeof buttonVariants> &
   Omit<ComponentProps<'a'>, 'disabled'> &
-  LinkProps & { className?: string }) {
-  return (
-    <Link
-      {...props}
-      className={cn(buttonVariants({ variant, size, className }))}
-    >
-      <span className="flex min-w-0 flex-1 items-center justify-center">
-        {children}
-      </span>
-    </Link>
-  );
-}
+  LinkProps & { className?: string }) => (
+  <Link {...props} className={cn(buttonVariants({ variant, size, className }))}>
+    <span className="flex min-w-0 flex-1 items-center justify-center">
+      {children}
+    </span>
+  </Link>
+);
 
 export { ButtonLink };

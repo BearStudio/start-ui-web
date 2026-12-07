@@ -46,14 +46,14 @@ export type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, 'type'> & {
   size?: 'default' | 'sm' | 'lg';
 };
 
-export function Checkbox({
+export const Checkbox = ({
   children,
   className,
   noLabel,
   labelProps,
   size,
   ...props
-}: CheckboxProps) {
+}: CheckboxProps) => {
   const Comp = noLabel ? React.Fragment : 'label';
 
   const _compId = useId();
@@ -89,4 +89,4 @@ export function Checkbox({
       {children}
     </Comp>
   );
-}
+};

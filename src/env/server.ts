@@ -6,6 +6,20 @@ const isProd = process.env.NODE_ENV
   ? process.env.NODE_ENV === 'production'
   : import.meta.env?.PROD;
 
+const zOptionalWithReplaceMe = () =>
+  z
+    .string()
+    .optional()
+    .refine(
+      (value) =>
+        // Check in prodution if the value is not REPLACE ME
+        !isProd || value !== 'REPLACE ME',
+      {
+        error: 'Update the value "REPLACE ME" or remove the variable',
+      }
+    )
+    .transform((value) => (value === 'REPLACE ME' ? undefined : value));
+
 export const envServer = createEnv({
   server: {
     DATABASE_URL: z.url(),
@@ -58,18 +72,3 @@ export const envServer = createEnv({
   emptyStringAsUndefined: true,
   skipValidation: !!process.env.SKIP_ENV_VALIDATION,
 });
-
-function zOptionalWithReplaceMe() {
-  return z
-    .string()
-    .optional()
-    .refine(
-      (value) =>
-        // Check in prodution if the value is not REPLACE ME
-        !isProd || value !== 'REPLACE ME',
-      {
-        error: 'Update the value "REPLACE ME" or remove the variable',
-      }
-    )
-    .transform((value) => (value === 'REPLACE ME' ? undefined : value));
-}

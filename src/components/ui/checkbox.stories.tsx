@@ -9,9 +9,7 @@ export default {
   title: 'Checkbox',
 } satisfies Meta<typeof Checkbox>;
 
-export function Default() {
-  return <Checkbox>I love bears</Checkbox>;
-}
+export const Default = () => <Checkbox>I love bears</Checkbox>;
 
 export const DefaultValue = () => (
   <Checkbox defaultChecked>I love bears</Checkbox>

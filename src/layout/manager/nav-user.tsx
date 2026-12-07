@@ -45,7 +45,7 @@ const THEME_ICONS = {
   dark: <MoonIcon className="text-muted-foreground" />,
 } satisfies Record<(typeof themes)[number], ReactNode>;
 
-export function NavUser() {
+export const NavUser = () => {
   const { t } = useTranslation(['common', 'auth', 'layout']);
   const { isMobile } = useSidebar();
   const session = useSession();
@@ -173,4 +173,4 @@ export function NavUser() {
       </SidebarMenuItem>
     </SidebarMenu>
   );
-}
+};

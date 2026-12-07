@@ -7,63 +7,55 @@ export default {
   title: 'ResponsiveIconButton',
 } satisfies Meta<typeof ResponsiveIconButton>;
 
-export function Default() {
-  return (
+export const Default = () => (
+  <ResponsiveIconButton label="Add">
+    <PlusIcon />
+  </ResponsiveIconButton>
+);
+
+export const Sizes = () => (
+  <div className="flex gap-4">
+    <ResponsiveIconButton label="Add" size="sm">
+      <PlusIcon />
+    </ResponsiveIconButton>
+    <ResponsiveIconButton label="Add" size="default">
+      <PlusIcon />
+    </ResponsiveIconButton>
+    <ResponsiveIconButton label="Add" size="lg">
+      <PlusIcon />
+    </ResponsiveIconButton>
+  </div>
+);
+
+export const Variants = () => (
+  <div className="flex gap-4">
     <ResponsiveIconButton label="Add">
       <PlusIcon />
     </ResponsiveIconButton>
-  );
-}
-
-export function Sizes() {
-  return (
-    <div className="flex gap-4">
-      <ResponsiveIconButton label="Add" size="sm">
-        <PlusIcon />
-      </ResponsiveIconButton>
-      <ResponsiveIconButton label="Add" size="default">
-        <PlusIcon />
-      </ResponsiveIconButton>
-      <ResponsiveIconButton label="Add" size="lg">
-        <PlusIcon />
-      </ResponsiveIconButton>
-    </div>
-  );
-}
-
-export function Variants() {
-  return (
-    <div className="flex gap-4">
-      <ResponsiveIconButton label="Add">
-        <PlusIcon />
-      </ResponsiveIconButton>
-      <ResponsiveIconButton label="Add" variant="secondary">
-        <PlusIcon />
-      </ResponsiveIconButton>
-      <ResponsiveIconButton label="Add" variant="ghost">
-        <PlusIcon />
-      </ResponsiveIconButton>
-      <ResponsiveIconButton label="Add" variant="destructive">
-        <PlusIcon />
-      </ResponsiveIconButton>
-      <ResponsiveIconButton label="Add" variant="destructive-secondary">
-        <PlusIcon />
-      </ResponsiveIconButton>
-      <ResponsiveIconButton label="Add" variant="link">
-        <PlusIcon />
-      </ResponsiveIconButton>
-    </div>
-  );
-}
-
-export function Render() {
-  return (
-    <ResponsiveIconButton
-      label="Add"
-      render={<a href="/" />}
-      nativeButton={false}
-    >
+    <ResponsiveIconButton label="Add" variant="secondary">
       <PlusIcon />
     </ResponsiveIconButton>
-  );
-}
+    <ResponsiveIconButton label="Add" variant="ghost">
+      <PlusIcon />
+    </ResponsiveIconButton>
+    <ResponsiveIconButton label="Add" variant="destructive">
+      <PlusIcon />
+    </ResponsiveIconButton>
+    <ResponsiveIconButton label="Add" variant="destructive-secondary">
+      <PlusIcon />
+    </ResponsiveIconButton>
+    <ResponsiveIconButton label="Add" variant="link">
+      <PlusIcon />
+    </ResponsiveIconButton>
+  </div>
+);
+
+export const Render = () => (
+  <ResponsiveIconButton
+    label="Add"
+    render={<a href="/" />}
+    nativeButton={false}
+  >
+    <PlusIcon />
+  </ResponsiveIconButton>
+);

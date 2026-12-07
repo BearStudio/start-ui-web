@@ -33,11 +33,11 @@ const ChevronWrapper = ({ orientation }: ChevronProps) =>
 /**
  * A custom calendar component built on top of react-day-picker.
  */
-export function Calendar({
+export const Calendar = ({
   className,
   showOutsideDays = true,
   ...props
-}: DayPickerProps) {
+}: DayPickerProps) => {
   const { i18n } = useTranslation();
 
   const locale = REACT_DAY_PICKER_LOCALE_MAP[i18n?.language] ?? enUS;
@@ -169,9 +169,9 @@ export function Calendar({
       {...props}
     />
   );
-}
+};
 
-function Nav({ className }: NavProps) {
+const Nav = ({ className }: NavProps) => {
   const {
     nextMonth,
     previousMonth,
@@ -224,4 +224,4 @@ function Nav({ className }: NavProps) {
       </Button>
     </nav>
   );
-}
+};

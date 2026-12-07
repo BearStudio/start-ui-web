@@ -3,6 +3,4 @@
 const REVERSE = '\u001B[7m';
 const RESET = '\u001B[0m';
 
-export function emphasis(str: string) {
-  return `${REVERSE}${str}${RESET}`;
-}
+export const emphasis = (str: string) => `${REVERSE}${str}${RESET}`;

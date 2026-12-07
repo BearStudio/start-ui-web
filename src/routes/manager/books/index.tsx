@@ -3,6 +3,11 @@ import { z } from 'zod';
 
 import { PageBooks } from '@/features/book/manager/page-books';
 
+const RouteComponent = () => {
+  const search = Route.useSearch();
+  return <PageBooks search={search} />;
+};
+
 export const Route = createFileRoute('/manager/books/')({
   component: RouteComponent,
   validateSearch: z.object({
@@ -12,8 +17,3 @@ export const Route = createFileRoute('/manager/books/')({
     middlewares: [stripSearchParams({ searchTerm: '' })],
   },
 });
-
-function RouteComponent() {
-  const search = Route.useSearch();
-  return <PageBooks search={search} />;
-}

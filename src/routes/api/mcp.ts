@@ -104,7 +104,7 @@ const handleAuthenticatedRequest = createMcpProtectedRequestHandler(
   }
 );
 
-async function handle({ request }: { request: Request }) {
+const handle = async ({ request }: { request: Request }) => {
   if (!envServer.MCP_ENABLED) {
     return new Response('Not Found', { status: 404 });
   }
@@ -113,9 +113,9 @@ async function handle({ request }: { request: Request }) {
     originRejectionResponse(request, corsOrigin) ??
     (await handleAuthenticatedRequest(request));
   return withCorsHeaders(response, corsOrigin);
-}
+};
 
-async function handlePreflight({ request }: { request: Request }) {
+const handlePreflight = async ({ request }: { request: Request }) => {
   if (!envServer.MCP_ENABLED) {
     return new Response('Not Found', { status: 404 });
   }
@@ -140,7 +140,7 @@ async function handlePreflight({ request }: { request: Request }) {
       vary: 'Origin, Access-Control-Request-Headers',
     },
   });
-}
+};
 
 export const Route = createFileRoute('/api/mcp')({
   server: {

@@ -22,7 +22,7 @@ export interface FormFieldControllerContextValue<
 export const FormFieldControllerContext =
   createContext<FormFieldControllerContextValue | null>(null);
 
-export function useFormFieldController() {
+export const useFormFieldController = () => {
   const context = use(FormFieldControllerContext);
 
   if (!context)
@@ -31,4 +31,4 @@ export function useFormFieldController() {
     );
 
   return context;
-}
+};

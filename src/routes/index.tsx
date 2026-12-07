@@ -4,6 +4,8 @@ import { authClient } from '@/features/auth/client';
 import type { Role } from '@/features/auth/permissions';
 import { initAuthSsr } from '@/features/auth/session';
 
+const RouteComponent = () => null;
+
 export const Route = createFileRoute('/')({
   component: RouteComponent,
   beforeLoad: async () => {
@@ -27,7 +29,3 @@ export const Route = createFileRoute('/')({
     throw redirect({ to: '/app' });
   },
 });
-
-function RouteComponent() {
-  return null;
-}

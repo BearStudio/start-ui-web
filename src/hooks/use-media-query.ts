@@ -2,7 +2,7 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 const getServerSnapshot = () => false;
 
-export function useMediaQuery(query: string) {
+export const useMediaQuery = (query: string) => {
   const subscribe = useCallback(
     (onStoreChange: () => unknown) => {
       const matchMedia = window.matchMedia(query);
@@ -18,4 +18,4 @@ export function useMediaQuery(query: string) {
   const getSnapshot = () => window.matchMedia(query).matches;
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-}
+};

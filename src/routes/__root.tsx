@@ -32,6 +32,31 @@ const initSsrApp = createServerFn({ method: 'GET' }).handler(() => ({
   language: getUserLanguage(),
 }));
 
+const RootComponent = () => (
+  <RootDocument>
+    <Providers>
+      <Outlet />
+      <TanStackDevtools
+        config={{
+          // Disable keyboard shortcut
+          openHotkey: [],
+        }}
+        plugins={[
+          { name: 'Tanstack Query', render: <ReactQueryDevtoolsPanel /> },
+          {
+            name: 'Tanstack Router',
+            render: <TanStackRouterDevtoolsPanel />,
+          },
+          {
+            name: 'MailDev iframe',
+            render: <MailDevDevtoolPanel />,
+          },
+        ]}
+      />
+    </Providers>
+  </RootDocument>
+);
+
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
 }>()({
@@ -113,34 +138,7 @@ export const Route = createRootRouteWithContext<{
 
 export const RootRouteApi = getRouteApi('__root__');
 
-function RootComponent() {
-  return (
-    <RootDocument>
-      <Providers>
-        <Outlet />
-        <TanStackDevtools
-          config={{
-            // Disable keyboard shortcut
-            openHotkey: [],
-          }}
-          plugins={[
-            { name: 'Tanstack Query', render: <ReactQueryDevtoolsPanel /> },
-            {
-              name: 'Tanstack Router',
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-            {
-              name: 'MailDev iframe',
-              render: <MailDevDevtoolPanel />,
-            },
-          ]}
-        />
-      </Providers>
-    </RootDocument>
-  );
-}
-
-function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+const RootDocument = ({ children }: Readonly<{ children: ReactNode }>) => {
   const { i18n: i18nInstance } = useTranslation();
   syncLanguage(i18nInstance.language);
 
@@ -169,4 +167,4 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       </body>
     </html>
   );
-}
+};

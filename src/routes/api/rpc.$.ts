@@ -18,7 +18,7 @@ const handler = new RPCHandler(router, {
   ],
 });
 
-async function handle({ request }: { request: Request }) {
+const handle = async ({ request }: { request: Request }) => {
   const { response } = await handler.handle(request, {
     prefix: '/api/rpc',
     // Provide initial context if needed
@@ -26,7 +26,7 @@ async function handle({ request }: { request: Request }) {
   });
 
   return response ?? new Response('Not Found', { status: 404 });
-}
+};
 
 export const Route = createFileRoute('/api/rpc/$')({
   server: {

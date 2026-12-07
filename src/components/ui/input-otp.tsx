@@ -37,13 +37,13 @@ const useInputOTPContext = () => {
   return ctx;
 };
 
-function InputOTP({
+const InputOTP = ({
   className,
   containerClassName,
   size,
   ...props
 }: Omit<React.ComponentProps<typeof OTPInput>, 'size' | 'render'> &
-  VariantProps<typeof inputOTPVariants> & { children: ReactNode }) {
+  VariantProps<typeof inputOTPVariants> & { children: ReactNode }) => {
   const invalid = !!props['aria-invalid'];
   const value = React.useMemo(
     () => ({
@@ -71,25 +71,26 @@ function InputOTP({
       />
     </InputOTPContext>
   );
-}
+};
 
-function InputOTPGroup({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="input-otp-group"
-      className={cn('flex items-center', className)}
-      {...props}
-    />
-  );
-}
+const InputOTPGroup = ({
+  className,
+  ...props
+}: React.ComponentProps<'div'>) => (
+  <div
+    data-slot="input-otp-group"
+    className={cn('flex items-center', className)}
+    {...props}
+  />
+);
 
-function InputOTPSlot({
+const InputOTPSlot = ({
   index,
   className,
   ...props
 }: React.ComponentProps<'div'> & {
   index: number;
-}) {
+}) => {
   const ctx = useInputOTPContext();
   const { char, hasFakeCaret, isActive } =
     React.use(OTPInputContextFromLib)?.slots[index] ?? {};
@@ -110,14 +111,12 @@ function InputOTPSlot({
       )}
     </div>
   );
-}
+};
 
-function InputOTPSeparator({ ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div data-slot="input-otp-separator" role="separator" {...props}>
-      <MinusIcon />
-    </div>
-  );
-}
+const InputOTPSeparator = ({ ...props }: React.ComponentProps<'div'>) => (
+  <div data-slot="input-otp-separator" role="separator" {...props}>
+    <MinusIcon />
+  </div>
+);
 
 export { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot };

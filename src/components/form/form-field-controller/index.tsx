@@ -8,7 +8,7 @@ import { fieldComponents } from '@/components/form/_fields';
 import type { NonGenericFormFieldControllerContextValue } from './context';
 import { FormFieldControllerContext } from './context';
 
-export function FormFieldController<
+export const FormFieldController = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
   TTransformedValues extends FieldValues = TFieldValues,
@@ -27,7 +27,7 @@ export function FormFieldController<
     Omit<ControllerProps<TFieldValues, TName, TTransformedValues>, 'render'> & {
       displayError?: boolean;
     }
-) {
+) => {
   const {
     name,
     control,
@@ -58,9 +58,9 @@ export function FormFieldController<
       )}
     />
   );
-}
+};
 
-function FormFieldControllerRender<
+const FormFieldControllerRender = <
   TFieldValues extends FieldValues,
   TName extends FieldPath<TFieldValues>,
 >({
@@ -76,7 +76,7 @@ function FormFieldControllerRender<
   displayError: boolean;
   fieldProps: Record<string, unknown>;
   customRender?: ControllerProps<TFieldValues, TName>['render'];
-}) {
+}) => {
   const contextValue = useMemo(
     () => ({ type, displayError, field, fieldState }),
     [type, displayError, field, fieldState]
@@ -96,4 +96,4 @@ function FormFieldControllerRender<
       {fieldContent}
     </FormFieldControllerContext>
   );
-}
+};

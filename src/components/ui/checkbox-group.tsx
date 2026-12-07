@@ -3,11 +3,9 @@ import { CheckboxGroup as CheckboxGroupPrimitive } from '@base-ui/react/checkbox
 import { cn } from '@/lib/tailwind/utils';
 
 type CheckboxGroupProps = CheckboxGroupPrimitive.Props;
-export function CheckboxGroup({ className, ...props }: CheckboxGroupProps) {
-  return (
-    <CheckboxGroupPrimitive
-      className={cn('flex flex-col gap-2', className)}
-      {...props}
-    />
-  );
-}
+export const CheckboxGroup = ({ className, ...props }: CheckboxGroupProps) => (
+  <CheckboxGroupPrimitive
+    className={cn('flex flex-col gap-2', className)}
+    {...props}
+  />
+);
