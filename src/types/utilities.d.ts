@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/redundant-type-aliases */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * Use this type to temporary bypass to `any` without writting `any`

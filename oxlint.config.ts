@@ -128,7 +128,6 @@ export default defineConfig({
     ...landmines.jsPlugins,
     '@tanstack/eslint-plugin-query',
     '@tanstack/eslint-plugin-router',
-    'eslint-plugin-sonarjs',
     'eslint-plugin-storybook',
   ],
   rules: {
@@ -142,8 +141,6 @@ export default defineConfig({
     '@tanstack/query/prefer-query-options': 'error',
     '@tanstack/router/create-route-property-order': 'warn',
     '@tanstack/router/route-param-names': 'error',
-    'sonarjs/cognitive-complexity': ['warn', 50],
-    'sonarjs/prefer-immediate-return': 'warn',
     'shadcn/no-restyle': [
       'error',
       {

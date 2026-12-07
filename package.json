@@ -148,7 +148,6 @@
     "@vueless/storybook-dark-mode": "10.0.8",
     "cross-env": "10.1.0",
     "dotenv-cli": "11.1.0",
-    "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-storybook": "10.6.9",
     "jiti": "2.7.0",
     "lefthook": "2.2.4",
