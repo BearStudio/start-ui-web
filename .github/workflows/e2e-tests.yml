@@ -38,13 +38,11 @@ jobs:
           POSTGRES_USER: startui
           POSTGRES_DB: startui
         options: >-
-          --health-cmd pg_isready
-          --health-interval 1s
+          --health-cmd pg_isready --health-interval 1s
       maildev:
         image: maildev/maildev:2.2.1
         options: >-
-          --health-cmd "wget --spider --no-verbose --tries=1 -T 3 http://localhost:1080/healthz"
-          --health-interval 1s
+          --health-cmd "wget --spider --no-verbose --tries=1 -T 3 http://localhost:1080/healthz" --health-interval 1s
     strategy:
       fail-fast: false
       matrix:

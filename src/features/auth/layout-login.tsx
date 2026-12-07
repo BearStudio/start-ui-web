@@ -8,8 +8,8 @@ import { ThemeSwitcher } from '@/components/ui/theme-switcher';
 import { useMascotState } from '@/features/auth/mascot';
 
 import image from './layout-login-image.jpg';
-import mascot from './mascot.png';
 import mascotError from './mascot-error.png';
+import mascot from './mascot.png';
 
 export const LayoutLogin = (props: {
   children?: ReactNode;
