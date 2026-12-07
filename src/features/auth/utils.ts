@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 
 import { authClient } from '@/features/auth/client';
 import { isOAuthFlowSearch } from '@/features/auth/oauth';
-import { Role } from '@/features/auth/permissions';
+import type { Role } from '@/features/auth/permissions';
 import { useSession } from '@/features/auth/use-session';
 
 export const useRedirectAfterLogin = () => {

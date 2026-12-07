@@ -1,25 +1,21 @@
 import { getUiState } from '@bearstudio/ui-state';
-import {
-  type ClientUploadError,
-  type FileUploadInfo,
-  uploadFile,
-  type UploadStatus,
+import { uploadFile } from '@better-upload/client';
+import type {
+  ClientUploadError,
+  FileUploadInfo,
+  UploadStatus,
 } from '@better-upload/client';
 import { useMutation } from '@tanstack/react-query';
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
+import type { VariantProps } from 'class-variance-authority';
 import {
   CircleAlertIcon,
   FileIcon,
   UploadCloudIcon,
   XIcon,
 } from 'lucide-react';
-import {
-  type ChangeEvent,
-  type ComponentProps,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { ChangeEvent, ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import { match } from 'ts-pattern';
 
@@ -94,10 +90,10 @@ const filePreviewVariants = cva(
   }
 );
 
-export type UploadInputDefaultValue = {
+export interface UploadInputDefaultValue {
   name: string;
   url?: string;
-};
+}
 
 export type UploadInputProps = VariantProps<typeof uploadInputVariants> & {
   uploadRoute: UploadRoutes;
@@ -144,29 +140,29 @@ export const UploadInput = ({
   const dragCounterRef = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       if (thumbnailUrl) {
         URL.revokeObjectURL(thumbnailUrl);
       }
-    };
-  }, [thumbnailUrl]);
+    },
+    [thumbnailUrl]
+  );
 
   const showDefault =
     !!defaultValue && !selectedFile && defaultValue !== clearedDefaultValue;
 
   const uploadMutation = useMutation({
     mutationKey: ['fileUpload', uploadRoute],
-    mutationFn: async (file: File) => {
-      return uploadFile({
+    mutationFn: async (file: File) =>
+      uploadFile({
         file,
         route: uploadRoute,
         onFileStateChange: ({ file }) => {
           onUploadStateChange?.(file);
         },
         metadata: getMetadata?.(file),
-      });
-    },
+      }),
     onSuccess: ({ file }) => {
       onSuccess?.(file);
     },

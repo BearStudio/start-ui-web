@@ -1,9 +1,4 @@
-import {
-  type ComponentProps,
-  Fragment,
-  type ReactElement,
-  type ReactNode,
-} from 'react';
+import type { ComponentProps, ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useFormField } from '@/components/form/form-field';
@@ -13,7 +8,6 @@ import { FormFieldError } from '@/components/form/form-field-error';
 import type { FieldProps } from '@/components/form/types';
 import {
   Combobox,
-  type ComboboxChangeEventDetails,
   ComboboxChip,
   ComboboxChips,
   ComboboxChipsInput,
@@ -22,16 +16,19 @@ import {
   ComboboxEmpty,
   ComboboxItem,
   ComboboxList,
-  type ComboboxProps,
   ComboboxValue,
   useComboboxAnchor,
 } from '@/components/ui/combobox';
+import type {
+  ComboboxChangeEventDetails,
+  ComboboxProps,
+} from '@/components/ui/combobox';
 
-type Item = {
+interface Item {
   label: string;
   value: ExplicitAny;
   disabled?: boolean;
-};
+}
 
 export const FieldComboboxMultiple = <TItem extends Item>(
   props: FieldProps<
@@ -52,7 +49,7 @@ export const FieldComboboxMultiple = <TItem extends Item>(
         children?: (item: TItem) => ReactElement;
         emptyContent?: ReactNode;
         onValueChange?: (
-          value: Array<TItem['value']>,
+          value: TItem['value'][],
           eventDetails: ComboboxChangeEventDetails
         ) => void;
       } & Pick<ComponentProps<typeof ComboboxChipsInput>, 'placeholder'>
@@ -97,7 +94,7 @@ export const FieldComboboxMultiple = <TItem extends Item>(
         <ComboboxChips ref={anchor}>
           <ComboboxValue>
             {(items: TItem[]) => (
-              <Fragment>
+              <>
                 {items?.map((item) => (
                   <ComboboxChip key={item.value}>{item.label}</ComboboxChip>
                 ))}
@@ -110,7 +107,7 @@ export const FieldComboboxMultiple = <TItem extends Item>(
                   {...inputProps}
                 />
                 {!!showClear && <ComboboxClear />}
-              </Fragment>
+              </>
             )}
           </ComboboxValue>
         </ComboboxChips>

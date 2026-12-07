@@ -1,10 +1,8 @@
+import type { ChevronProps, DayPickerProps, NavProps } from '@daypicker/react';
 import {
-  ChevronProps,
   DayPicker,
-  type DayPickerProps,
   labelNext,
   labelPrevious,
-  NavProps,
   useDayPicker,
 } from '@daypicker/react';
 import { enUS } from '@daypicker/react/locale';

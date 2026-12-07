@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/tailwind/utils';
 
@@ -9,18 +9,16 @@ import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 export const PageLayoutContainer = (props: {
   children?: ReactNode;
   className?: string;
-}) => {
-  return (
-    <div
-      className={cn(
-        'mx-auto flex w-full max-w-7xl min-w-0 flex-1 flex-col px-4',
-        props.className
-      )}
-    >
-      {props.children}
-    </div>
-  );
-};
+}) => (
+  <div
+    className={cn(
+      'mx-auto flex w-full max-w-7xl min-w-0 flex-1 flex-col px-4',
+      props.className
+    )}
+  >
+    {props.children}
+  </div>
+);
 
 export const PageLayoutTopBar = (props: {
   children?: ReactNode;
@@ -77,54 +75,48 @@ export const PageLayoutTopBar = (props: {
 export const PageLayoutTopBarTitle = (props: {
   children?: ReactNode;
   className?: string;
-}) => {
-  return (
-    <h1
-      className={cn(
-        'min-w-0 truncate text-base font-medium md:text-sm',
-        props.className
-      )}
-    >
-      {props.children}
-    </h1>
-  );
-};
+}) => (
+  <h1
+    className={cn(
+      'min-w-0 truncate text-base font-medium md:text-sm',
+      props.className
+    )}
+  >
+    {props.children}
+  </h1>
+);
 
 export const PageLayoutContent = (props: {
   noContainer?: boolean;
   children?: ReactNode;
   className?: string;
   containerClassName?: string;
-}) => {
-  return (
-    <div className="relative flex flex-1 flex-col">
-      <div className="absolute inset-0">
-        <ScrollArea className="h-full">
-          <div className={cn('flex flex-1 flex-col', props.className)}>
-            {props.noContainer ? (
-              props.children
-            ) : (
-              <PageLayoutContainer
-                className={cn('py-4', props.containerClassName)}
-              >
-                {props.children}
-              </PageLayoutContainer>
-            )}
-          </div>
-          <div className="h-safe-bottom w-full" />
-        </ScrollArea>
-      </div>
+}) => (
+  <div className="relative flex flex-1 flex-col">
+    <div className="absolute inset-0">
+      <ScrollArea className="h-full">
+        <div className={cn('flex flex-1 flex-col', props.className)}>
+          {props.noContainer ? (
+            props.children
+          ) : (
+            <PageLayoutContainer
+              className={cn('py-4', props.containerClassName)}
+            >
+              {props.children}
+            </PageLayoutContainer>
+          )}
+        </div>
+        <div className="h-safe-bottom w-full" />
+      </ScrollArea>
     </div>
-  );
-};
+  </div>
+);
 
 export const PageLayout = (props: {
   children?: ReactNode;
   className?: string;
-}) => {
-  return (
-    <div className={cn('flex flex-1 flex-col', props.className)}>
-      {props.children}
-    </div>
-  );
-};
+}) => (
+  <div className={cn('flex flex-1 flex-col', props.className)}>
+    {props.children}
+  </div>
+);

@@ -1,6 +1,7 @@
 import { useRender } from '@base-ui/react/use-render';
 import { useRouter } from '@tanstack/react-router';
-import { cva, VariantProps } from 'class-variance-authority';
+import type { VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { PanelLeftIcon } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -34,7 +35,7 @@ const SIDEBAR_WIDTH_MOBILE = '18rem';
 const SIDEBAR_WIDTH_ICON = '3rem';
 const SIDEBAR_KEYBOARD_SHORTCUT = 'b';
 
-type SidebarContextProps = {
+interface SidebarContextProps {
   state: 'expanded' | 'collapsed';
   open: boolean;
   setOpen: (open: boolean) => void;
@@ -42,7 +43,7 @@ type SidebarContextProps = {
   setOpenMobile: (open: boolean) => void;
   isMobile: boolean;
   toggleSidebar: () => void;
-};
+}
 
 const SidebarContext = React.createContext<SidebarContextProps | null>(null);
 
@@ -92,9 +93,11 @@ function SidebarProvider({
   );
 
   // Helper to toggle the sidebar.
-  const toggleSidebar = React.useCallback(() => {
-    return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open);
-  }, [isMobile, setOpen, setOpenMobile]);
+  const toggleSidebar = React.useCallback(
+    () =>
+      isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open),
+    [isMobile, setOpen, setOpenMobile]
+  );
 
   // Adds a keyboard shortcut to toggle the sidebar.
   React.useEffect(() => {
@@ -178,12 +181,13 @@ function Sidebar({
     return () => unsub?.();
   });
 
-  React.useEffect(() => {
-    return () => {
+  React.useEffect(
+    () => () => {
       //@ts-expect-error Remove the 'pointer-events: none' from the sidebar
       document.body.style.pointerEvents = null;
-    };
-  }, []);
+    },
+    []
+  );
 
   if (collapsible === 'none') {
     return (
@@ -217,7 +221,7 @@ function Sidebar({
         >
           <SheetHeader className="sr-only">
             <SheetTitle>{t('components:sidebar.title')}</SheetTitle>
-            <SheetDescription></SheetDescription>
+            <SheetDescription />
           </SheetHeader>
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
@@ -635,10 +639,12 @@ function SidebarMenuSkeleton({
   showIcon?: boolean;
 }) {
   // Random width between 50 to 90%.
-  const width = React.useMemo(() => {
-    // eslint-disable-next-line react-hooks/purity
-    return `${Math.floor(Math.random() * 40) + 50}%`;
-  }, []);
+  const width = React.useMemo(
+    () =>
+      // eslint-disable-next-line react-hooks/purity
+      `${Math.floor(Math.random() * 40) + 50}%`,
+    []
+  );
 
   return (
     <div

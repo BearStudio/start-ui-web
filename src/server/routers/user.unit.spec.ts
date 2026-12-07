@@ -50,7 +50,7 @@ const mockSessionFromDb = {
   token: 'session-token-1',
   createdAt: now,
   updatedAt: now,
-  expiresAt: new Date(Date.now() + 86400000),
+  expiresAt: new Date(Date.now() + 86_400_000),
 };
 
 describe('user router', () => {
@@ -61,7 +61,7 @@ describe('user router', () => {
 
       const result = await call(userRouter.getAll, {});
 
-      expect(result).toEqual({
+      expect(result).toStrictEqual({
         items: [mockUserFromDb],
         nextCursor: undefined,
         total: 1,
@@ -133,7 +133,7 @@ describe('user router', () => {
 
       const result = await call(userRouter.getById, { id: 'target-user-1' });
 
-      expect(result).toEqual(mockUserFromDb);
+      expect(result).toStrictEqual(mockUserFromDb);
     });
 
     it('should throw NOT_FOUND when user does not exist', async () => {
@@ -197,7 +197,7 @@ describe('user router', () => {
 
       const result = await call(userRouter.create, createInput);
 
-      expect(result).toEqual(createdUser);
+      expect(result).toStrictEqual(createdUser);
     });
 
     it('should throw CONFLICT on unique constraint violation (P2002)', async () => {
@@ -277,7 +277,7 @@ describe('user router', () => {
 
       const result = await call(userRouter.updateById, updateInput);
 
-      expect(result).toEqual(updatedUser);
+      expect(result).toStrictEqual(updatedUser);
     });
 
     it('should prevent changing own role', async () => {
@@ -465,7 +465,7 @@ describe('user router', () => {
         userId: 'target-user-1',
       });
 
-      expect(result).toEqual({
+      expect(result).toStrictEqual({
         items: [mockSessionFromDb],
         nextCursor: undefined,
         total: 1,

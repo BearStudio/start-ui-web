@@ -1,4 +1,4 @@
-import { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { match } from 'ts-pattern';
 
 import { cn } from '@/lib/tailwind/utils';

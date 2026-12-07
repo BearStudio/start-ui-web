@@ -1,8 +1,8 @@
-import { Meta } from '@storybook/tanstack-react';
+import type { Meta } from '@storybook/tanstack-react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
-import { Sonner } from '@/components/ui/sonner';
+import type { Sonner } from '@/components/ui/sonner';
 
 export default {
   title: 'Sonner',
@@ -16,14 +16,12 @@ export default {
   },
 } satisfies Meta<typeof Sonner>;
 
-export const Default = () => {
-  return (
-    <Button
-      onClick={() =>
-        toast.success('Hey there, thanks for checking out Start UI! [web]')
-      }
-    >
-      Show toast
-    </Button>
-  );
-};
+export const Default = () => (
+  <Button
+    onClick={() =>
+      toast.success('Hey there, thanks for checking out Start UI! [web]')
+    }
+  >
+    Show toast
+  </Button>
+);

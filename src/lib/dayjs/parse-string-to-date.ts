@@ -1,8 +1,8 @@
 import dayjs from 'dayjs';
 
 const spacers = [' ', '.', '/', '-', '_'];
-const DD_MM = (year?: 'YY' | 'YYYY') => {
-  return spacers.flatMap((spacer) => {
+const DD_MM = (year?: 'YY' | 'YYYY') =>
+  spacers.flatMap((spacer) => {
     const yearFormat = year ? `${spacer}${year}` : '';
     return [
       `D${spacer}M${yearFormat}`,
@@ -11,13 +11,9 @@ const DD_MM = (year?: 'YY' | 'YYYY') => {
       `DD${spacer}MM${yearFormat}`,
     ];
   });
-};
 
-export const parseStringToDate = (
-  input: string,
-  extraFormats: Array<string> = []
-) => {
-  return dayjs(
+export const parseStringToDate = (input: string, extraFormats: string[] = []) =>
+  dayjs(
     input,
     [
       ...extraFormats,
@@ -32,4 +28,3 @@ export const parseStringToDate = (
     ],
     true
   ).toDate();
-};

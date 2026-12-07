@@ -60,10 +60,10 @@ describe('SearchInput', () => {
 
     const textbox = page.getByRole('textbox');
     await user.fill(textbox, 'abc');
-    await expect.poll(() => onChange.mock.calls).toEqual([['abc']]);
+    await expect.poll(() => onChange.mock.calls).toStrictEqual([['abc']]);
 
     await user.keyboard('{Escape}');
-    await expect.poll(() => onChange.mock.calls).toEqual([['abc'], ['']]);
+    await expect.poll(() => onChange.mock.calls).toStrictEqual([['abc'], ['']]);
   });
 
   it('should call onChange when the value is cleared', async () => {
@@ -74,6 +74,6 @@ describe('SearchInput', () => {
     await user.click(page.getByRole('textbox'));
     await user.keyboard('{Escape}');
 
-    await expect.poll(() => onChange.mock.calls).toEqual([['']]);
+    await expect.poll(() => onChange.mock.calls).toStrictEqual([['']]);
   });
 });

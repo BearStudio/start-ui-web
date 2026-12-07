@@ -25,9 +25,7 @@ export default {
   },
 } satisfies Meta<typeof DateInput>;
 
-export const Default = () => {
-  return <DateInput onChange={onSubmit} />;
-};
+export const Default = () => <DateInput onChange={onSubmit} />;
 
 export const ExternalState = () => {
   const [date, setDate] = useState<Date | null>(null);

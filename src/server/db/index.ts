@@ -52,7 +52,7 @@ function createPrisma() {
 
 const globalForPrisma = globalThis as unknown as {
   prisma: ReturnType<typeof createPrisma> | undefined;
-  serverTiming?: Array<{ key: string; duration: string }>;
+  serverTiming?: { key: string; duration: string }[];
 };
 
 export const db = globalForPrisma.prisma ?? createPrisma();

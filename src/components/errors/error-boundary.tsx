@@ -1,9 +1,8 @@
 import { CheckIcon, CircleAlertIcon, CopyIcon } from 'lucide-react';
-import { PropsWithChildren, useState } from 'react';
-import {
-  ErrorBoundary as ReactErrorBoundary,
-  FallbackProps,
-} from 'react-error-boundary';
+import type { PropsWithChildren } from 'react';
+import { useState } from 'react';
+import type { FallbackProps } from 'react-error-boundary';
+import { ErrorBoundary as ReactErrorBoundary } from 'react-error-boundary';
 import { useTranslation } from 'react-i18next';
 
 import { useClipboard } from '@/hooks/use-clipboard';
@@ -92,6 +91,6 @@ const ErrorFallback = (props: FallbackProps) => {
   );
 };
 
-export const ErrorBoundary = (props: PropsWithChildren<unknown>) => {
-  return <ReactErrorBoundary FallbackComponent={ErrorFallback} {...props} />;
-};
+export const ErrorBoundary = (props: PropsWithChildren<unknown>) => (
+  <ReactErrorBoundary FallbackComponent={ErrorFallback} {...props} />
+);

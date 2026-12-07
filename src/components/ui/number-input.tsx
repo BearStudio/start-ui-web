@@ -1,6 +1,7 @@
 import { NumberField } from '@base-ui/react/number-field';
 import { ChevronDown, ChevronUp, Minus, Plus } from 'lucide-react';
-import { ComponentProps, useRef } from 'react';
+import type { ComponentProps } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mergeRefs } from 'react-merge-refs';
 import { match } from 'ts-pattern';

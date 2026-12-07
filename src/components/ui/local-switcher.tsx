@@ -1,7 +1,8 @@
 import { CheckIcon, ChevronsUpDownIcon, LanguagesIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { AVAILABLE_LANGUAGES, LanguageKey } from '@/lib/i18n/constants';
+import type { LanguageKey } from '@/lib/i18n/constants';
+import { AVAILABLE_LANGUAGES } from '@/lib/i18n/constants';
 import { cn } from '@/lib/tailwind/utils';
 
 import { Button } from '@/components/ui/button';

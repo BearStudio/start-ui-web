@@ -8,73 +8,67 @@ export default {
   title: 'Upload/UploadButton',
 } satisfies Meta<typeof UploadButton>;
 
-export const Default = () => {
-  return (
+export const Default = () => (
+  <UploadButton
+    uploadRoute="bookCover"
+    inputProps={{
+      accept: 'image/png,image/jpeg,image/gif',
+    }}
+    onSuccess={(file) => console.log('uploaded file', file)}
+    onError={() => toast.error('Cannot upload in storybook')}
+  />
+);
+
+export const WithChildren = () => (
+  <div className="flex space-x-2">
     <UploadButton
       uploadRoute="bookCover"
-      inputProps={{
-        accept: 'image/png,image/jpeg,image/gif',
-      }}
       onSuccess={(file) => console.log('uploaded file', file)}
       onError={() => toast.error('Cannot upload in storybook')}
-    />
-  );
-};
+    >
+      <UploadIcon />
+      Upload a new file
+    </UploadButton>
 
-export const WithChildren = () => {
-  return (
-    <div className="flex space-x-2">
-      <UploadButton
-        uploadRoute="bookCover"
-        onSuccess={(file) => console.log('uploaded file', file)}
-        onError={() => toast.error('Cannot upload in storybook')}
-      >
-        <UploadIcon />
-        Upload a new file
-      </UploadButton>
+    <UploadButton
+      uploadRoute="bookCover"
+      onSuccess={(file) => console.log('uploaded file', file)}
+      onError={() => toast.error('Cannot upload in storybook')}
+    >
+      Upload a new file
+      <UploadIcon />
+    </UploadButton>
 
-      <UploadButton
-        uploadRoute="bookCover"
-        onSuccess={(file) => console.log('uploaded file', file)}
-        onError={() => toast.error('Cannot upload in storybook')}
-      >
-        Upload a new file
-        <UploadIcon />
-      </UploadButton>
+    <UploadButton
+      uploadRoute="bookCover"
+      onSuccess={(file) => console.log('uploaded file', file)}
+      onError={() => toast.error('Cannot upload in storybook')}
+    >
+      Upload a new file
+    </UploadButton>
+  </div>
+);
 
-      <UploadButton
-        uploadRoute="bookCover"
-        onSuccess={(file) => console.log('uploaded file', file)}
-        onError={() => toast.error('Cannot upload in storybook')}
-      >
-        Upload a new file
-      </UploadButton>
-    </div>
-  );
-};
+export const Disabled = () => (
+  <div className="flex space-x-2">
+    <UploadButton
+      disabled
+      uploadRoute="bookCover"
+      onSuccess={(file) => console.log('uploaded file', file)}
+      onError={() => toast.error('Cannot upload in storybook')}
+    >
+      <UploadIcon />
+      Upload a new file
+    </UploadButton>
 
-export const Disabled = () => {
-  return (
-    <div className="flex space-x-2">
-      <UploadButton
-        disabled
-        uploadRoute="bookCover"
-        onSuccess={(file) => console.log('uploaded file', file)}
-        onError={() => toast.error('Cannot upload in storybook')}
-      >
-        <UploadIcon />
-        Upload a new file
-      </UploadButton>
-
-      <UploadButton
-        disabled
-        uploadRoute="bookCover"
-        onSuccess={(file) => console.log('uploaded file', file)}
-        onError={() => toast.error('Cannot upload in storybook')}
-      >
-        Upload a new file
-        <UploadIcon />
-      </UploadButton>
-    </div>
-  );
-};
+    <UploadButton
+      disabled
+      uploadRoute="bookCover"
+      onSuccess={(file) => console.log('uploaded file', file)}
+      onError={() => toast.error('Cannot upload in storybook')}
+    >
+      Upload a new file
+      <UploadIcon />
+    </UploadButton>
+  </div>
+);

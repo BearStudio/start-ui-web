@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/card';
 
 import { authClient } from '@/features/auth/client';
-import { Role } from '@/features/auth/permissions';
+import type { Role } from '@/features/auth/permissions';
 import { useSession } from '@/features/auth/use-session';
 
 export const DemoAppSwitch = () => {

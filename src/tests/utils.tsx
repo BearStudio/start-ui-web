@@ -1,19 +1,18 @@
-import { ReactElement } from 'react';
-import { ComponentRenderOptions, render } from 'vitest-browser-react';
+import type { ReactElement } from 'react';
+import type { ComponentRenderOptions } from 'vitest-browser-react';
+import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 
 import { Providers } from '@/providers';
 
-const WithProviders = ({ children }: { children: React.ReactNode }) => {
-  return <Providers>{children}</Providers>;
-};
+const WithProviders = ({ children }: { children: React.ReactNode }) => (
+  <Providers>{children}</Providers>
+);
 
 const customRender = (
   ui: ReactElement,
   options?: Omit<ComponentRenderOptions, 'wrapper'>
-) => {
-  return render(ui, { wrapper: WithProviders, ...options });
-};
+) => render(ui, { wrapper: WithProviders, ...options });
 
 // Custom Render
 // https://testing-library.com/docs/react-testing-library/setup#custom-render

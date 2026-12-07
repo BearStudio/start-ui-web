@@ -1,15 +1,16 @@
-import { createContext, ReactNode, use, useId, useMemo } from 'react';
+import type { ReactNode } from 'react';
+import { createContext, use, useId, useMemo } from 'react';
 
 import { cn } from '@/lib/tailwind/utils';
 
-import { FormFieldSize } from '@/components/form/types';
+import type { FormFieldSize } from '@/components/form/types';
 
-type FormFieldProps = {
+interface FormFieldProps {
   id?: string;
   size?: FormFieldSize;
   children?: ReactNode;
   className?: string;
-};
+}
 
 export const FormField = (props: FormFieldProps) => {
   const _id = useId();
@@ -35,13 +36,13 @@ export const FormField = (props: FormFieldProps) => {
   );
 };
 
-type FormFieldContextValue = {
+interface FormFieldContextValue {
   id: string;
   labelId: string;
   descriptionId: string;
   errorId: string;
   size?: FormFieldSize;
-};
+}
 
 export const FormFieldContext = createContext<FormFieldContextValue | null>(
   null
@@ -61,6 +62,4 @@ export const useFormField = () => {
   };
 };
 
-export const useFormFieldUnsafe = () => {
-  return use(FormFieldContext);
-};
+export const useFormFieldUnsafe = () => use(FormFieldContext);

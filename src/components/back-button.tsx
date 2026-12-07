@@ -1,5 +1,5 @@
 import { ArrowLeftIcon } from 'lucide-react';
-import { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useNavigateBack } from '@/hooks/use-navigate-back';

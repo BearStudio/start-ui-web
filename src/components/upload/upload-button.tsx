@@ -1,18 +1,13 @@
-import {
-  type ClientUploadError,
-  type FileUploadInfo,
-  uploadFile,
-  type UploadStatus,
+import { uploadFile } from '@better-upload/client';
+import type {
+  ClientUploadError,
+  FileUploadInfo,
+  UploadStatus,
 } from '@better-upload/client';
 import { useMutation } from '@tanstack/react-query';
 import { UploadIcon } from 'lucide-react';
-import {
-  type ChangeEvent,
-  type ComponentProps,
-  type ReactElement,
-  useId,
-  useRef,
-} from 'react';
+import { useId, useRef } from 'react';
+import type { ChangeEvent, ComponentProps, ReactElement } from 'react';
 
 import { cn } from '@/lib/tailwind/utils';
 
@@ -53,16 +48,15 @@ export const UploadButton = ({
 
   const uploadMutation = useMutation({
     mutationKey: ['fileUpload', uploadRoute],
-    mutationFn: async (file: File) => {
-      return uploadFile({
+    mutationFn: async (file: File) =>
+      uploadFile({
         file,
         route: uploadRoute,
         onFileStateChange: ({ file }) => {
           onUploadStateChange?.(file);
         },
         metadata: getMetadata?.(file),
-      });
-    },
+      }),
     onSuccess: ({ file }) => {
       onSuccess?.(file);
     },
@@ -83,7 +77,7 @@ export const UploadButton = ({
   return (
     <>
       <Button
-        size={!children ? 'icon' : undefined}
+        size={children ? undefined : 'icon'}
         loading={uploadMutation.isPending}
         disabled={uploadMutation.isPending || disabled}
         onClick={() => inputRef.current?.click()}
@@ -98,7 +92,7 @@ export const UploadButton = ({
         }}
         {...rest}
       >
-        {!children ? (icon ?? <UploadIcon />) : children}
+        {children || (icon ?? <UploadIcon />)}
       </Button>
       <input
         {...inputProps}

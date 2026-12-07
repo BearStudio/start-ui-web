@@ -1,5 +1,6 @@
 import { SearchIcon } from 'lucide-react';
-import { ComponentProps, ReactNode, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
@@ -53,7 +54,7 @@ const SearchButtonComponent = ({
           <DrawerTitle>
             {label || t('components:searchButton.label')}
           </DrawerTitle>
-          <DrawerDescription></DrawerDescription>
+          <DrawerDescription />
         </DrawerHeader>
         <DrawerBody className="py-4">
           <SearchInput
@@ -77,6 +78,6 @@ const SearchButtonComponent = ({
   );
 };
 
-export const SearchButton = (props: Props) => {
-  return <SearchButtonComponent key={props.value} {...props} />;
-};
+export const SearchButton = (props: Props) => (
+  <SearchButtonComponent key={props.value} {...props} />
+);

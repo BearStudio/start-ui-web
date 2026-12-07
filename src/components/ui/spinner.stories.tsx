@@ -6,14 +6,10 @@ export default {
   title: 'Spinner',
 } satisfies Meta<typeof Spinner>;
 
-export const Default = () => {
-  return <Spinner />;
-};
+export const Default = () => <Spinner />;
 
-export const Full = () => {
-  return (
-    <div className="flex h-48 w-full flex-1 flex-col">
-      <Spinner full />
-    </div>
-  );
-};
+export const Full = () => (
+  <div className="flex h-48 w-full flex-1 flex-col">
+    <Spinner full />
+  </div>
+);

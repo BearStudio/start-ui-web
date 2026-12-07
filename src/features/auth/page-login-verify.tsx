@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from '@tanstack/react-router';
 import { ArrowLeftIcon } from 'lucide-react';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import type { SubmitHandler } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
@@ -22,10 +23,8 @@ import {
 } from '@/features/auth/config';
 import { useMascot } from '@/features/auth/mascot';
 import { isInvalidOAuthQueryError } from '@/features/auth/oauth';
-import {
-  FormFieldsLoginVerify,
-  zFormFieldsLoginVerify,
-} from '@/features/auth/schema';
+import type { FormFieldsLoginVerify } from '@/features/auth/schema';
+import { zFormFieldsLoginVerify } from '@/features/auth/schema';
 import { useSession } from '@/features/auth/use-session';
 import { LoginEmailOtpHint } from '@/features/devtools/login-hint';
 

@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { MAIN_NAV_LINKS, NavLinkItem } from '@/layout/app/main-nav-config';
+import type { NavLinkItem } from '@/layout/app/main-nav-config';
+import { MAIN_NAV_LINKS } from '@/layout/app/main-nav-config';
 
 export const MainNavMobile = () => {
   const { t } = useTranslation(['layout']);

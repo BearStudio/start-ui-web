@@ -1,9 +1,9 @@
 import type { Preview } from '@storybook/tanstack-react';
 import { useDarkMode } from '@vueless/storybook-dark-mode';
 import { StrictMode, useEffect } from 'react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StoryContext } from 'storybook/internal/csf';
+import type { StoryContext } from 'storybook/internal/csf';
 
 import '@/styles/app.css';
 import './preview.css';

@@ -1,6 +1,6 @@
 import { getOpenAPIMeta } from '@orpc/openapi';
 import { DEFAULT_ERROR_STATUS, ORPCError, os } from '@orpc/server';
-import { type ResponseHeadersHandlerPluginContext } from '@orpc/server/plugins';
+import type { ResponseHeadersHandlerPluginContext } from '@orpc/server/plugins';
 import { getRequestHeaders } from '@tanstack/react-start/server';
 import { randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
@@ -9,12 +9,13 @@ import { match } from 'ts-pattern';
 import { DemoModeError, ERROR_STATUS_MAP } from '@/lib/orpc/errors';
 
 import { envClient } from '@/env/client';
-import { Permission } from '@/features/auth/permissions';
+import type { Permission } from '@/features/auth/permissions';
 import { auth } from '@/server/auth';
 import { db } from '@/server/db';
 import { Prisma } from '@/server/db/generated/client';
 import { logger } from '@/server/logger';
-import { MCP_SCOPES, McpPrincipal } from '@/server/mcp/config';
+import type { McpPrincipal } from '@/server/mcp/config';
+import { MCP_SCOPES } from '@/server/mcp/config';
 import { timingStore } from '@/server/timing-store';
 
 // OpenAPI meta method defaults to POST when not set
@@ -111,8 +112,8 @@ const base = os
     }
   })
   // Middleware to add database Server Timing header
-  .use(async ({ next, context }) => {
-    return timingStore.run({ prisma: [] }, async () => {
+  .use(async ({ next, context }) =>
+    timingStore.run({ prisma: [] }, async () => {
       const result = await next();
 
       // Add the Server-Timing header if there are timings
@@ -129,8 +130,8 @@ const base = os
       }
 
       return result;
-    });
-  })
+    })
+  )
   // Demo Mode
   .use(async ({ next, procedure, errors }) => {
     if (envClient.VITE_IS_DEMO && getProcedureMethod(procedure) !== 'GET') {

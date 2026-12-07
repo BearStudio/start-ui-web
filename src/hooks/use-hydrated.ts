@@ -2,10 +2,9 @@ import { useSyncExternalStore } from 'react';
 
 const emptySubscribe = () => () => {};
 
-export const useHydrated = () => {
-  return useSyncExternalStore(
+export const useHydrated = () =>
+  useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false
   );
-};

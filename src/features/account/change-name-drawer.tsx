@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
-import { ReactElement, useState } from 'react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -25,10 +26,8 @@ import {
   ResponsiveDrawerTrigger,
 } from '@/components/ui/responsive-drawer';
 
-import {
-  FormFieldsAccountUpdateName,
-  zFormFieldsAccountUpdateName,
-} from '@/features/account/schema';
+import type { FormFieldsAccountUpdateName } from '@/features/account/schema';
+import { zFormFieldsAccountUpdateName } from '@/features/account/schema';
 import { useSession } from '@/features/auth/use-session';
 
 export const ChangeNameDrawer = (props: { children: ReactElement }) => {

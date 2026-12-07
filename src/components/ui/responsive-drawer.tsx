@@ -1,4 +1,4 @@
-import { type ComponentProps, type CSSProperties } from 'react';
+import type { ComponentProps, CSSProperties } from 'react';
 
 import { useIsMobile } from '@/hooks/use-mobile';
 

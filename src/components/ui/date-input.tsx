@@ -1,26 +1,22 @@
 import dayjs from 'dayjs';
-import {
-  ChangeEvent,
-  ChangeEventHandler,
-  ComponentProps,
-  useState,
-} from 'react';
+import type { ChangeEvent, ChangeEventHandler, ComponentProps } from 'react';
+import { useState } from 'react';
 
 import { parseStringToDate } from '@/lib/dayjs/parse-string-to-date';
 
 import { Input } from '@/components/ui/input';
 
-type UseDayPickerInputManagement = {
+interface UseDayPickerInputManagement {
   inputValue: string;
   setInputValue: (value: string) => void;
   handleInputChange: (e: ChangeEvent<HTMLInputElement>) => void;
   handleInputBlur: (inputValue: string) => void;
-};
-type UseDayPickerInputManagementParams = {
+}
+interface UseDayPickerInputManagementParams {
   dateValue?: Date | null;
   dateFormat: string;
   onChange: (newDate: Date | null) => void;
-};
+}
 export const useDatePickerInputManagement = (
   params: UseDayPickerInputManagementParams
 ): UseDayPickerInputManagement => {
@@ -93,7 +89,7 @@ export const DateInput = ({
 }) => {
   const datePickerInputManagement = useDatePickerInputManagement({
     dateFormat: format,
-    onChange: onChange ?? (() => undefined),
+    onChange: onChange ?? (() => {}),
     dateValue: value,
   });
 

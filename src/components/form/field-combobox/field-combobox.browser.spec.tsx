@@ -78,7 +78,7 @@ test('default value', async () => {
 
   const input = page.getByRole('combobox', {
     name: 'Bearstronaut',
-  }) as unknown as { element(): HTMLInputElement };
+  }) as unknown as { element: () => HTMLInputElement };
   expect(input.element().value).toBe('Yuri Grizzlyrin');
 
   await user.click(page.getByRole('button', { name: 'Submit' }));

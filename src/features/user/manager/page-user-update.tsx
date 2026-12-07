@@ -128,7 +128,7 @@ export const PageUserUpdate = (props: { params: { id: string } }) => {
                 .match(['not-found', 'error'], () => (
                   <AlertCircleIcon className="size-4 text-muted-foreground" />
                 ))
-                .match('default', ({ user }) => <>{user.name || user.email}</>)
+                .match('default', ({ user }) => user.name || user.email)
                 .exhaustive()}
             </PageLayoutTopBarTitle>
           </PageLayoutTopBar>

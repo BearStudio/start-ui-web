@@ -1,4 +1,4 @@
-import { Meta } from '@storybook/tanstack-react';
+import type { Meta } from '@storybook/tanstack-react';
 import { useState } from 'react';
 
 import { NumberInput } from '@/components/ui/number-input';
@@ -7,59 +7,45 @@ export default {
   title: 'NumberInput',
 } satisfies Meta<typeof NumberInput>;
 
-export const Default = () => {
-  return <NumberInput />;
-};
+export const Default = () => <NumberInput />;
 
-export const Placeholder = () => {
-  return <NumberInput placeholder="Enter a number" />;
-};
+export const Placeholder = () => <NumberInput placeholder="Enter a number" />;
 
-export const Invalid = () => {
-  return <NumberInput aria-invalid={true} data-invalid />;
-};
+export const Invalid = () => <NumberInput aria-invalid={true} data-invalid />;
 
-export const Disabled = () => {
-  return (
-    <div className="flex flex-col gap-2">
-      <NumberInput disabled />
-      <NumberInput disabled buttons="classic" />
-      <NumberInput disabled buttons="mobile" />
-    </div>
-  );
-};
+export const Disabled = () => (
+  <div className="flex flex-col gap-2">
+    <NumberInput disabled />
+    <NumberInput disabled buttons="classic" />
+    <NumberInput disabled buttons="mobile" />
+  </div>
+);
 
-export const Readonly = () => {
-  return (
-    <div className="flex flex-col gap-2">
-      <NumberInput readOnly />
-      <NumberInput readOnly buttons="classic" />
-      <NumberInput readOnly buttons="mobile" />
-    </div>
-  );
-};
+export const Readonly = () => (
+  <div className="flex flex-col gap-2">
+    <NumberInput readOnly />
+    <NumberInput readOnly buttons="classic" />
+    <NumberInput readOnly buttons="mobile" />
+  </div>
+);
 
-export const Sizes = () => {
-  return (
-    <div className="flex flex-col gap-2">
-      <NumberInput size="sm" />
-      <NumberInput />
-      <NumberInput size="lg" />
-    </div>
-  );
-};
+export const Sizes = () => (
+  <div className="flex flex-col gap-2">
+    <NumberInput size="sm" />
+    <NumberInput />
+    <NumberInput size="lg" />
+  </div>
+);
 
-export const MinMax = () => {
-  return <NumberInput min={0} max={10} defaultValue={4} />;
-};
+export const MinMax = () => <NumberInput min={0} max={10} defaultValue={4} />;
 
-export const Precision = () => {
-  return <NumberInput format={{ maximumFractionDigits: 3 }} />;
-};
+export const Precision = () => (
+  <NumberInput format={{ maximumFractionDigits: 3 }} />
+);
 
-export const FixedPrecision = () => {
-  return <NumberInput format={{ minimumFractionDigits: 3 }} />;
-};
+export const FixedPrecision = () => (
+  <NumberInput format={{ minimumFractionDigits: 3 }} />
+);
 
 export const Currency = () => {
   const [value, setValue] = useState<number | null>(2025.04);
@@ -125,18 +111,14 @@ export const Locale = () => {
   );
 };
 
-export const Steps = () => {
-  return <NumberInput step={0.01} />;
-};
+export const Steps = () => <NumberInput step={0.01} />;
 
-export const ShowButtons = () => {
-  return (
-    <div className="flex flex-col gap-2">
-      <NumberInput buttons="classic" />
-      <NumberInput buttons="mobile" />
-    </div>
-  );
-};
+export const ShowButtons = () => (
+  <div className="flex flex-col gap-2">
+    <NumberInput buttons="classic" />
+    <NumberInput buttons="mobile" />
+  </div>
+);
 
 export const Controlled = () => {
   const [value, setValue] = useState<number | null>(10);

@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 import { zSession, zUser } from '@/features/user/schema';
 import { auth } from '@/server/auth';
-import { Prisma } from '@/server/db/generated/client';
+import type { Prisma } from '@/server/db/generated/client';
 import { protectedProcedure } from '@/server/orpc';
 
 const tags = ['users'];
@@ -73,7 +73,7 @@ export default {
         }),
       ]);
 
-      let nextCursor: typeof input.cursor | undefined = undefined;
+      let nextCursor: typeof input.cursor | undefined;
       if (items.length > input.limit) {
         const nextItem = items.pop();
         nextCursor = nextItem?.id;
@@ -160,7 +160,7 @@ export default {
           role: context.user.id === input.id ? undefined : input.role,
           email: input.email,
           // Set email as verified if admin changed the email
-          emailVerified: currentUser.email !== input.email ? true : undefined,
+          emailVerified: currentUser.email === input.email ? undefined : true,
         },
       });
     }),
@@ -284,7 +284,7 @@ export default {
         }),
       ]);
 
-      let nextCursor: typeof input.cursor | undefined = undefined;
+      let nextCursor: typeof input.cursor | undefined;
       if (items.length > input.limit) {
         const nextItem = items.pop();
         nextCursor = nextItem?.id;

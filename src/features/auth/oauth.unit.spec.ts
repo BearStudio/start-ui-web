@@ -36,7 +36,7 @@ describe('getSignedOAuthQuery', () => {
     expect(params.get('exp')).toBe('1');
     expect(params.get('ba_iat')).toBe('1000');
     // Repeated params must be kept, they are part of the signature
-    expect(params.getAll('ba_param')).toEqual([
+    expect(params.getAll('ba_param')).toStrictEqual([
       'ba_iat',
       'ba_param',
       'client_id',
@@ -62,10 +62,10 @@ describe('getSignedOAuthQuery', () => {
     const search = `?utm_source=newsletter&${signed}&redirect=%2Fmanager`;
 
     // The extra params break the signature of the raw query
-    expect(await verifyOAuthQueryParams(search, SECRET)).toBe(false);
+    expect(await verifyOAuthQueryParams(search, SECRET)).toBeFalsy();
     expect(
       await verifyOAuthQueryParams(getSignedOAuthQuery(search) ?? '', SECRET)
-    ).toBe(true);
+    ).toBeTruthy();
   });
 
   it('keeps a signed query without signed param names invalid', () => {
@@ -88,7 +88,7 @@ describe('isInvalidOAuthQueryError', () => {
         status: 400,
         statusText: 'BAD_REQUEST',
       })
-    ).toBe(true);
+    ).toBeTruthy();
   });
 
   it('ignores other errors', () => {
@@ -98,28 +98,28 @@ describe('isInvalidOAuthQueryError', () => {
         message: 'Invalid OTP',
         status: 400,
       })
-    ).toBe(false);
-    expect(isInvalidOAuthQueryError(new Error('invalid_signature'))).toBe(
-      false
-    );
-    expect(isInvalidOAuthQueryError(null)).toBe(false);
-    expect(isInvalidOAuthQueryError(undefined)).toBe(false);
+    ).toBeFalsy();
+    expect(
+      isInvalidOAuthQueryError(new Error('invalid_signature'))
+    ).toBeFalsy();
+    expect(isInvalidOAuthQueryError(null)).toBeFalsy();
+    expect(isInvalidOAuthQueryError(undefined)).toBeFalsy();
   });
 });
 
 describe('isOAuthFlowSearch', () => {
   it('detects the signed query on the login page', () => {
-    expect(isOAuthFlowSearch({ client_id: 'abc', sig: 'xyz' })).toBe(true);
+    expect(isOAuthFlowSearch({ client_id: 'abc', sig: 'xyz' })).toBeTruthy();
   });
 
   it('detects the forwarded query on the verify page', () => {
     expect(
       isOAuthFlowSearch({ email: 'a@b.c', oauthQuery: 'client_id=abc&sig=x' })
-    ).toBe(true);
+    ).toBeTruthy();
   });
 
   it('ignores regular login searches', () => {
-    expect(isOAuthFlowSearch({ redirect: '/manager' })).toBe(false);
-    expect(isOAuthFlowSearch({ email: 'a@b.c', oauthQuery: '' })).toBe(false);
+    expect(isOAuthFlowSearch({ redirect: '/manager' })).toBeFalsy();
+    expect(isOAuthFlowSearch({ email: 'a@b.c', oauthQuery: '' })).toBeFalsy();
   });
 });

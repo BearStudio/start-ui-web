@@ -1,10 +1,10 @@
-import locales from '@/locales';
+import type locales from '@/locales';
 
-export type Language = {
+export interface Language {
   key: keyof typeof locales;
   dir?: 'ltr' | 'rtl';
   fontScale?: number;
-};
+}
 
 export const DEFAULT_NAMESPACE = 'common';
 

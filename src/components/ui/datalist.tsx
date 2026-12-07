@@ -1,6 +1,7 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
+import type { VariantProps } from 'class-variance-authority';
 import { CircleAlertIcon, LucideRefreshCw, XIcon } from 'lucide-react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/tailwind/utils';
@@ -11,17 +12,15 @@ import { Skeleton } from '@/components/ui/skeleton';
 export const DataList = ({
   className = '',
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) => {
-  return (
-    <div
-      className={cn(
-        'relative flex w-full flex-col overflow-x-auto overflow-y-hidden rounded-lg border bg-white dark:bg-neutral-900',
-        className
-      )}
-      {...props}
-    />
-  );
-};
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn(
+      'relative flex w-full flex-col overflow-x-auto overflow-y-hidden rounded-lg border bg-white dark:bg-neutral-900',
+      className
+    )}
+    {...props}
+  />
+);
 
 export const DataListRow = ({
   withHover,
@@ -31,46 +30,40 @@ export const DataListRow = ({
 }: React.HTMLAttributes<HTMLDivElement> & {
   withHover?: boolean;
   stackOnMobile?: boolean;
-}) => {
-  return (
-    <div
-      className={cn(
-        'relative flex min-w-0 border-b px-1.5 transition duration-200 last:border-none',
-        withHover && 'hover:bg-neutral-50 dark:hover:bg-white/5',
-        stackOnMobile && 'max-md:flex-col max-md:py-2 max-md:[&>div]:py-1',
-        className
-      )}
-      {...props}
-    />
-  );
-};
+}) => (
+  <div
+    className={cn(
+      'relative flex min-w-0 border-b px-1.5 transition duration-200 last:border-none',
+      withHover && 'hover:bg-neutral-50 dark:hover:bg-white/5',
+      stackOnMobile && 'max-md:flex-col max-md:py-2 max-md:[&>div]:py-1',
+      className
+    )}
+    {...props}
+  />
+);
 
 export const DataListCell = ({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) => {
-  return (
-    <div
-      className={cn(
-        'flex min-w-0 flex-1 flex-col items-start justify-center px-1.5 py-2',
-        className
-      )}
-      {...props}
-    />
-  );
-};
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn(
+      'flex min-w-0 flex-1 flex-col items-start justify-center px-1.5 py-2',
+      className
+    )}
+    {...props}
+  />
+);
 
 export const DataListTextHeader = ({
   className = '',
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) => {
-  return (
-    <div
-      className={cn('text-xs font-medium text-muted-foreground', className)}
-      {...props}
-    />
-  );
-};
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn('text-xs font-medium text-muted-foreground', className)}
+    {...props}
+  />
+);
 
 const dataListTextVariants = cva('max-w-full truncate', {
   variants: {
@@ -92,31 +85,27 @@ export const DataListText = ({
   variant,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> &
-  VariantProps<typeof dataListTextVariants>) => {
-  return (
-    <div
-      className={cn(dataListTextVariants({ variant }), className)}
-      {...props}
-    />
-  );
-};
+  VariantProps<typeof dataListTextVariants>) => (
+  <div
+    className={cn(dataListTextVariants({ variant }), className)}
+    {...props}
+  />
+);
 
-export const DataListLoadingState = () => {
-  return (
-    <>
-      {['opacity-100', 'opacity-75', 'opacity-50'].map((opacity) => (
-        <DataListRow key={opacity} className={opacity}>
-          <DataListCell>
-            <div className="flex w-full flex-col gap-2 p-2">
-              <Skeleton className="h-2 w-1/3" />
-              <Skeleton className="h-2 w-1/5" />
-            </div>
-          </DataListCell>
-        </DataListRow>
-      ))}
-    </>
-  );
-};
+export const DataListLoadingState = () => (
+  <>
+    {['opacity-100', 'opacity-75', 'opacity-50'].map((opacity) => (
+      <DataListRow key={opacity} className={opacity}>
+        <DataListCell>
+          <div className="flex w-full flex-col gap-2 p-2">
+            <Skeleton className="h-2 w-1/3" />
+            <Skeleton className="h-2 w-1/5" />
+          </div>
+        </DataListCell>
+      </DataListRow>
+    ))}
+  </>
+);
 
 export const DataListEmptyState = ({
   children,

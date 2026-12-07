@@ -103,37 +103,33 @@ export const PageUser = (props: { params: { id: string } }) => {
       <PageLayoutTopBar
         startActions={<BackButton />}
         endActions={
-          <>
-            {session.data?.user.id !== props.params.id && (
-              <WithPermissions
-                permissions={[
-                  {
-                    user: ['delete'],
-                  },
-                ]}
+          session.data?.user.id !== props.params.id && (
+            <WithPermissions
+              permissions={[
+                {
+                  user: ['delete'],
+                },
+              ]}
+            >
+              <ConfirmResponsiveDrawer
+                onConfirm={() => deleteUser()}
+                title={t('user:manager.detail.confirmDeleteTitle', {
+                  user: userQuery.data?.name ?? userQuery.data?.email ?? '--',
+                })}
+                description={t('user:manager.detail.confirmDeleteDescription')}
+                confirmText={t('user:manager.detail.deleteButton.label')}
+                confirmVariant="destructive"
               >
-                <ConfirmResponsiveDrawer
-                  onConfirm={() => deleteUser()}
-                  title={t('user:manager.detail.confirmDeleteTitle', {
-                    user: userQuery.data?.name ?? userQuery.data?.email ?? '--',
-                  })}
-                  description={t(
-                    'user:manager.detail.confirmDeleteDescription'
-                  )}
-                  confirmText={t('user:manager.detail.deleteButton.label')}
-                  confirmVariant="destructive"
+                <ResponsiveIconButton
+                  variant="ghost"
+                  label={t('user:manager.detail.deleteButton.label')}
+                  size="sm"
                 >
-                  <ResponsiveIconButton
-                    variant="ghost"
-                    label={t('user:manager.detail.deleteButton.label')}
-                    size="sm"
-                  >
-                    <Trash2Icon />
-                  </ResponsiveIconButton>
-                </ConfirmResponsiveDrawer>
-              </WithPermissions>
-            )}
-          </>
+                  <Trash2Icon />
+                </ResponsiveIconButton>
+              </ConfirmResponsiveDrawer>
+            </WithPermissions>
+          )
         }
       >
         <PageLayoutTopBarTitle>
@@ -142,7 +138,7 @@ export const PageUser = (props: { params: { id: string } }) => {
             .match(['not-found', 'error'], () => (
               <AlertCircleIcon className="size-4 text-muted-foreground" />
             ))
-            .match('default', ({ user }) => <>{user.name || user.email}</>)
+            .match('default', ({ user }) => user.name || user.email)
             .exhaustive()}
         </PageLayoutTopBarTitle>
       </PageLayoutTopBar>

@@ -1,7 +1,8 @@
-import { cva, VariantProps } from 'class-variance-authority';
+import type { VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { OTPInput, OTPInputContext as OTPInputContextFromLib } from 'input-otp';
 import { MinusIcon } from 'lucide-react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import * as React from 'react';
 
 import { cn } from '@/lib/tailwind/utils';

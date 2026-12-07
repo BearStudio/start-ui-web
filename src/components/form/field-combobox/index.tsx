@@ -8,20 +8,22 @@ import { FormFieldError } from '@/components/form/form-field-error';
 import type { FieldProps } from '@/components/form/types';
 import {
   Combobox,
-  type ComboboxChangeEventDetails,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-  type ComboboxProps,
+} from '@/components/ui/combobox';
+import type {
+  ComboboxChangeEventDetails,
+  ComboboxProps,
 } from '@/components/ui/combobox';
 
-type Item = {
+interface Item {
   label: string;
   value: ExplicitAny;
   disabled?: boolean;
-};
+}
 
 export const FieldCombobox = <TItem extends Item>(
   props: FieldProps<

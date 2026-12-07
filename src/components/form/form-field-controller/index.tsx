@@ -1,21 +1,12 @@
 import { useMemo } from 'react';
-import {
-  Controller,
-  ControllerProps,
-  FieldPath,
-  FieldValues,
-} from 'react-hook-form';
+import type { ControllerProps, FieldPath, FieldValues } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
 
-import {
-  FieldComponentProps,
-  fieldComponents,
-  FieldType,
-} from '@/components/form/_fields';
+import type { FieldComponentProps, FieldType } from '@/components/form/_fields';
+import { fieldComponents } from '@/components/form/_fields';
 
-import {
-  FormFieldControllerContext,
-  NonGenericFormFieldControllerContextValue,
-} from './context';
+import type { NonGenericFormFieldControllerContextValue } from './context';
+import { FormFieldControllerContext } from './context';
 
 export function FormFieldController<
   TFieldValues extends FieldValues = FieldValues,

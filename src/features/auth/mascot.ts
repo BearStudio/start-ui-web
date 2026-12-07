@@ -35,6 +35,4 @@ export const useMascot = ({
   return { updateMascotState: setState };
 };
 
-export const useMascotState = () => {
-  return useMascotStore((s) => s.state);
-};
+export const useMascotState = () => useMascotStore((s) => s.state);

@@ -22,16 +22,14 @@ export function MailDevDevtoolPanel() {
     <div className="flex h-full flex-1 flex-col">
       {ui
         .match('pending', () => <Spinner full />)
-        .match('error', () => <PageError type="unknown">{''}</PageError>)
+        .match('error', () => <PageError type="unknown" />)
         .match('unavailable', () => (
           <PageError
             type="unknown"
             errorCode="No URL"
             title="Unavailable"
             message="No maildev url available"
-          >
-            {''}
-          </PageError>
+          />
         ))
         .match('default', (data) => (
           <iframe

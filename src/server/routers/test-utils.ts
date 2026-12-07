@@ -1,4 +1,7 @@
 import { vi } from 'vitest';
+import type { Mock } from 'vitest';
+
+import type { PrismaClient } from '@/server/db/generated/client';
 
 const hoisted = vi.hoisted(() => ({
   mockGetSession: vi.fn(),
@@ -7,10 +10,6 @@ const hoisted = vi.hoisted(() => ({
 
 export const mockGetSession = hoisted.mockGetSession;
 export const mockUserHasPermission = hoisted.mockUserHasPermission;
-
-import type { Mock } from 'vitest';
-
-import type { PrismaClient } from '@/server/db/generated/client';
 
 type ModelKeys = {
   [K in keyof PrismaClient]: PrismaClient[K] extends { findMany: unknown }

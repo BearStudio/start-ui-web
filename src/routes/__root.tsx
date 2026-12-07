@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { TanStackDevtools } from '@tanstack/react-devtools';
-import { QueryClient } from '@tanstack/react-query';
+import type { QueryClient } from '@tanstack/react-query';
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools';
 import {
   createRootRouteWithContext,
@@ -11,7 +11,7 @@ import {
 } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { createServerFn } from '@tanstack/react-start';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getPageTitle } from '@/lib/get-page-title';
@@ -21,17 +21,16 @@ import { AVAILABLE_LANGUAGES } from '@/lib/i18n/constants';
 import { PageError } from '@/components/errors/page-error';
 
 import { MailDevDevtoolPanel } from '@/devtools/maildev';
-import { type AuthSession, initAuthSsr } from '@/features/auth/session';
+import { initAuthSsr } from '@/features/auth/session';
+import type { AuthSession } from '@/features/auth/session';
 import { EnvHint } from '@/features/devtools/env-hint';
 import { Providers } from '@/providers';
 import { getUserLanguage } from '@/server/utils';
 import appCss from '@/styles/app.css?url';
 
-const initSsrApp = createServerFn({ method: 'GET' }).handler(() => {
-  return {
-    language: getUserLanguage(),
-  };
-});
+const initSsrApp = createServerFn({ method: 'GET' }).handler(() => ({
+  language: getUserLanguage(),
+}));
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
@@ -58,13 +57,11 @@ export const Route = createRootRouteWithContext<{
     }
   },
   notFoundComponent: () => <PageError type="404" />,
-  errorComponent: () => {
-    return (
-      <RootDocument>
-        <PageError type="error-boundary" />
-      </RootDocument>
-    );
-  },
+  errorComponent: () => (
+    <RootDocument>
+      <PageError type="error-boundary" />
+    </RootDocument>
+  ),
   component: RootComponent,
   head: () => ({
     meta: [

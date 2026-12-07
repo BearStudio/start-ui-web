@@ -1,9 +1,9 @@
 import { createMcpProtectedRequestHandler } from '@better-auth/mcp';
 import {
-  type AuthInfo,
   localhostAllowedOrigins,
   originValidationResponse,
 } from '@modelcontextprotocol/server';
+import type { AuthInfo } from '@modelcontextprotocol/server';
 import { createFileRoute } from '@tanstack/react-router';
 
 import { envClient } from '@/env/client';
@@ -63,7 +63,7 @@ const originRejectionResponse = (
   request: Request,
   corsOrigin: string | null
 ) => {
-  if (corsOrigin) return undefined;
+  if (corsOrigin) return;
   return originValidationResponse(request, []);
 };
 

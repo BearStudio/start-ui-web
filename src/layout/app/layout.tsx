@@ -1,4 +1,5 @@
-import { ReactNode, useLayoutEffect } from 'react';
+import type { ReactNode } from 'react';
+import { useLayoutEffect } from 'react';
 import { create } from 'zustand';
 
 import { MainNavDesktop } from '@/layout/app/main-nav-desktop';

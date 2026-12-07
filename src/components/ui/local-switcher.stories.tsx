@@ -6,10 +6,6 @@ export default {
   title: 'Local Switcher',
 } satisfies Meta<typeof LocalSwitcher>;
 
-export const Default = () => {
-  return <LocalSwitcher />;
-};
+export const Default = () => <LocalSwitcher />;
 
-export const IconOnly = () => {
-  return <LocalSwitcher iconOnly />;
-};
+export const IconOnly = () => <LocalSwitcher iconOnly />;

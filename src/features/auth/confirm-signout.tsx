@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
 import { LogOutIcon } from 'lucide-react';
-import { ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ConfirmResponsiveDrawer } from '@/components/ui/confirm-responsive-drawer';

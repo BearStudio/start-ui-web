@@ -1,5 +1,6 @@
-import nodemailer, { type SendMailOptions } from 'nodemailer';
-import { ReactElement } from 'react';
+import nodemailer from 'nodemailer';
+import type { SendMailOptions } from 'nodemailer';
+import type { ReactElement } from 'react';
 import { render, toPlainText } from 'react-email';
 
 import { envClient } from '@/env/client';

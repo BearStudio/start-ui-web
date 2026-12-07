@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import { Logo } from '@/components/brand/logo';
 
-import { MAIN_NAV_LINKS, NavLinkItem } from '@/layout/app/main-nav-config';
+import type { NavLinkItem } from '@/layout/app/main-nav-config';
+import { MAIN_NAV_LINKS } from '@/layout/app/main-nav-config';
 
 export const MainNavDesktop = () => {
   const { t } = useTranslation(['layout']);

@@ -1,4 +1,4 @@
-import { DateRange } from '@daypicker/react';
+import type { DateRange } from '@daypicker/react';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { useDisclosure } from 'react-use-disclosure';
@@ -22,21 +22,17 @@ export default {
   title: 'DatePickerButton',
 };
 
-export const Default = () => {
-  return <DatePickerButton />;
-};
+export const Default = () => <DatePickerButton />;
 
-export const NoValueString = () => {
-  return (
-    <DatePickerButton className="text-muted-foreground">
-      <span>Please select a date</span>
-    </DatePickerButton>
-  );
-};
+export const NoValueString = () => (
+  <DatePickerButton className="text-muted-foreground">
+    <span>Please select a date</span>
+  </DatePickerButton>
+);
 
-export const Value = () => {
-  return <DatePickerButton>{dayjs().format('DD/MM/YYYY')}</DatePickerButton>;
-};
+export const Value = () => (
+  <DatePickerButton>{dayjs().format('DD/MM/YYYY')}</DatePickerButton>
+);
 
 export const UsageWithPopover = () => {
   const [date, setDate] = useState<Date>();

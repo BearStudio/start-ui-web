@@ -1,4 +1,5 @@
-import { handleRequest, type Router } from '@better-upload/server';
+import { handleRequest } from '@better-upload/server';
+import type { Router } from '@better-upload/server';
 import { createFileRoute } from '@tanstack/react-router';
 
 import { envClient } from '@/env/client';

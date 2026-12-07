@@ -6,22 +6,14 @@ import { z } from 'zod';
 import { auth } from '@/server/auth';
 
 const getHttpsUrl = (value?: string | null) => {
-  if (!value) return undefined;
-  try {
-    return new URL(value).protocol === 'https:' ? value : undefined;
-  } catch {
-    return undefined;
-  }
+  if (!value || !URL.canParse(value)) return;
+  return new URL(value).protocol === 'https:' ? value : undefined;
 };
 
 const getHost = (value?: string | null) => {
-  if (!value) return undefined;
-  try {
-    // Private-use URIs (com.example.app:/oauth/callback) have no host
-    return new URL(value).host || undefined;
-  } catch {
-    return undefined;
-  }
+  if (!value || !URL.canParse(value)) return;
+  // Private-use URIs (com.example.app:/oauth/callback) have no host
+  return new URL(value).host || undefined;
 };
 
 /**

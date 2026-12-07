@@ -1,5 +1,6 @@
-import { expect, Page } from '@playwright/test';
-import { CustomFixture } from 'e2e/utils/types';
+import type { Page } from '@playwright/test';
+import { expect } from '@playwright/test';
+import type { CustomFixture } from 'e2e/utils/types';
 
 import { DEFAULT_LANGUAGE_KEY } from '@/lib/i18n/constants';
 
@@ -9,7 +10,7 @@ import {
   AUTH_SIGNUP_ENABLED,
 } from '@/features/auth/config';
 import locales from '@/locales';
-import { FileRouteTypes } from '@/routeTree.gen';
+import type { FileRouteTypes } from '@/routeTree.gen';
 
 interface PageUtils {
   /**
@@ -31,7 +32,11 @@ const MAILDEV_URL =
   process.env.MAILDEV_API_URL ??
   `http://localhost:${process.env.DOCKER_MAILDEV_UI_PORT || 1080}`;
 
-type MaildevEmail = { to: { address: string }[]; date: string; text: string };
+interface MaildevEmail {
+  to: { address: string }[];
+  date: string;
+  text: string;
+}
 
 /**
  * Read the login code from the email the app sent, through the Maildev API.
@@ -58,7 +63,9 @@ const readLoginCode = async (email: string, sentAfter: number) => {
   return code as string;
 };
 
-export type ExtendedPage = { page: PageUtils };
+export interface ExtendedPage {
+  page: PageUtils;
+}
 
 export const pageWithUtils: CustomFixture<Page & PageUtils> = async (
   { page },

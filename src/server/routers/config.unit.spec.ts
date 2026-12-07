@@ -21,7 +21,7 @@ describe('config router', () => {
     it('should return environment config', async () => {
       const result = await call(configRouter.env, undefined);
 
-      expect(result).toEqual({
+      expect(result).toStrictEqual({
         name: 'TEST',
         color: 'blue',
         emoji: undefined,

@@ -13,8 +13,11 @@ export const envServer = createEnv({
     AUTH_SESSION_EXPIRATION_IN_SECONDS: z.coerce
       .number()
       .int()
-      .prefault(2592000), // 30 days by default
-    AUTH_SESSION_UPDATE_AGE_IN_SECONDS: z.coerce.number().int().prefault(86400), // 1 day by default
+      .prefault(2_592_000), // 30 days by default
+    AUTH_SESSION_UPDATE_AGE_IN_SECONDS: z.coerce
+      .number()
+      .int()
+      .prefault(86_400), // 1 day by default
     AUTH_ALLOWED_HOSTS: z
       .string()
       .optional()

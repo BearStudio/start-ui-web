@@ -1,14 +1,11 @@
-import {
-  type AuthInfo,
-  createMcpHandler,
-  McpServer,
-} from '@modelcontextprotocol/server';
+import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
+import type { AuthInfo } from '@modelcontextprotocol/server';
 import { getMcpToolMeta, McpRegistrar } from '@orpc/mcp';
 import { ZodToJsonSchemaConverter } from '@orpc/zod';
 
 import buildInfo from '@/features/build-info/build-info.gen.json';
 import { logger } from '@/server/logger';
-import { type McpPrincipal } from '@/server/mcp/config';
+import type { McpPrincipal } from '@/server/mcp/config';
 import { router } from '@/server/router';
 
 /**

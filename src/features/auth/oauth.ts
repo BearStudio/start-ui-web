@@ -7,7 +7,7 @@
  */
 export const getSignedOAuthQuery = (search: string) => {
   const params = new URLSearchParams(search);
-  if (!params.has('sig')) return undefined;
+  if (!params.has('sig')) return;
 
   const signedNames = new Set(params.getAll('ba_param'));
   const signedParams = new URLSearchParams();

@@ -27,7 +27,7 @@ describe('genre router', () => {
 
       const result = await call(genreRouter.getAll, {});
 
-      expect(result).toEqual({
+      expect(result).toStrictEqual({
         items: [mockGenreFromDb],
         nextCursor: undefined,
         total: 1,

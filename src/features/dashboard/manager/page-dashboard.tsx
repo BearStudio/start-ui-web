@@ -8,19 +8,17 @@ import {
   PageLayoutTopBarTitle,
 } from '@/layout/manager/page-layout';
 
-export const PageDashboard = () => {
-  return (
-    <PageLayout>
-      <PageLayoutTopBar>
-        <PageLayoutTopBarTitle>Dashboard</PageLayoutTopBarTitle>
-      </PageLayoutTopBar>
-      <PageLayoutContent containerClassName="max-w-4xl">
-        <div className="flex flex-col gap-4">
-          <DemoWelcome />
-          <DemoAppSwitch />
-          <DemoMarketingBento />
-        </div>
-      </PageLayoutContent>
-    </PageLayout>
-  );
-};
+export const PageDashboard = () => (
+  <PageLayout>
+    <PageLayoutTopBar>
+      <PageLayoutTopBarTitle>Dashboard</PageLayoutTopBarTitle>
+    </PageLayoutTopBar>
+    <PageLayoutContent containerClassName="max-w-4xl">
+      <div className="flex flex-col gap-4">
+        <DemoWelcome />
+        <DemoAppSwitch />
+        <DemoMarketingBento />
+      </div>
+    </PageLayoutContent>
+  </PageLayout>
+);

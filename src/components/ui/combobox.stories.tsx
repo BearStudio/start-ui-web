@@ -139,13 +139,13 @@ export function Multiple() {
       <ComboboxChips ref={anchor}>
         <ComboboxValue>
           {(items) => (
-            <React.Fragment>
+            <>
               {items.map((item: (typeof options)[number]) => (
                 <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
               ))}
               <ComboboxChipsInput placeholder="Add..." />
               <ComboboxClear />
-            </React.Fragment>
+            </>
           )}
         </ComboboxValue>
       </ComboboxChips>
@@ -171,13 +171,13 @@ export function MultipleDisabled() {
       <ComboboxChips ref={anchor}>
         <ComboboxValue>
           {(items) => (
-            <React.Fragment>
+            <>
               {items.map((item: (typeof options)[number]) => (
                 <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
               ))}
               <ComboboxChipsInput placeholder="Add..." />
               <ComboboxClear />
-            </React.Fragment>
+            </>
           )}
         </ComboboxValue>
       </ComboboxChips>
@@ -203,13 +203,13 @@ export function MultipleInvalid() {
       <ComboboxChips ref={anchor}>
         <ComboboxValue>
           {(items) => (
-            <React.Fragment>
+            <>
               {items.map((item: (typeof options)[number]) => (
                 <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
               ))}
               <ComboboxChipsInput aria-invalid={true} placeholder="Add..." />
               <ComboboxClear />
-            </React.Fragment>
+            </>
           )}
         </ComboboxValue>
       </ComboboxChips>
@@ -238,13 +238,13 @@ export function MultipleSizes() {
         <ComboboxChips className="flex-1" size="sm" ref={anchorSm}>
           <ComboboxValue>
             {(items) => (
-              <React.Fragment>
+              <>
                 {items.map((item: (typeof options)[number]) => (
                   <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
                 ))}
                 <ComboboxChipsInput placeholder="Add..." />
                 <ComboboxClear />
-              </React.Fragment>
+              </>
             )}
           </ComboboxValue>
         </ComboboxChips>
@@ -265,13 +265,13 @@ export function MultipleSizes() {
         <ComboboxChips className="flex-1" ref={anchorDefault}>
           <ComboboxValue>
             {(items) => (
-              <React.Fragment>
+              <>
                 {items.map((item: (typeof options)[number]) => (
                   <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
                 ))}
                 <ComboboxChipsInput placeholder="Add..." />
                 <ComboboxClear />
-              </React.Fragment>
+              </>
             )}
           </ComboboxValue>
         </ComboboxChips>
@@ -292,13 +292,13 @@ export function MultipleSizes() {
         <ComboboxChips className="flex-1" size="lg" ref={anchorLg}>
           <ComboboxValue>
             {(items) => (
-              <React.Fragment>
+              <>
                 {items.map((item: (typeof options)[number]) => (
                   <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
                 ))}
                 <ComboboxChipsInput placeholder="Add..." />
                 <ComboboxClear />
-              </React.Fragment>
+              </>
             )}
           </ComboboxValue>
         </ComboboxChips>
