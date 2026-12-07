@@ -31,9 +31,11 @@ const inputOTPVariants = cva(
 
 const useInputOTPContext = () => {
   const ctx = React.use(InputOTPContext);
+
   if (!ctx) {
     throw new Error('Missing <InputOTP /> parent component');
   }
+
   return ctx;
 };
 
@@ -45,6 +47,7 @@ const InputOTP = ({
 }: Omit<React.ComponentProps<typeof OTPInput>, 'size' | 'render'> &
   VariantProps<typeof inputOTPVariants> & { children: ReactNode }) => {
   const invalid = !!props['aria-invalid'];
+
   const value = React.useMemo(
     () => ({
       size,
@@ -92,6 +95,7 @@ const InputOTPSlot = ({
   index: number;
 }) => {
   const ctx = useInputOTPContext();
+
   const { char, hasFakeCaret, isActive } =
     React.use(OTPInputContextFromLib)?.slots[index] ?? {};
 

@@ -11,8 +11,11 @@ export const MailDevDevtoolPanel = () => {
 
   const ui = getUiState((set) => {
     if (devtoolsQuery.status === 'pending') return set('pending');
+
     if (devtoolsQuery.status === 'error') return set('error');
+
     if (!devtoolsQuery.data.maildevIframeSrc) return set('unavailable');
+
     return set('default', {
       maildevIframeSrc: devtoolsQuery.data.maildevIframeSrc,
     });

@@ -29,10 +29,10 @@ test('update value', async () => {
       )}
     </FormMocked>
   );
-  const input = page.getByLabelText('Name').element() as HTMLInputElement;
+  const input = page.getByLabelText('Name');
 
   await user.type(input, 'new value');
-  expect(input.value).toBe('new value');
+  await expect.element(input).toHaveValue('new value');
   await user.click(page.getByRole('button', { name: 'Submit' }));
   expect(mockedSubmit).toHaveBeenCalledWith({ name: 'new value' });
 });
@@ -62,8 +62,8 @@ test('default value', async () => {
       )}
     </FormMocked>
   );
-  const input = page.getByLabelText('Name').element() as HTMLInputElement;
-  expect(input.value).toBe('default value');
+  const input = page.getByLabelText('Name');
+  await expect.element(input).toHaveValue('default value');
   await user.click(page.getByRole('button', { name: 'Submit' }));
   expect(mockedSubmit).toHaveBeenCalledWith({ name: 'default value' });
 });
@@ -92,11 +92,13 @@ test('disabled', async () => {
     </FormMocked>
   );
   const input = page.getByLabelText('Name');
+
   try {
     await user.type(input, 'another value');
   } catch {
     // Expected to fail since input is disabled
   }
+
   await user.click(page.getByRole('button', { name: 'Submit' }));
   expect(mockedSubmit).toHaveBeenCalledWith({ name: undefined });
 });
@@ -125,11 +127,13 @@ test('readOnly', async () => {
     </FormMocked>
   );
   const input = page.getByLabelText('Name');
+
   try {
     await user.type(input, 'another value');
   } catch {
     // Expected to fail since input is readOnly
   }
+
   await user.click(page.getByRole('button', { name: 'Submit' }));
   expect(mockedSubmit).toHaveBeenCalledWith({ name: 'new value' });
 });

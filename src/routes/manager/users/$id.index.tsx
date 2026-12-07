@@ -4,6 +4,7 @@ import { PageUser } from '@/features/user/manager/page-user';
 
 const RouteComponent = () => {
   const params = Route.useParams();
+
   return <PageUser params={params} />;
 };
 

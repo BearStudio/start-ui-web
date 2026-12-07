@@ -26,7 +26,9 @@ test.describe('OAuth discovery for MCP clients', () => {
       '/.well-known/oauth-protected-resource/api/mcp',
       '/.well-known/oauth-protected-resource',
     ];
+
     const responses = await Promise.all(paths.map((path) => request.get(path)));
+
     const metadatas = await Promise.all(
       responses.map((response) => response.json())
     );
@@ -49,11 +51,13 @@ test.describe('OAuth discovery for MCP clients', () => {
     const resourceResponse = await request.get(
       '/.well-known/oauth-protected-resource/api/mcp'
     );
+
     const resource = await resourceResponse.json();
 
     const response = await request.get(
       '/.well-known/oauth-authorization-server/api/auth'
     );
+
     expect(response).toBeOK();
 
     const metadata = await response.json();
@@ -93,6 +97,7 @@ test.describe('Invalid OAuth authorization request', () => {
       email: ADMIN_EMAIL,
       oauthQuery: INVALID_OAUTH_QUERY,
     });
+
     await page.to(`/login/verify?${search}`);
     await page.getByText(i18n.common.otp.label).fill(AUTH_EMAIL_OTP_MOCKED);
 
@@ -107,6 +112,7 @@ test.describe('Invalid OAuth authorization request', () => {
       email: ADMIN_EMAIL,
       oauthQuery: INVALID_OAUTH_QUERY,
     });
+
     await page.to(`/login/verify?${search}`);
     await page
       .getByRole('button', {

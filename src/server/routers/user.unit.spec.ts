@@ -73,6 +73,7 @@ describe('user router', () => {
         ...mockUserFromDb,
         id: `user-${i + 1}`,
       }));
+
       mockDb.user.count.mockResolvedValue(10);
       mockDb.user.findMany.mockResolvedValue(usersFromDb);
 
@@ -287,9 +288,11 @@ describe('user router', () => {
         email: 'self@example.com',
         role: 'admin' as const,
       };
+
       mockDb.user.findUnique.mockResolvedValue({
         email: 'self@example.com',
       });
+
       const returnedUser = {
         ...mockUserFromDb,
         id: mockUser.id,
@@ -297,6 +300,7 @@ describe('user router', () => {
         email: 'self@example.com',
         role: 'user',
       };
+
       mockDb.user.update.mockResolvedValue(returnedUser);
 
       const result = await call(userRouter.updateById, selfUpdateInput);
@@ -477,6 +481,7 @@ describe('user router', () => {
         ...mockSessionFromDb,
         id: `session-${i + 1}`,
       }));
+
       mockDb.session.count.mockResolvedValue(10);
       mockDb.session.findMany.mockResolvedValue(sessions);
 

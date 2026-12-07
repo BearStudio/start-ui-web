@@ -67,6 +67,7 @@ export const BuildInfoDrawer = ({
           <div className="flex flex-col">
             {Object.entries(buildInfo).map(([key, value]) => {
               if (key === 'display') return null;
+
               return (
                 <div
                   key={key}

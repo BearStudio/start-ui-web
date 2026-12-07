@@ -27,6 +27,7 @@ export const FieldOtp = (
   const ctx = useFormField();
   const formState = useFormState();
   const { field, fieldState } = useFormFieldController();
+
   return (
     <FormFieldContainer {...containerProps} ref={containerRef}>
       <InputOTP
@@ -35,6 +36,7 @@ export const FieldOtp = (
         aria-describedby={ctx.describedBy(fieldState.invalid)}
         onComplete={(v) => {
           rest.onComplete?.(v);
+
           // Only auto submit on first try
           if (!formState.isSubmitted && autoSubmit) {
             const button = document.createElement('button');

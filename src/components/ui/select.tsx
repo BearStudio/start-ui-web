@@ -23,6 +23,7 @@ const SelectValue = ({
   ...props
 }: SelectPrimitive.Value.Props) => {
   const { t } = useTranslation(['components']);
+
   return (
     <SelectPrimitive.Value
       data-slot="select-value"

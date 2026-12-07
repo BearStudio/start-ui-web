@@ -67,6 +67,7 @@ export const Radio = ({
   const Comp = noLabel ? Fragment : 'label';
   const _compId = useId();
   const id = labelProps?.id ?? _compId;
+
   const compProps = noLabel
     ? {}
     : {

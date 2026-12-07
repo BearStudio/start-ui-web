@@ -26,6 +26,7 @@ export const Route = createFileRoute('/api/upload')({
         if (envClient.VITE_IS_DEMO) {
           return new Response('Demo Mode', { status: 405 });
         }
+
         return handleRequest(request, router);
       },
     },

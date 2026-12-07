@@ -9,7 +9,9 @@ export const Layout = (props: { children?: ReactNode }) => {
   const showMainNavDesktop = useShouldShowNavStore(
     (s) => s.mode === 'all' || s.mode === 'desktop-only'
   );
+
   const showMainNavMobile = useShouldShowNavStore((s) => s.mode === 'all');
+
   return (
     <div className="flex flex-1 flex-col" data-testid="layout-app">
       {showMainNavDesktop && <MainNavDesktop />}
@@ -39,6 +41,7 @@ export const useShouldShowNav = (shouldShowNav: ShouldShowNavMode) => {
   const update = useShouldShowNavStore((s) => s.update);
   useLayoutEffect(() => {
     update(shouldShowNav);
+
     return () => update('all');
   }, [update, shouldShowNav]);
 };

@@ -5,6 +5,7 @@ import PageLoginError from '@/features/auth/page-login-error';
 
 const RouteComponent = () => {
   const search = Route.useSearch();
+
   return <PageLoginError search={search} />;
 };
 

@@ -4,10 +4,11 @@ const getServerSnapshot = () => false;
 
 export const useMediaQuery = (query: string) => {
   const subscribe = useCallback(
-    (onStoreChange: () => unknown) => {
+    (onStoreChange: () => void) => {
       const matchMedia = window.matchMedia(query);
 
       matchMedia.addEventListener('change', onStoreChange);
+
       return () => {
         matchMedia.removeEventListener('change', onStoreChange);
       };

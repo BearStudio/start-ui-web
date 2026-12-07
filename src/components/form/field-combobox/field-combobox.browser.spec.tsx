@@ -76,10 +76,9 @@ test('default value', async () => {
     </FormMocked>
   );
 
-  const input = page.getByRole('combobox', {
-    name: 'Bearstronaut',
-  }) as unknown as { element: () => HTMLInputElement };
-  expect(input.element().value).toBe('Yuri Grizzlyrin');
+  const input = page.getByRole('combobox', { name: 'Bearstronaut' });
+
+  await expect.element(input).toHaveValue('Yuri Grizzlyrin');
 
   await user.click(page.getByRole('button', { name: 'Submit' }));
   expect(mockedSubmit).toHaveBeenCalledWith({ bear: 'grizzlyrin' });

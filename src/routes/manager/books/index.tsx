@@ -5,6 +5,7 @@ import { PageBooks } from '@/features/book/manager/page-books';
 
 const RouteComponent = () => {
   const search = Route.useSearch();
+
   return <PageBooks search={search} />;
 };
 

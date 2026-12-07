@@ -5,5 +5,7 @@ import type {
 } from '@/server/router';
 
 export type Inputs = OrpcInputs;
+
 export type Outputs = OrpcOutputs;
+
 export type Router = OrpcRouter;

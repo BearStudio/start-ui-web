@@ -26,3 +26,9 @@ export const authClient = createAuthClient({
     oauthProviderClient(),
   ],
 });
+
+export type AuthErrorCode = keyof typeof authClient.$ERROR_CODES;
+
+/** Is the code a Better Auth error code, with its own translation? */
+export const isAuthErrorCode = (code?: string): code is AuthErrorCode =>
+  !!code && Object.hasOwn(authClient.$ERROR_CODES, code);

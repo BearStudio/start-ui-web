@@ -79,6 +79,7 @@ export default {
       ]);
 
       let nextCursor: typeof input.cursor | undefined;
+
       if (items.length > input.limit) {
         const nextItem = items.pop();
         nextCursor = nextItem?.id;
@@ -114,6 +115,7 @@ export default {
     .output(zBook())
     .handler(async ({ context, input }) => {
       context.logger.info('Getting book');
+
       const book = await context.db.book.findUnique({
         where: { id: input.id },
         include: { genre: true },
@@ -147,6 +149,7 @@ export default {
     .output(zBook())
     .handler(async ({ context, input }) => {
       context.logger.info('Create book');
+
       return await context.db.book.create({
         data: {
           title: input.title,
@@ -178,6 +181,7 @@ export default {
     .output(zBook())
     .handler(async ({ context, input }) => {
       context.logger.info('Update book');
+
       return await context.db.book.update({
         where: { id: input.id },
         data: {

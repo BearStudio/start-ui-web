@@ -70,12 +70,14 @@ export const WithForm = () => {
       name: '',
     },
   });
+
   const popover = useDisclosure();
 
   return (
     <Popover
       onOpenChange={(open) => {
         popover.toggle(open);
+
         if (!open) {
           // Using setTimeout to prioritize the closing of the popover instead
           // of the reset. We are resetting because a required input should reset

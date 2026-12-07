@@ -11,12 +11,15 @@ import { useSession } from '@/features/auth/use-session';
 export const PageLogout = () => {
   const navigate = useNavigate();
   const session = useSession();
+
   const { mutate, error } = useMutation({
     mutationFn: async () => {
       const response = await authClient.signOut();
+
       if (response.error) {
         throw response.error;
       }
+
       await session.refetch();
     },
     onSuccess: () => {

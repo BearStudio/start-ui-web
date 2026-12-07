@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/input-group';
 
 type InputProps = ComponentProps<typeof Input>;
+
 type InputPropsRoot = Pick<InputProps, 'placeholder' | 'size' | 'aria-invalid'>;
 
 type NumberInputProps = ComponentProps<typeof NumberField.Root> &
@@ -42,6 +43,7 @@ export const NumberInput = ({
 }: NumberInputProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const { i18n } = useTranslation();
+
   const buttonSize = match(size)
     .with('default', undefined, null, () => 'icon' as const)
     .with('sm', () => 'icon-sm' as const)
@@ -61,6 +63,7 @@ export const NumberInput = ({
           inputRef.current?.blur();
           inputRef.current?.focus();
         }
+
         onKeyDown?.(e);
       }}
     >

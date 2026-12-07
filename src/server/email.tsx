@@ -19,6 +19,7 @@ export const sendEmail = async ({
 
   const html = await render(template);
   const text = toPlainText(html);
+
   return transport.sendMail({
     from: envServer.EMAIL_FROM,
     html,

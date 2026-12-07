@@ -8,5 +8,6 @@ type FormFieldLabelProps = Omit<ComponentProps<'label'>, 'id' | 'htmlFor'>;
 
 export const FormFieldLabel = (props: FormFieldLabelProps) => {
   const ctx = useFormField();
+
   return <Label {...props} id={ctx.labelId} htmlFor={ctx.id} />;
 };

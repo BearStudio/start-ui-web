@@ -126,6 +126,7 @@ test('disabled', async () => {
       )}
     </FormMocked>
   );
+
   const input = page.getByLabelText('Code');
   await expect.element(input).toBeDisabled();
   // The clipboard API requires a focused document. Click the form's top-left

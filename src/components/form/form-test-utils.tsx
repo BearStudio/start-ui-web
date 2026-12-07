@@ -24,9 +24,12 @@ export const FormMocked = <T extends ZodType<FieldValues>>({
 }) => {
   const form = useForm({
     mode: 'onBlur',
+    // SAFETY: `T` is a zod object schema, which zodResolver cannot infer from
+    // the generic
     resolver: zodResolver(schema as TODO),
     ...useFormOptions,
   });
+
   return (
     <Form
       {...form}

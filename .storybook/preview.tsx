@@ -27,9 +27,11 @@ const DocumentationWrapper = ({
   // Update language
   useEffect(() => {
     i18n.changeLanguage(context.globals.locale);
+
     const languageConfig = AVAILABLE_LANGUAGES.find(
       ({ key }) => key === context.globals.locale
     );
+
     if (languageConfig) {
       document.documentElement.lang = languageConfig.key;
       document.documentElement.dir = languageConfig.dir ?? 'ltr';
@@ -74,6 +76,7 @@ const preview: Preview = {
   decorators: [
     (story, context) => {
       const isDarkMode = useDarkMode();
+
       return (
         <Providers forcedTheme={isDarkMode ? 'dark' : 'light'}>
           <StrictMode>

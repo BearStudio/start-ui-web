@@ -26,6 +26,7 @@ import { MCP_RESOURCE } from '@/server/mcp/resource';
 import { getUserLanguage } from '@/server/utils';
 
 export type Auth = typeof auth;
+
 export const auth = betterAuth({
   baseURL: {
     allowedHosts: [
@@ -54,16 +55,19 @@ export const auth = betterAuth({
           // grants outside transactions, so the insert is committed here.
           async create({ args, query }) {
             const refreshToken = await query(args);
+
             const { count } = await db.oauthRefreshToken.updateMany({
               where: { token: args.data.token, user: { banned: true } },
               data: { revoked: new Date() },
             });
+
             if (count > 0) {
               throw new APIError('BAD_REQUEST', {
                 error: 'invalid_grant',
                 error_description: 'user is banned',
               });
             }
+
             return refreshToken;
           },
         },

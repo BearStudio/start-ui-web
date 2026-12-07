@@ -7,11 +7,13 @@ import { auth } from '@/server/auth';
 
 const getHttpsUrl = (value?: string | null) => {
   if (!value || !URL.canParse(value)) return;
+
   return new URL(value).protocol === 'https:' ? value : undefined;
 };
 
 const getHost = (value?: string | null) => {
   if (!value || !URL.canParse(value)) return;
+
   // Private-use URIs (com.example.app:/oauth/callback) have no host
   return new URL(value).host || undefined;
 };
@@ -24,6 +26,7 @@ export const getOAuthConsent = createServerFn({ method: 'GET' })
   .validator(z.object({ oauthQuery: z.string() }))
   .handler(async ({ data }) => {
     const { secret } = await auth.$context;
+
     if (!(await verifyOAuthQueryParams(data.oauthQuery, secret))) {
       return { isValid: false } as const;
     }
@@ -31,6 +34,7 @@ export const getOAuthConsent = createServerFn({ method: 'GET' })
     const query = new URLSearchParams(data.oauthQuery);
     const clientId = query.get('client_id');
     const redirectUri = query.get('redirect_uri');
+
     if (!clientId) return { isValid: false } as const;
 
     const client = await auth.api.getOAuthClientPublic({

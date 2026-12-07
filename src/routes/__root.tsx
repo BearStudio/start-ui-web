@@ -64,13 +64,16 @@ export const Route = createRootRouteWithContext<{
     if (!import.meta.env.SSR) {
       return { authSession: null };
     }
+
     try {
       const { authSession } = await initAuthSsr();
+
       return { authSession };
     } catch (error) {
       // Do not break the app shell if the session cannot be resolved on the
       // server; the client will re-fetch the session via authClient.useSession()
       console.error('Failed to init auth session during SSR', error);
+
       return { authSession: null };
     }
   },
@@ -151,11 +154,9 @@ const RootDocument = ({ children }: Readonly<{ children: ReactNode }>) => {
       suppressHydrationWarning
       lang={i18nInstance.language}
       dir={languageConfig?.dir ?? 'ltr'}
-      style={
-        {
-          '--font-scale': languageConfig?.fontScale,
-        } as React.CSSProperties
-      }
+      style={{
+        '--font-scale': languageConfig?.fontScale,
+      }}
     >
       <head suppressHydrationWarning>
         <HeadContent />

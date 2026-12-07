@@ -9,9 +9,11 @@ import { UploadInput } from '@/components/upload/upload-input';
 
 import { envClient } from '@/env/client';
 
-const getFieldUrl = (raw: unknown): string | undefined => {
-  if (typeof raw !== 'string' || !raw) return undefined;
+const getFieldUrl = (raw: string | null | undefined) => {
+  if (!raw) return;
+
   if (raw.startsWith('http')) return raw;
+
   return `${envClient.VITE_S3_BUCKET_PUBLIC_URL}/${raw}`;
 };
 

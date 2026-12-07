@@ -12,4 +12,5 @@ export const syncLanguage = (langKey: string) => {
 };
 
 i18n.on('languageChanged', (langKey) => syncLanguage(langKey));
+
 export { default } from 'i18next';

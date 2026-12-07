@@ -1,8 +1,10 @@
 import { CheckIcon, ChevronsUpDownIcon, LanguagesIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import type { LanguageKey } from '@/lib/i18n/constants';
-import { AVAILABLE_LANGUAGES } from '@/lib/i18n/constants';
+import {
+  AVAILABLE_LANGUAGES,
+  DEFAULT_LANGUAGE_KEY,
+} from '@/lib/i18n/constants';
 import { cn } from '@/lib/tailwind/utils';
 
 import { Button } from '@/components/ui/button';
@@ -16,6 +18,10 @@ import {
 export const LocalSwitcher = (props: { iconOnly?: boolean }) => {
   const { i18n, t } = useTranslation(['common']);
 
+  const currentLanguageKey =
+    AVAILABLE_LANGUAGES.find(({ key }) => key === i18n.language)?.key ??
+    DEFAULT_LANGUAGE_KEY;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -28,7 +34,7 @@ export const LocalSwitcher = (props: { iconOnly?: boolean }) => {
       >
         <LanguagesIcon className="opacity-50" />
         <span className={cn(props.iconOnly && 'sr-only')}>
-          {t(`common:languages.values.${i18n.language as LanguageKey}`)}
+          {t(`common:languages.values.${currentLanguageKey}`)}
         </span>
         {!props.iconOnly && <ChevronsUpDownIcon className="opacity-50" />}
       </DropdownMenuTrigger>

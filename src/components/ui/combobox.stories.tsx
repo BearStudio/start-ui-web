@@ -122,6 +122,7 @@ export const Sizes = () => (
 
 export const Multiple = () => {
   const anchor = useComboboxAnchor();
+
   return (
     <Combobox items={options} defaultValue={[options[0]]} multiple>
       <ComboboxChips ref={anchor}>
@@ -154,6 +155,7 @@ export const Multiple = () => {
 
 export const MultipleDisabled = () => {
   const anchor = useComboboxAnchor();
+
   return (
     <Combobox disabled items={options} defaultValue={[options[0]]} multiple>
       <ComboboxChips ref={anchor}>
@@ -186,6 +188,7 @@ export const MultipleDisabled = () => {
 
 export const MultipleInvalid = () => {
   const anchor = useComboboxAnchor();
+
   return (
     <Combobox items={options} defaultValue={[options[0]]} multiple>
       <ComboboxChips ref={anchor}>
@@ -220,6 +223,7 @@ export const MultipleSizes = () => {
   const anchorSm = useComboboxAnchor();
   const anchorDefault = useComboboxAnchor();
   const anchorLg = useComboboxAnchor();
+
   return (
     <div className="flex items-start gap-4">
       <Combobox items={options} defaultValue={[options[0]]} multiple>

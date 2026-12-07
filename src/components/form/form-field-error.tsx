@@ -37,10 +37,14 @@ export const FormFieldError = <
   ...props
 }: FormFieldErrorProps<TFieldValues, TName>) => {
   const fieldCtx = useFormFieldUnsafe();
+
   const controllerCtx =
     use<FormFieldControllerContextValue<TFieldValues> | null>(
+      // SAFETY: the context value is created by FormFieldController with the
+      // field values of the form
       FormFieldControllerContext as ExplicitAny
     );
+
   const { errors } = useFormState<TFieldValues>();
   const control = 'control' in props ? props.control : null;
   const name = 'name' in props ? props.name : null;
@@ -55,6 +59,7 @@ export const FormFieldError = <
   const error = controlled
     ? get<FieldErrors<TFieldValues>, FieldError | undefined>(errors, name)
     : controllerCtx?.fieldState.error;
+
   const errorMessage = error?.root?.message ?? error?.message;
 
   if (!errorMessage) {

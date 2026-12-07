@@ -1,9 +1,8 @@
 import { useRouter, useSearch } from '@tanstack/react-router';
 import { useEffect } from 'react';
 
-import { authClient } from '@/features/auth/client';
+import { checkRolePermission } from '@/features/auth/check-role-permission';
 import { isOAuthFlowSearch } from '@/features/auth/oauth';
-import type { Role } from '@/features/auth/permissions';
 import { useSession } from '@/features/auth/use-session';
 
 export const useRedirectAfterLogin = () => {
@@ -27,6 +26,7 @@ export const useRedirectAfterLogin = () => {
           to: redirectUrl.pathname,
           search: Object.fromEntries(redirectUrl.searchParams),
         });
+
         return;
       }
 
@@ -37,36 +37,33 @@ export const useRedirectAfterLogin = () => {
           replace: true,
           to: '/',
         });
+
         return;
       }
 
       if (
-        authClient.admin.checkRolePermission({
-          role: userRole as Role,
-          permissions: {
-            apps: ['manager'],
-          },
+        checkRolePermission(userRole, {
+          apps: ['manager'],
         })
       ) {
         router.navigate({
           replace: true,
           to: '/manager',
         });
+
         return;
       }
 
       if (
-        authClient.admin.checkRolePermission({
-          role: userRole as Role,
-          permissions: {
-            apps: ['app'],
-          },
+        checkRolePermission(userRole, {
+          apps: ['app'],
         })
       ) {
         router.navigate({
           replace: true,
           to: '/app',
         });
+
         return;
       }
 

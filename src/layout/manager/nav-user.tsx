@@ -119,7 +119,9 @@ export const NavUser = () => {
                   key={item}
                   value={item}
                   icon={
-                    THEME_ICONS[(theme as (typeof themes)[number]) ?? 'system']
+                    THEME_ICONS[
+                      themes.find((value) => value === theme) ?? 'system'
+                    ]
                   }
                 >
                   {t(`common:themes.values.${item}`)}

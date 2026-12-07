@@ -23,10 +23,12 @@ export const FieldRadioGroup = (
 ) => {
   const { containerProps, options, renderOption, ...rest } = props;
   const ctx = useFormField();
+
   const {
     field: { value, onChange, ...field },
     fieldState,
   } = useFormFieldController();
+
   return (
     <FormFieldContainer {...containerProps}>
       <RadioGroup

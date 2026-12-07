@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { FallbackProps } from 'react-error-boundary';
 import { ErrorBoundary as ReactErrorBoundary } from 'react-error-boundary';
 import { useTranslation } from 'react-i18next';
+import { z } from 'zod';
 
 import { useClipboard } from '@/hooks/use-clipboard';
 
@@ -20,18 +21,16 @@ import {
   ResponsiveDrawerTrigger,
 } from '@/components/ui/responsive-drawer';
 
+const zErrorWithMessage = z.object({ message: z.string() });
+
 const ErrorFallback = (props: FallbackProps) => {
   const { t } = useTranslation(['common', 'components']);
   const [open, setOpen] = useState(false);
 
   const { copyToClipboard, isCopied } = useClipboard();
-  const errorMessage =
-    !!props.error &&
-    typeof props.error === 'object' &&
-    'message' in props.error &&
-    typeof props.error.message === 'string'
-      ? props.error.message
-      : null;
+
+  const parsedError = zErrorWithMessage.safeParse(props.error);
+  const errorMessage = parsedError.success ? parsedError.data.message : null;
 
   return (
     <ResponsiveDrawer open={open} onOpenChange={setOpen}>

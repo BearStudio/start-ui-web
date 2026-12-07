@@ -16,6 +16,7 @@ export const LayoutLogin = (props: {
   footer?: ReactNode;
 }) => {
   const mascotState = useMascotState();
+
   return (
     <div
       className="flex flex-1 bg-white pt-safe-top pb-safe-bottom dark:bg-neutral-950"

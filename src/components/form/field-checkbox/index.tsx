@@ -17,6 +17,7 @@ export const FieldCheckbox = (
   const { containerProps, ...rest } = props;
 
   const ctx = useFormField();
+
   const {
     field: { value, onChange, ...field },
     fieldState,

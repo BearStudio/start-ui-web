@@ -8,6 +8,7 @@ import { MAIN_NAV_LINKS } from '@/layout/app/main-nav-config';
 
 export const MainNavDesktop = () => {
   const { t } = useTranslation(['layout']);
+
   return (
     <div className="hidden md:flex">
       <div className="h-main-nav-top" />
@@ -36,6 +37,7 @@ const Item = ({
   ...linkProps
 }: NavLinkItem) => {
   const IconActive = iconActive ?? ItemIcon;
+
   return (
     <Link
       {...linkProps}

@@ -6,6 +6,7 @@ import { zu } from '@/lib/zod/zod-utils';
 import { zRole } from '@/features/auth/permissions';
 
 export type User = z.infer<ReturnType<typeof zUser>>;
+
 export const zUser = () =>
   z.object({
     id: z.string(),
@@ -27,6 +28,7 @@ export const zUser = () =>
   });
 
 export type Session = z.infer<ReturnType<typeof zSession>>;
+
 export const zSession = () =>
   z.object({
     id: z.string(),
@@ -37,6 +39,7 @@ export const zSession = () =>
   });
 
 export type FormFieldsUser = z.infer<ReturnType<typeof zFormFieldsUser>>;
+
 export const zFormFieldsUser = () =>
   zUser().pick({
     name: true,

@@ -2,6 +2,7 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import type { AuthInfo } from '@modelcontextprotocol/server';
 import { getMcpToolMeta, McpRegistrar } from '@orpc/mcp';
 import { ZodToJsonSchemaConverter } from '@orpc/zod';
+import { z } from 'zod';
 
 import buildInfo from '@/features/build-info/build-info.gen.json';
 import { logger } from '@/server/logger';
@@ -19,13 +20,19 @@ const registrar = new McpRegistrar(router, {
 });
 
 const toMcpPrincipal = (authInfo: AuthInfo | undefined): McpPrincipal => {
-  const userId = authInfo?.extra?.userId;
+  const userId = z.string().safeParse(authInfo?.extra?.userId);
+
   // The route verifies the access token, a missing user is a misconfiguration
   // (e.g. a client_credentials token, without a user)
-  if (!authInfo || typeof userId !== 'string') {
+  if (!authInfo || !userId.success) {
     throw new Error('MCP tool called without an authenticated user');
   }
-  return { userId, clientId: authInfo.clientId, scopes: authInfo.scopes };
+
+  return {
+    userId: userId.data,
+    clientId: authInfo.clientId,
+    scopes: authInfo.scopes,
+  };
 };
 
 export const createMcpServer = async () => {
@@ -34,11 +41,13 @@ export const createMcpServer = async () => {
     title: 'Start UI',
     version: buildInfo.display,
   });
+
   await registrar.register(server, {
     // Initial oRPC context of each tool call: the OAuth access token
     // replaces the session cookie (see src/server/orpc.ts)
     context: (ctx) => ({ mcp: toMcpPrincipal(ctx.http?.authInfo) }),
   });
+
   return server;
 };
 

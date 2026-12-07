@@ -19,7 +19,7 @@ export const ConfirmResponsiveDrawer = (props: {
   children: ReactElement<{ onClick: () => void }>;
   title?: ReactNode;
   description?: ReactNode;
-  onConfirm: () => unknown | Promise<unknown>;
+  onConfirm: () => void | Promise<void>;
   confirmText?: ReactNode;
   confirmVariant?: ComponentProps<typeof Button>['variant'];
   cancelText?: ReactNode;
@@ -74,8 +74,10 @@ export const ConfirmResponsiveDrawer = (props: {
 
           if (isOpenChange) {
             open();
+
             return;
           }
+
           handleCancel();
         }}
         disablePointerDismissal={isPending}

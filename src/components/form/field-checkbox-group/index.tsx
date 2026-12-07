@@ -22,10 +22,12 @@ export const FieldCheckboxGroup = (
 ) => {
   const { containerProps, options, ...rest } = props;
   const ctx = useFormField();
+
   const {
     field: { value, onChange, ...field },
     fieldState,
   } = useFormFieldController();
+
   return (
     <FormFieldContainer {...containerProps}>
       <CheckboxGroup

@@ -25,6 +25,7 @@ export const Sizes = () => (
     <Input size="lg" placeholder="Large" />
   </div>
 );
+
 export const StartEndAddons = () => (
   <div className="flex flex-col gap-4">
     <p className="text-sm">

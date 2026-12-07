@@ -67,8 +67,10 @@ export const SearchInput = ({
   }, [search, delay]);
 
   const externalValueHasChanged = useValueHasChanged(value);
+
   if (externalValueHasChanged) {
     setLastValue(value ?? '');
+
     if (value !== search) setSearch(value ?? '');
   }
 
@@ -85,11 +87,13 @@ export const SearchInput = ({
     if (event?.key?.toLowerCase() === 'escape') {
       handleClear();
     }
+
     rest.onKeyDown?.(event);
   };
 
   const getEndElement = () => {
     if (loading) return <Spinner />;
+
     if (!disabled && search)
       return (
         <InputGroupButton
@@ -104,6 +108,7 @@ export const SearchInput = ({
           <XIcon />
         </InputGroupButton>
       );
+
     return <SearchIcon className={cn(disabled && 'opacity-30')} />;
   };
 

@@ -156,6 +156,7 @@ test('disabled', async () => {
   } catch {
     await expect.element(checkbox).not.toBeChecked();
   }
+
   await user.click(page.getByRole('button', { name: 'Submit' }));
   expect(mockedSubmit).toHaveBeenCalledWith({ lovesBears: undefined });
 });

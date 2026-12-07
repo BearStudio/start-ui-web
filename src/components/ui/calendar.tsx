@@ -19,7 +19,7 @@ import { cn } from '@/lib/tailwind/utils';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 
-import { REACT_DAY_PICKER_LOCALE_MAP } from '@/locales/react-day-picker';
+import { REACT_DAY_PICKER_LOCALES } from '@/locales/react-day-picker';
 
 const ChevronWrapper = ({ orientation }: ChevronProps) =>
   match(orientation)
@@ -40,83 +40,103 @@ export const Calendar = ({
 }: DayPickerProps) => {
   const { i18n } = useTranslation();
 
-  const locale = REACT_DAY_PICKER_LOCALE_MAP[i18n?.language] ?? enUS;
+  const locale = REACT_DAY_PICKER_LOCALES.get(i18n?.language) ?? enUS;
   const classNames = props.classNames ?? {};
 
   const _monthsClassName = cn('relative flex', classNames.months);
+
   const _monthCaptionClassName = cn(
     'relative mx-10 flex h-8 items-center justify-center',
     classNames.month_caption
   );
+
   const _weekdaysClassName = cn('flex flex-row', classNames.weekdays);
+
   const _weekdayClassName = cn(
     'w-8 text-sm font-normal text-muted-foreground',
     classNames.weekday
   );
+
   const _monthClassName = cn('w-full', classNames.month);
+
   const _captionLabelClassName = cn(
     'flex items-center justify-center gap-1 truncate text-sm font-medium',
     classNames.caption_label
   );
+
   const buttonNavClassName = buttonVariants({
     variant: 'secondary',
     size: 'icon-sm',
     className: 'absolute',
   });
+
   const _buttonNextClassName = cn(
     buttonNavClassName,
     'right-0',
     classNames.button_next
   );
+
   const _buttonPreviousClassName = cn(
     buttonNavClassName,
     'left-0',
     classNames.button_previous
   );
+
   const _navClassName = cn('flex items-start', classNames.nav);
   const _monthGridClassName = cn('mx-auto mt-4', classNames.month_grid);
   const _weekClassName = cn('mt-2 flex w-max items-start', classNames.week);
+
   const _dayClassName = cn(
     'flex size-8 flex-1 items-center justify-center p-0 text-sm',
     classNames.day
   );
+
   const _dayButtonClassName = cn(
     buttonVariants({ variant: 'ghost' }),
     'size-8 rounded-md p-0 font-normal transition-none aria-selected:opacity-100',
     classNames.day_button
   );
+
   const buttonRangeClassName =
     'bg-accent [&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary [&>button]:hover:text-primary-foreground';
+
   const _rangeStartClassName = cn(
     buttonRangeClassName,
     'rounded-s-md',
     classNames.range_start
   );
+
   const _rangeEndClassName = cn(
     buttonRangeClassName,
     'rounded-e-md',
     classNames.range_end
   );
+
   const _rangeMiddleClassName = cn(
     'bg-accent text-foreground! [&>button]:bg-transparent [&>button]:text-foreground! [&>button]:hover:bg-transparent [&>button]:hover:text-foreground!',
     classNames.range_middle
   );
+
   const _selectedClassName = cn(
     '[&>button]:bg-primary [&>button]:font-medium [&>button]:text-primary-foreground [&>button]:hover:bg-primary [&>button]:hover:text-primary-foreground',
     classNames.selected
   );
+
   const _todayClassName = cn(
     '[&>button]:bg-accent [&>button]:text-accent-foreground',
     classNames.today
   );
+
   const _outsideClassName = cn(
     'text-muted-foreground opacity-80 aria-selected:bg-accent/50 aria-selected:text-muted-foreground aria-selected:opacity-30',
     classNames.outside
   );
+
   const _disabledClassName = cn(
     'text-muted-foreground opacity-60',
     classNames.disabled
   );
+
   const _hiddenClassName = cn('invisible flex-1', classNames.hidden);
 
   return (
@@ -124,11 +144,9 @@ export const Calendar = ({
       locale={locale}
       showOutsideDays={showOutsideDays}
       className={cn('w-(--calendar-width) p-3', className)}
-      style={
-        {
-          '--calendar-width': `${248.8 * (props.numberOfMonths ?? 1)}px`,
-        } as React.CSSProperties
-      }
+      style={{
+        '--calendar-width': `${248.8 * (props.numberOfMonths ?? 1)}px`,
+      }}
       classNames={{
         months: _monthsClassName,
         month_caption: _monthCaptionClassName,

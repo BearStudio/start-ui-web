@@ -13,6 +13,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { authClient } from '@/features/auth/client';
 import {
   isInvalidOAuthQueryError,
+  isKnownOAuthScope,
   OAUTH_SCOPES_I18N_KEYS,
 } from '@/features/auth/oauth';
 import { getOAuthConsent } from '@/features/auth/oauth-consent';
@@ -41,17 +42,17 @@ export default function PageOAuthConsent({
   // whether to grant it or to keep the client read-only. A client requesting
   // write without read gets it like any other scope, or it would get nothing
   const scopes = consent.data?.isValid ? consent.data.scopes : [];
+
   const isWriteOptional =
     scopes.includes(MCP_SCOPES.write) && scopes.includes(MCP_SCOPES.read);
+
   const requiredScopes = isWriteOptional
     ? scopes.filter((scope) => scope !== MCP_SCOPES.write)
     : scopes;
 
   const getScopeLabel = (scope: string) =>
-    scope in OAUTH_SCOPES_I18N_KEYS
-      ? t(
-          `auth:pageOAuthConsent.scopes.${OAUTH_SCOPES_I18N_KEYS[scope as keyof typeof OAUTH_SCOPES_I18N_KEYS]}`
-        )
+    isKnownOAuthScope(scope)
+      ? t(`auth:pageOAuthConsent.scopes.${OAUTH_SCOPES_I18N_KEYS[scope]}`)
       : scope;
 
   const submit = useMutation({
@@ -65,6 +66,7 @@ export default function PageOAuthConsent({
           ? (isWriteGranted ? scopes : requiredScopes).join(' ')
           : undefined,
       });
+
       if (error) throw new Error(error.message, { cause: error });
     },
     onError: (error) => {

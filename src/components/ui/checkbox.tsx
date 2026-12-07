@@ -58,6 +58,7 @@ export const Checkbox = ({
 
   const _compId = useId();
   const id = labelProps?.id ?? _compId;
+
   const compProps = noLabel
     ? {}
     : {

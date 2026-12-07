@@ -57,6 +57,7 @@ describe('book router', () => {
         ...mockBookFromDb,
         id: `book-${i + 1}`,
       }));
+
       mockDb.book.count.mockResolvedValue(10);
       mockDb.book.findMany.mockResolvedValue(booksFromDb);
 
@@ -183,6 +184,7 @@ describe('book router', () => {
         ...createInput,
         id: 'new-book-1',
       };
+
       mockDb.book.create.mockResolvedValue(createdBookFromDb);
 
       const result = await call(bookRouter.create, createInput);
@@ -278,6 +280,7 @@ describe('book router', () => {
           meta: { target: ['title', 'author'] },
         }
       );
+
       mockDb.book.update.mockRejectedValue(prismaError);
 
       await expect(

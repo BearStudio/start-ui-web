@@ -21,11 +21,9 @@ export const BookCover = (props: {
         !props.book.coverId && !!props.book.genre?.color && 'bg-(--book-color)',
         props.className
       )}
-      style={
-        {
-          '--book-color': props.book.genre?.color,
-        } as React.CSSProperties
-      }
+      style={{
+        '--book-color': props.book.genre?.color,
+      }}
     >
       <div className="absolute inset-y-0 left-0 z-10 w-[5%] bg-linear-to-r from-black/0 to-black/10 bg-blend-screen" />
       <div className="absolute inset-y-0 left-[5%] z-10 w-[2%] bg-linear-to-r from-white/0 to-white/20 bg-blend-screen" />

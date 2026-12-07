@@ -4,6 +4,7 @@ import { PageBook } from '@/features/book/manager/page-book';
 
 const RouteComponent = () => {
   const params = Route.useParams();
+
   return <PageBook params={params} />;
 };
 

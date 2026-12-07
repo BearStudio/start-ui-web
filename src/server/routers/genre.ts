@@ -67,6 +67,7 @@ export default {
       ]);
 
       let nextCursor: typeof input.cursor | undefined;
+
       if (items.length > input.limit) {
         const nextItem = items.pop();
         nextCursor = nextItem?.id;

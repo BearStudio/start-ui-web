@@ -5,6 +5,7 @@ import PageLoginVerify from '@/features/auth/page-login-verify';
 
 const RouteComponent = () => {
   const search = Route.useSearch();
+
   return <PageLoginVerify search={search} />;
 };
 

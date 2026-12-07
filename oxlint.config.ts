@@ -11,17 +11,7 @@ import vitest from 'ultracite/oxlint/vitest';
 
 // Preset rules the codebase breaks today. Fixed in a separate PR.
 const failingRules = {
-  'anti-slop/no-array-filter-map': 'off',
-  'anti-slop/no-chained-type-assertions': 'off',
-  'anti-slop/no-conditional-empty-object-spread': 'off',
-  'anti-slop/no-known-value-widening': 'off',
   'anti-slop/no-module-mocking': 'off',
-  'anti-slop/no-runtime-typeof': 'off',
-  'anti-slop/no-unknown-parameters': 'off',
-  'anti-slop/no-unknown-returns': 'off',
-  'anti-slop/no-unsafe-dictionary-type': 'off',
-  'anti-slop/require-readable-spacing': 'off',
-  'anti-slop/require-safety-comment-for-type-assertion': 'off',
   'import/no-cycle': 'off',
   'landmines-testing/no-test-doubles': 'off',
   'landmines-testing/no-unsignaled-poll': 'off',
@@ -140,6 +130,7 @@ export default defineConfig({
         'jsx-a11y/no-noninteractive-element-interactions': 'off',
         'jsx-a11y/prefer-tag-over-role': 'off',
         'unicorn/no-document-cookie': 'off',
+        'anti-slop/no-runtime-typeof': 'off',
       },
     },
     {

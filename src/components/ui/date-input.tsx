@@ -13,15 +13,18 @@ interface UseDayPickerInputManagement {
   handleInputChange: (e: ChangeEvent<HTMLInputElement>) => void;
   handleInputBlur: (inputValue: string) => void;
 }
+
 interface UseDayPickerInputManagementParams {
   dateValue?: Date | null;
   dateFormat: string;
   onChange: (newDate: Date | null) => void;
 }
+
 export const useDatePickerInputManagement = (
   params: UseDayPickerInputManagementParams
 ): UseDayPickerInputManagement => {
   const { dateValue, dateFormat, onChange } = params;
+
   const [inputValue, setInputValue] = useState<string>(
     dateValue ? dayjs(dateValue).format(dateFormat) : ''
   );
@@ -29,6 +32,7 @@ export const useDatePickerInputManagement = (
   // Update the state if the value or the format changes (adjusting state during render)
   const [prevDateValue, setPrevDateValue] = useState(dateValue);
   const [prevDateFormat, setPrevDateFormat] = useState(dateFormat);
+
   if (dateValue !== prevDateValue || dateFormat !== prevDateFormat) {
     setPrevDateValue(dateValue);
     setPrevDateFormat(dateFormat);
@@ -38,6 +42,7 @@ export const useDatePickerInputManagement = (
   const handleInputChange: ChangeEventHandler<HTMLInputElement> = (e) => {
     setInputValue(e.currentTarget.value);
     const date = dayjs(e.currentTarget.value, dateFormat);
+
     if (date.isValid()) {
       onChange(date.startOf('day').toDate());
     }
@@ -49,6 +54,7 @@ export const useDatePickerInputManagement = (
     if (!date.isValid()) {
       if (!blurredValue) {
         onChange(null);
+
         return;
       }
 
@@ -56,12 +62,15 @@ export const useDatePickerInputManagement = (
       setInputValue(
         dateValueAsDayjs.isValid() ? dateValueAsDayjs.format(dateFormat) : ''
       );
+
       return;
     }
 
     const isNewValue = !date.isSame(dateValue, 'date');
+
     if (!isNewValue) {
       setInputValue(date.format('DD/MM/YYYY'));
+
       // To avoid the issue of non-selection when:
       // * The input is focused with an already selected value
       // * A new date is clicked directly
@@ -103,6 +112,7 @@ export const DateInput = ({
         if (e.key === 'Enter') {
           datePickerInputManagement.handleInputBlur(e.currentTarget.value);
         }
+
         onKeyDown?.(e);
       }}
       onChange={datePickerInputManagement.handleInputChange}

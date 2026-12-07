@@ -140,8 +140,10 @@ export const UploadInput = ({
   const [isDragOver, setIsDragOver] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null);
+
   const [clearedDefaultValue, setClearedDefaultValue] =
     useState<UploadInputDefaultValue>();
+
   const dragCounterRef = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -180,7 +182,9 @@ export const UploadInput = ({
 
   const ui = getUiState((set) => {
     if (selectedFile) return set('selected', { file: selectedFile });
+
     if (showDefault && defaultValue) return set('default', { defaultValue });
+
     return set('empty');
   });
 
@@ -188,6 +192,7 @@ export const UploadInput = ({
     if (thumbnailUrl) {
       URL.revokeObjectURL(thumbnailUrl);
     }
+
     setSelectedFile(file);
     setThumbnailUrl(
       file.type.startsWith('image/') ? URL.createObjectURL(file) : null
@@ -197,9 +202,11 @@ export const UploadInput = ({
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+
     if (file) {
       handleFile(file);
     }
+
     inputProps?.onChange?.(event);
     // Reset so re-selecting the same file triggers onChange
     event.target.value = '';
@@ -207,9 +214,11 @@ export const UploadInput = ({
 
   const handleClear = (e: React.MouseEvent) => {
     e.stopPropagation();
+
     if (thumbnailUrl) {
       URL.revokeObjectURL(thumbnailUrl);
     }
+
     setSelectedFile(null);
     setThumbnailUrl(null);
     setClearedDefaultValue(defaultValue);
@@ -221,6 +230,7 @@ export const UploadInput = ({
     e.preventDefault();
     e.stopPropagation();
     dragCounterRef.current += 1;
+
     if (e.dataTransfer.items?.length) {
       setIsDragOver(true);
     }
@@ -230,6 +240,7 @@ export const UploadInput = ({
     e.preventDefault();
     e.stopPropagation();
     dragCounterRef.current -= 1;
+
     if (dragCounterRef.current === 0) {
       setIsDragOver(false);
     }
@@ -241,6 +252,7 @@ export const UploadInput = ({
     setIsDragOver(false);
     dragCounterRef.current = 0;
     const file = e.dataTransfer.files?.[0] ?? null;
+
     if (file && !isDisabled) {
       handleFile(file);
     }
@@ -271,6 +283,7 @@ export const UploadInput = ({
       onClick={() => !isDisabled && inputRef.current?.click()}
       onKeyDown={(e) => {
         if (e.target !== e.currentTarget) return;
+
         if (['Enter', ' '].includes(e.key)) {
           e.preventDefault();
           inputRef.current?.click();

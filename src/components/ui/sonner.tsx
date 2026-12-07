@@ -4,6 +4,7 @@ import { Toaster } from 'sonner';
 
 export const Sonner = ({ ...props }: ToasterProps) => {
   const { theme } = useTheme();
+
   return (
     <Toaster
       theme={theme === 'dark' ? 'dark' : 'light'}

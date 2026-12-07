@@ -35,13 +35,13 @@ export const ThemeSwitcher = (props: { iconOnly?: boolean }) => {
           />
         }
       >
-        {match((theme as (typeof themes)[number]) ?? 'system')
+        {match(themes.find((item) => item === theme) ?? 'system')
           .with('system', () => <SunMoonIcon className="opacity-50" />)
           .with('light', () => <SunIcon className="opacity-50" />)
           .with('dark', () => <MoonIcon className="opacity-50" />)
           .exhaustive()}
         <span className={cn(props.iconOnly && 'sr-only')}>
-          {match((theme as (typeof themes)[number]) ?? 'system')
+          {match(themes.find((item) => item === theme) ?? 'system')
             .with('system', () => t('common:themes.values.system'))
             .with('light', () => t('common:themes.values.light'))
             .with('dark', () => t('common:themes.values.dark'))

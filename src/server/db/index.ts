@@ -35,6 +35,7 @@ const createPrisma = () =>
           const duration = performance.now() - start;
 
           const store = timingStore.getStore();
+
           if (store) {
             store.prisma.push({
               model,
@@ -49,7 +50,8 @@ const createPrisma = () =>
     },
   });
 
-const globalForPrisma = globalThis as unknown as {
+// SAFETY: these globals are only written by this module, with these types
+const globalForPrisma = globalThis as typeof globalThis & {
   prisma: ReturnType<typeof createPrisma> | undefined;
   serverTiming?: { key: string; duration: string }[];
 };

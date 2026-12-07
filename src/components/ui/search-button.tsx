@@ -70,6 +70,7 @@ const SearchButtonComponent = ({
                 setOpen(false);
                 onChange?.(internalValue ?? '');
               }
+
               inputProps?.onKeyDown?.(event);
             }}
           />

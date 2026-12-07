@@ -29,6 +29,7 @@ export const PageBookNew = () => {
   const { t } = useTranslation(['book']);
   const { navigateBack } = useNavigateBack();
   const queryClient = useQueryClient();
+
   const form = useForm({
     resolver: zodResolver(zFormFieldsBook()),
     values: {
@@ -63,6 +64,7 @@ export const PageBookNew = () => {
           form.setError('title', {
             message: t('book:manager.form.titleAlreadyExist'),
           });
+
           return;
         }
 

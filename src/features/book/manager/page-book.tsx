@@ -30,19 +30,23 @@ export const PageBook = (props: { params: { id: string } }) => {
   const { t } = useTranslation(['book']);
   const queryClient = useQueryClient();
   const { navigateBack } = useNavigateBack();
+
   const bookQuery = useQuery(
     orpc.book.getById.queryOptions({ input: { id: props.params.id } })
   );
 
   const ui = getUiState((set) => {
     if (bookQuery.status === 'pending') return set('pending');
+
     if (
       bookQuery.status === 'error' &&
       bookQuery.error instanceof ORPCError &&
       bookQuery.error.code === 'NOT_FOUND'
     )
       return set('not-found');
+
     if (bookQuery.status === 'error') return set('error');
+
     return set('default', { book: bookQuery.data });
   });
 

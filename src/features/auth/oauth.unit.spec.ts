@@ -13,13 +13,16 @@ const SECRET = 'test-secret';
 /** Sign a query the way Better Auth's OAuth provider does (`signParams`) */
 const signQuery = async (entries: Record<string, string>) => {
   const params = new URLSearchParams(entries);
+
   for (const name of [...params.keys(), 'ba_param'].toSorted()) {
     params.append('ba_param', name);
   }
+
   // Canonical form: sorted by key then value. sort() is stable and the ba_param values are appended already sorted
   const canonical = new URLSearchParams(params);
   canonical.sort();
   params.set('sig', await makeSignature(canonical.toString(), SECRET));
+
   return params.toString();
 };
 
@@ -59,6 +62,7 @@ describe('getSignedOAuthQuery', () => {
       scope: 'openid mcp:read',
       exp: String(Math.floor(Date.now() / 1000) + 600),
     });
+
     const search = `?utm_source=newsletter&${signed}&redirect=%2Fmanager`;
 
     // The extra params break the signature of the raw query

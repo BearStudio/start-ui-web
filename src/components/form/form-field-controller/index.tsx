@@ -74,7 +74,7 @@ const FormFieldControllerRender = <
 }: Parameters<ControllerProps<TFieldValues, TName>['render']>[0] & {
   type: FieldType | 'custom';
   displayError: boolean;
-  fieldProps: Record<string, unknown>;
+  fieldProps: FieldComponentProps<ExplicitAny>;
   customRender?: ControllerProps<TFieldValues, TName>['render'];
 }) => {
   const contextValue = useMemo(
@@ -86,11 +86,13 @@ const FormFieldControllerRender = <
     if (type === 'custom')
       return customRender?.({ field, fieldState, formState });
     const Field = fieldComponents[type];
-    return <Field {...(fieldProps as FieldComponentProps<ExplicitAny>)} />;
+
+    return <Field {...fieldProps} />;
   }, [type, customRender, field, fieldState, formState, fieldProps]);
 
   return (
     <FormFieldControllerContext
+      // SAFETY: the context only drops the generics of the field values
       value={contextValue as NonGenericFormFieldControllerContextValue}
     >
       {fieldContent}

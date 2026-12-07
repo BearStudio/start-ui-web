@@ -23,15 +23,13 @@ export const createBooks = async () => {
   ] as const;
 
   const result = await db.genre.createMany({
-    data: genres
-      .filter(
-        ([genre]) =>
-          !existingGenres
-            .map((existingGenre) => existingGenre.name)
-            .includes(genre)
-      )
-      .map(([name, color]) => ({ name, color })),
+    data: genres.flatMap(([name, color]) =>
+      existingGenres.some((existingGenre) => existingGenre.name === name)
+        ? []
+        : [{ name, color }]
+    ),
   });
+
   console.log(
     `✅ ${existingGenres.length} existing genres 👉 ${result.count} genres created`
   );

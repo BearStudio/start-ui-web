@@ -14,6 +14,7 @@ export default function PageLoginError({
 }) {
   useMascot({ initialState: 'error' });
   const { t } = useTranslation(['auth']);
+
   if (search.error === 'signup_disabled') {
     return (
       <Wrapper>
@@ -29,6 +30,7 @@ export default function PageLoginError({
       </Wrapper>
     );
   }
+
   // Expired OAuth authorization flow (MCP clients), see `isInvalidOAuthQueryError`
   if (search.error === 'invalid_signature') {
     return (
@@ -43,6 +45,7 @@ export default function PageLoginError({
       </Wrapper>
     );
   }
+
   if (search.error === 'access_denied') {
     return (
       <Wrapper>
@@ -58,6 +61,7 @@ export default function PageLoginError({
       </Wrapper>
     );
   }
+
   return (
     <Wrapper>
       <Alert variant="destructive">
@@ -73,6 +77,7 @@ export default function PageLoginError({
 
 const Wrapper = ({ children }: { children?: ReactNode }) => {
   const { t } = useTranslation(['auth']);
+
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       {children}

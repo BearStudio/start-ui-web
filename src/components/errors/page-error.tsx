@@ -54,6 +54,7 @@ export const PageError = (props: {
 
 export const PageErrorButtonBack = () => {
   const { t } = useTranslation(['components']);
+
   return (
     <Button
       variant="link-muted"
@@ -69,8 +70,10 @@ export const PageErrorButtonBack = () => {
     </Button>
   );
 };
+
 export const PageErrorButtonHome = () => {
   const { t } = useTranslation(['components']);
+
   return (
     <Button variant="link-muted" render={<a href="/" />} nativeButton={false}>
       <HomeIcon className="opacity-60" />

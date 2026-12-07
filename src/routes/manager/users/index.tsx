@@ -5,6 +5,7 @@ import { PageUsers } from '@/features/user/manager/page-users';
 
 const RouteComponent = () => {
   const search = Route.useSearch();
+
   return <PageUsers search={search} />;
 };
 

@@ -18,6 +18,7 @@ const astrobears = [
 
 export const Default = () => {
   const radioGroupId = useId();
+
   return (
     <RadioGroup>
       {astrobears.map(({ value, label }) => (
@@ -31,6 +32,7 @@ export const Default = () => {
 
 export const DefaultValue = () => {
   const radioGroupId = useId();
+
   return (
     <RadioGroup defaultValue={astrobears[1].value}>
       {astrobears.map(({ value, label }) => (
@@ -44,6 +46,7 @@ export const DefaultValue = () => {
 
 export const Disabled = () => {
   const radioGroupId = useId();
+
   return (
     <RadioGroup defaultValue={astrobears[1].value} disabled>
       {astrobears.map(({ value, label }) => (
@@ -57,6 +60,7 @@ export const Disabled = () => {
 
 export const Sizes = () => {
   const radioGroupId = useId();
+
   return (
     <div className="flex flex-col gap-4">
       <RadioGroup defaultValue={astrobears[1].value}>
@@ -86,6 +90,7 @@ export const Sizes = () => {
 
 export const Row = () => {
   const radioGroupId = useId();
+
   return (
     <RadioGroup className="flex-row gap-4">
       {astrobears.map(({ value, label }) => (

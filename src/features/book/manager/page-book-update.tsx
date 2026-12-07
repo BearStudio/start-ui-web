@@ -29,9 +29,11 @@ export const PageBookUpdate = (props: { params: { id: string } }) => {
   const { t } = useTranslation(['book']);
   const { navigateBack } = useNavigateBack();
   const queryClient = useQueryClient();
+
   const bookQuery = useQuery(
     orpc.book.getById.queryOptions({ input: { id: props.params.id } })
   );
+
   const form = useForm({
     resolver: zodResolver(zFormFieldsBook()),
     values: {
@@ -66,6 +68,7 @@ export const PageBookUpdate = (props: { params: { id: string } }) => {
           form.setError('title', {
             message: t('book:manager.form.titleAlreadyExist'),
           });
+
           return;
         }
 

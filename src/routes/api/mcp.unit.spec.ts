@@ -5,6 +5,8 @@ import { MCP_RESOURCE } from '@/server/mcp/resource';
 import { Route } from './mcp';
 
 type RouteHandler = (ctx: { request: Request }) => Promise<Response>;
+
+// SAFETY: the route declares a POST server handler
 const postHandler = (
   Route.options.server as { handlers: { POST: RouteHandler } }
 ).handlers.POST;

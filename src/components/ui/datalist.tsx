@@ -117,6 +117,7 @@ export const DataListEmptyState = ({
   className?: string;
 }) => {
   const { t } = useTranslation(['components']);
+
   return (
     <DataListRow className={cn('flex-1', className)}>
       <DataListCell className="flex-1 items-center justify-center py-4 text-sm text-muted-foreground">
@@ -146,6 +147,7 @@ export const DataListErrorState = ({
   retry?: () => void;
 }) => {
   const { t } = useTranslation(['components']);
+
   return (
     <DataListRow className={cn('flex-1', className)}>
       <DataListCell className="flex flex-col items-center justify-center py-4 text-center">

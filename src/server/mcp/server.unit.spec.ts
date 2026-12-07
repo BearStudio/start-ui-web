@@ -44,12 +44,14 @@ const clients: Client[] = [];
 const connect = async (scopes: string[]) => {
   const [clientTransport, serverTransport] =
     InMemoryTransport.createLinkedPair();
+
   const authInfo: AuthInfo = {
     token: 'token',
     clientId: 'client-1',
     scopes,
     extra: { userId: 'user-1' },
   };
+
   const send = clientTransport.send.bind(clientTransport);
   clientTransport.send = (message, options) =>
     send(message, { ...options, authInfo });
@@ -60,12 +62,15 @@ const connect = async (scopes: string[]) => {
   const client = new Client({ name: 'test', version: '1.0.0' });
   await client.connect(clientTransport);
   clients.push(client);
+
   return client;
 };
 
 const getErrorCode = (result: Awaited<ReturnType<Client['callTool']>>) => {
   expect(result.isError).toBeTruthy();
+  // SAFETY: the MCP server answers tool errors with a single text content
   const [content] = result.content as { type: string; text: string }[];
+
   return JSON.parse(content?.text ?? '').code;
 };
 

@@ -33,7 +33,13 @@ const admin = ac.newRole({
 
 export const rolesNames = ['admin', 'user'] as const;
 export const zRole: () => z.ZodType<Role> = () => z.enum(rolesNames);
+
 export type Role = keyof typeof roles;
+
+/** Is the value one of the app roles? */
+export const isRole = (value: unknown): value is Role =>
+  zRole().safeParse(value).success;
+
 const roles = {
   admin,
   user,

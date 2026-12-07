@@ -39,6 +39,7 @@ describe('genre router', () => {
         ...mockGenreFromDb,
         id: `genre-${i + 1}`,
       }));
+
       mockDb.genre.count.mockResolvedValue(10);
       mockDb.genre.findMany.mockResolvedValue(genresFromDb);
 

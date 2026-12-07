@@ -48,19 +48,27 @@ const readLoginCode = async (email: string, sentAfter: number) => {
   await expect
     .poll(async () => {
       const response = await fetch(`${MAILDEV_URL}/email`);
-      const emails = (await response.json()) as MaildevEmail[];
+      const emails: MaildevEmail[] = await response.json();
       // Better Auth lowercases the address before sending the code
       const recipient = email.toLowerCase();
+
       const latest = emails.findLast(
         (e) =>
           e.to.some((to) => to.address.toLowerCase() === recipient) &&
           new Date(e.date).getTime() >= sentAfter - 1000
       );
+
       code = latest?.text.match(/\b\d{6}\b/u)?.[0];
+
       return code;
     })
     .toBeTruthy();
-  return code as string;
+
+  if (!code) {
+    throw new Error(`No login code received for ${email}`);
+  }
+
+  return code;
 };
 
 export interface ExtendedPage {
@@ -101,12 +109,14 @@ export const pageWithUtils: CustomFixture<Page & PageUtils> = async (
       .click();
 
     await page.waitForURL(`**${routeLoginVerify}**`);
+
     // Demo builds use the mocked code, no need to read the email
     const code =
       input.code ??
       (envClient.VITE_IS_DEMO
         ? AUTH_EMAIL_OTP_MOCKED
         : await readLoginCode(input.email, sentAfter));
+
     await page
       .getByText(locales[DEFAULT_LANGUAGE_KEY].auth.common.otp.label)
       .fill(code);
@@ -122,6 +132,7 @@ export const pageWithUtils: CustomFixture<Page & PageUtils> = async (
         key.startsWith('__reactFiber$')
       )
     );
+
     return response;
   };
 

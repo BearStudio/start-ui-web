@@ -1,9 +1,11 @@
 import dayjs from 'dayjs';
 
 const spacers = [' ', '.', '/', '-', '_'];
+
 const DD_MM = (year?: 'YY' | 'YYYY') =>
   spacers.flatMap((spacer) => {
     const yearFormat = year ? `${spacer}${year}` : '';
+
     return [
       `D${spacer}M${yearFormat}`,
       `DD${spacer}M${yearFormat}`,

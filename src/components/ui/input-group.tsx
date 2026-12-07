@@ -63,6 +63,7 @@ const inputGroupVariants = cva(
     },
   }
 );
+
 const InputGroup = ({
   className,
   size,
@@ -110,9 +111,10 @@ const InputGroupAddon = ({
     className={cn(inputGroupAddonVariants({ align }), className)}
     {...props}
     onClick={(e) => {
-      if ((e.target as HTMLElement).closest('button')) {
+      if (e.target instanceof HTMLElement && e.target.closest('button')) {
         return;
       }
+
       e.currentTarget.parentElement
         ?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
           'input, textarea'

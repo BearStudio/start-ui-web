@@ -5,6 +5,7 @@ import {
 } from '@modelcontextprotocol/server';
 import type { AuthInfo } from '@modelcontextprotocol/server';
 import { createFileRoute } from '@tanstack/react-router';
+import { z } from 'zod';
 
 import { envClient } from '@/env/client';
 import { envServer } from '@/env/server';
@@ -27,13 +28,16 @@ const CORS_REQUIRED_HEADERS = ['authorization', 'content-type'];
  */
 const getCorsOrigin = (request: Request) => {
   const origin = request.headers.get('origin');
+
   if (!origin) return null;
+
   if (
     import.meta.env.DEV &&
     !originValidationResponse(request, localhostAllowedOrigins())
   ) {
     return origin;
   }
+
   return corsAllowedOrigins(origin);
 };
 
@@ -45,10 +49,12 @@ const getCorsOrigin = (request: Request) => {
 const withCorsHeaders = (response: Response, corsOrigin: string | null) => {
   const headers = new Headers(response.headers);
   headers.append('vary', 'Origin');
+
   if (corsOrigin) {
     headers.set('access-control-allow-origin', corsOrigin);
     headers.set('access-control-expose-headers', 'WWW-Authenticate');
   }
+
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -64,6 +70,7 @@ const originRejectionResponse = (
   corsOrigin: string | null
 ) => {
   if (corsOrigin) return;
+
   return originValidationResponse(request, []);
 };
 
@@ -95,11 +102,12 @@ const handleAuthenticatedRequest = createMcpProtectedRequestHandler(
       token:
         request.headers.get('authorization')?.replace(/^\S+\s+/u, '') ?? '',
       clientId: String(claims.azp ?? claims.client_id ?? ''),
-      scopes: typeof claims.scope === 'string' ? claims.scope.split(' ') : [],
+      scopes: z.string().safeParse(claims.scope).data?.split(' ') ?? [],
       expiresAt: claims.exp,
       resource: new URL(MCP_RESOURCE),
       extra: { userId: claims.sub },
     };
+
     return mcpHandler.fetch(request, { authInfo });
   }
 );
@@ -108,10 +116,13 @@ const handle = async ({ request }: { request: Request }) => {
   if (!envServer.MCP_ENABLED) {
     return new Response('Not Found', { status: 404 });
   }
+
   const corsOrigin = await getCorsOrigin(request);
+
   const response =
     originRejectionResponse(request, corsOrigin) ??
     (await handleAuthenticatedRequest(request));
+
   return withCorsHeaders(response, corsOrigin);
 };
 
@@ -119,16 +130,20 @@ const handlePreflight = async ({ request }: { request: Request }) => {
   if (!envServer.MCP_ENABLED) {
     return new Response('Not Found', { status: 404 });
   }
+
   const corsOrigin = await getCorsOrigin(request);
+
   if (!corsOrigin) {
     return new Response(null, { status: 403, headers: { vary: 'Origin' } });
   }
+
   const requestedHeaders = (
     request.headers.get('access-control-request-headers') ?? ''
   )
     .split(',')
     .map((header) => header.trim().toLowerCase())
     .filter(Boolean);
+
   return new Response(null, {
     status: 204,
     headers: {

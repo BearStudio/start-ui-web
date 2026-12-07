@@ -4,6 +4,7 @@ import { PageUserUpdate } from '@/features/user/manager/page-user-update';
 
 const RouteComponent = () => {
   const params = Route.useParams();
+
   return <PageUserUpdate params={params} />;
 };
 

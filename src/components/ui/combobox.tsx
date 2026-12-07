@@ -76,6 +76,7 @@ const ComboboxInput = ({
     showClear?: boolean;
   }) => {
   const { t } = useTranslation(['components']);
+
   return (
     <InputGroup size={size} className={cn('w-auto', className)}>
       <ComboboxPrimitive.Input

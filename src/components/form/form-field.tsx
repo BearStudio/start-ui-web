@@ -50,9 +50,11 @@ export const FormFieldContext = createContext<FormFieldContextValue | null>(
 
 export const useFormField = () => {
   const fieldContext = use(FormFieldContext);
+
   if (!fieldContext) {
     throw new Error('Missing <FormField /> parent component');
   }
+
   return {
     ...fieldContext,
     describedBy: (invalid: boolean) =>

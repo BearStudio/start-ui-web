@@ -37,6 +37,7 @@ test.describe('MCP server', () => {
     const context = await browser.newContext({
       storageState: ADMIN_FILE,
     });
+
     const response = await context.request.post('/api/mcp', listToolsRequest);
 
     expect(response.status()).toBe(401);

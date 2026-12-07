@@ -56,6 +56,7 @@ export const FieldComboboxMultiple = <TItem extends Item>(
   >
 ) => {
   const anchor = useComboboxAnchor();
+
   const {
     containerProps,
     inputProps,

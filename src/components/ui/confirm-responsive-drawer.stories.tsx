@@ -8,6 +8,7 @@ import { ConfirmResponsiveDrawer } from '@/components/ui/confirm-responsive-draw
 const sleep = (ms: number) => {
   const { promise, resolve } = Promise.withResolvers<undefined>();
   setTimeout(() => resolve(undefined), ms);
+
   return promise;
 };
 
@@ -35,6 +36,7 @@ export const WithCustomProps = () => (
 
 export const EnabledProps = () => {
   const [enabled, setEnabled] = useState(false);
+
   return (
     <div className="flex flex-col gap-4">
       <label className="flex gap-2">

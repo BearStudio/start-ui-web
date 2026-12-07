@@ -122,6 +122,7 @@ export const ShowButtons = () => (
 
 export const Controlled = () => {
   const [value, setValue] = useState<number | null>(10);
+
   return (
     <div>
       <NumberInput value={value} onValueChange={(v) => setValue(v)} />

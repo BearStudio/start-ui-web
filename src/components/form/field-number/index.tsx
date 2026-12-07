@@ -19,18 +19,24 @@ export const FieldNumber = (
 
   const ctx = useFormField();
   const { field, fieldState } = useFormFieldController();
+
   const formatValue = (
     value: number | undefined | null,
     type: 'to-cents' | 'from-cents'
   ) => {
     if (isNullish(value)) return null;
+
     if (inCents !== true) return value ?? null;
+
     if (type === 'to-cents') return Math.round(value * 100);
+
     if (type === 'from-cents') return value / 100;
+
     return null;
   };
 
   const { onChange, value, ...fieldProps } = field;
+
   return (
     <FormFieldContainer {...containerProps}>
       <NumberInput

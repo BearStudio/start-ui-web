@@ -1,7 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 
-import { authClient } from '@/features/auth/client';
-import type { Role } from '@/features/auth/permissions';
+import { checkRolePermission } from '@/features/auth/check-role-permission';
 import { initAuthSsr } from '@/features/auth/session';
 
 const RouteComponent = () => null;
@@ -16,11 +15,8 @@ export const Route = createFileRoute('/')({
     }
 
     if (
-      authClient.admin.checkRolePermission({
-        role: authSession.user.role as Role,
-        permissions: {
-          apps: ['manager'],
-        },
+      checkRolePermission(authSession.user.role, {
+        apps: ['manager'],
       })
     ) {
       throw redirect({ to: '/manager' });

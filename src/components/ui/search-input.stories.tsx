@@ -10,6 +10,7 @@ export default {
 
 export const Default = () => {
   const [searchTerm, setSearchTerm] = useState('');
+
   return (
     <div className="flex flex-col gap-4">
       <SearchInput
@@ -72,6 +73,7 @@ export const Sizes = () => (
 export const DebounceDelay = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [delay, setDelay] = useState(500);
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex gap-2">

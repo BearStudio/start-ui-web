@@ -75,8 +75,10 @@ export const FormBook = () => {
           onError={() => {
             if (envClient.VITE_IS_DEMO) {
               openDemoModeDrawer();
+
               return;
             }
+
             toast.error(t('book:manager.uploadErrors.failed'));
           }}
         />

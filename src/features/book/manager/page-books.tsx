@@ -57,13 +57,16 @@ export const PageBooks = (props: { search: { searchTerm?: string } }) => {
 
   const ui = getUiState((set) => {
     if (booksQuery.status === 'pending') return set('pending');
+
     if (booksQuery.status === 'error') return set('error');
 
     const { searchTerm } = props.search;
     const items = booksQuery.data?.pages.flatMap((p) => p.items) ?? [];
+
     if (!items.length && searchTerm) {
       return set('empty-search', { searchTerm });
     }
+
     if (!items.length) return set('empty');
 
     return set('default', {

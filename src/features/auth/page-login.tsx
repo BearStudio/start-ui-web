@@ -15,7 +15,7 @@ import {
 import { Button } from '@/components/ui/button';
 
 import { envClient } from '@/env/client';
-import { authClient } from '@/features/auth/client';
+import { authClient, isAuthErrorCode } from '@/features/auth/client';
 import { AUTH_SIGNUP_ENABLED } from '@/features/auth/config';
 import { useMascot } from '@/features/auth/mascot';
 import {
@@ -52,6 +52,7 @@ export default function PageLogin({
     ) => {
       const callbackURL = search.redirect ?? '/';
       let response;
+
       try {
         response = await authClient.signIn.social({
           provider,
@@ -63,13 +64,17 @@ export default function PageLogin({
           ? error
           : new Error(t('auth:errorCode.UNKNOWN_ERROR'));
       }
+
       if (isInvalidOAuthQueryError(response.error)) {
         await navigateToInvalidOAuthQuery();
+
         return;
       }
+
       if (response.error) {
         throw new Error(response.error.message);
       }
+
       return response.data;
     },
     onError: (error) => {
@@ -91,6 +96,7 @@ export default function PageLogin({
 
   const submitHandler: SubmitHandler<FormFieldsLogin> = async ({ email }) => {
     let result;
+
     try {
       result = await authClient.emailOtp.sendVerificationOtp({
         email,
@@ -98,22 +104,23 @@ export default function PageLogin({
       });
     } catch {
       toast.error(t('auth:errorCode.UNKNOWN_ERROR'));
+
       return;
     }
 
     if (isInvalidOAuthQueryError(result.error)) {
       navigateToInvalidOAuthQuery();
+
       return;
     }
 
     if (result.error) {
-      const errorMessage = result.error.code
-        ? t(
-            `auth:errorCode.${result.error.code as unknown as keyof typeof authClient.$ERROR_CODES}`
-          )
-        : (typeof result.error.message === 'string' && result.error.message) ||
-          t('auth:errorCode.UNKNOWN_ERROR');
+      const errorMessage = isAuthErrorCode(result.error.code)
+        ? t(`auth:errorCode.${result.error.code}`)
+        : result.error.message || t('auth:errorCode.UNKNOWN_ERROR');
+
       toast.error(errorMessage);
+
       return;
     }
 

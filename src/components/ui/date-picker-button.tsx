@@ -14,6 +14,7 @@ export const DatePickerButton = ({
   ...props
 }: DatePickerButtonProps) => {
   const { t } = useTranslation(['components']);
+
   return (
     <Button
       variant="secondary"

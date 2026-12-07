@@ -11,6 +11,7 @@ export const Route = createFileRoute('/api/openapi/auth/schema')({
         const spec = await auth.api.generateOpenAPISchema({
           headers: request.headers,
         });
+
         spec.info.title = 'Auth API';
         spec.info.description = `API Reference for the Better Auth instance.<br /><br /> <a href="${envClient.VITE_BASE_URL}/api/openapi/app">Go the <strong>Application API</strong> documentation</a>`;
         spec.servers = [
@@ -18,6 +19,7 @@ export const Route = createFileRoute('/api/openapi/auth/schema')({
             url: `${envClient.VITE_BASE_URL}/api/auth`,
           },
         ];
+
         return json(spec);
       },
     },

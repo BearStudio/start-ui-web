@@ -254,6 +254,7 @@ test('disabled option', async () => {
   } catch {
     // Expected to fail since input is disabled
   }
+
   await expect.element(disabledRadio).not.toBeChecked();
 
   await user.click(page.getByRole('button', { name: 'Submit' }));

@@ -6,6 +6,7 @@ import PageLogin from '@/features/auth/page-login';
 
 const RouteComponent = () => {
   const search = Route.useSearch();
+
   return <PageLogin search={search} />;
 };
 

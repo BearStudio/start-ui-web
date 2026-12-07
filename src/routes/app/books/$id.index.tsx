@@ -6,6 +6,7 @@ import { useShouldShowNav } from '@/layout/app/layout';
 const RouteComponent = () => {
   useShouldShowNav('desktop-only');
   const params = Route.useParams();
+
   return <PageBook params={params} />;
 };
 

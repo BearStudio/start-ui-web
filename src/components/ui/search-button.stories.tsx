@@ -10,6 +10,7 @@ export default {
 
 export const Default = () => {
   const [searchTerm, setSearchTerm] = useState('');
+
   return (
     <div className="flex flex-col gap-4">
       <SearchButton

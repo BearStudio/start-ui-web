@@ -11,6 +11,7 @@ const ScrollArea = ({
 }: ScrollAreaPrimitive.Root.Props &
   Pick<ScrollAreaPrimitive.Scrollbar.Props, 'orientation'>) => {
   const { i18n } = useTranslation();
+
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"

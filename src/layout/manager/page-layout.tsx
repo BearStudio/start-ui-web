@@ -28,6 +28,7 @@ export const PageLayoutTopBar = (props: {
   startActions?: ReactNode;
 }) => {
   const { open, isMobile } = useSidebar();
+
   return (
     <header
       className={cn(

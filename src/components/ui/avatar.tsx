@@ -75,6 +75,7 @@ const AvatarFallback = (
 
   if (props.variant === 'initials') {
     const { variant: _, name, className, ...rest } = props;
+
     return (
       <AvatarPrimitive.Fallback
         data-slot="avatar-fallback"
@@ -94,6 +95,7 @@ const AvatarFallback = (
   }
 
   const { variant: _, name, className, ...rest } = props;
+
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"

@@ -7,4 +7,5 @@ const test = base.extend<ExtendedPage>({
 });
 
 export * from '@playwright/test';
+
 export { test };

@@ -9,6 +9,7 @@ export const FormFieldHelper = ({
   ...props
 }: ComponentProps<'div'>) => {
   const ctx = useFormField();
+
   return (
     <div
       id={ctx.descriptionId}

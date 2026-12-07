@@ -15,5 +15,6 @@ const baseOrigin = new URL(envClient.VITE_BASE_URL).origin;
 export const corsAllowedOrigins = async (origin: string) => {
   if (origin === baseOrigin) return origin;
   const authContext = await auth.$context;
+
   return authContext.isTrustedOrigin(origin) ? origin : null;
 };
