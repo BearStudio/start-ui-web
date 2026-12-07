@@ -1,23 +1,21 @@
 import { AlertCircleIcon } from 'lucide-react';
-import { ComponentProps, ReactNode, use } from 'react';
-import {
+import type { ComponentProps, ReactNode } from 'react';
+import { use } from 'react';
+import type {
   ControllerProps,
   FieldError,
   FieldErrors,
   FieldPath,
   FieldValues,
-  get,
-  useFormState,
 } from 'react-hook-form';
+import { get, useFormState } from 'react-hook-form';
 
 import { cn } from '@/lib/tailwind/utils';
 
 import { useFormFieldUnsafe } from '@/components/form/form-field';
 
-import {
-  FormFieldControllerContext,
-  FormFieldControllerContextValue,
-} from './form-field-controller/context';
+import type { FormFieldControllerContextValue } from './form-field-controller/context';
+import { FormFieldControllerContext } from './form-field-controller/context';
 
 type FormFieldErrorProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -26,8 +24,7 @@ type FormFieldErrorProps<
   children?: (params: { error?: FieldError }) => ReactNode;
 } & (
     | Required<Pick<ControllerProps<TFieldValues, TName>, 'control' | 'name'>>
-    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-    | {}
+    | { control?: never; name?: never }
   );
 
 export const FormFieldError = <
@@ -40,10 +37,14 @@ export const FormFieldError = <
   ...props
 }: FormFieldErrorProps<TFieldValues, TName>) => {
   const fieldCtx = useFormFieldUnsafe();
+
   const controllerCtx =
     use<FormFieldControllerContextValue<TFieldValues> | null>(
+      // SAFETY: the context value is created by FormFieldController with the
+      // field values of the form
       FormFieldControllerContext as ExplicitAny
     );
+
   const { errors } = useFormState<TFieldValues>();
   const control = 'control' in props ? props.control : null;
   const name = 'name' in props ? props.name : null;
@@ -58,6 +59,7 @@ export const FormFieldError = <
   const error = controlled
     ? get<FieldErrors<TFieldValues>, FieldError | undefined>(errors, name)
     : controllerCtx?.fieldState.error;
+
   const errorMessage = error?.root?.message ?? error?.message;
 
   if (!errorMessage) {

@@ -1,6 +1,7 @@
 import { call } from '@orpc/server';
 import { describe, expect, it, vi } from 'vitest';
 
+import type { Auth } from '@/server/auth';
 import { Prisma } from '@/server/db/generated/client';
 import {
   mockDb,
@@ -13,9 +14,9 @@ import userRouter from '@/server/routers/user';
 
 const { mockRemoveUser, mockRevokeUserSessions, mockRevokeUserSession } =
   vi.hoisted(() => ({
-    mockRemoveUser: vi.fn(),
-    mockRevokeUserSessions: vi.fn(),
-    mockRevokeUserSession: vi.fn(),
+    mockRemoveUser: vi.fn<Auth['api']['removeUser']>(),
+    mockRevokeUserSessions: vi.fn<Auth['api']['revokeUserSessions']>(),
+    mockRevokeUserSession: vi.fn<Auth['api']['revokeUserSession']>(),
   }));
 
 vi.mock('@/server/auth', () => ({
@@ -23,10 +24,9 @@ vi.mock('@/server/auth', () => ({
     api: {
       getSession: (...args: unknown[]) => mockGetSession(...args),
       userHasPermission: (...args: unknown[]) => mockUserHasPermission(...args),
-      removeUser: (...args: unknown[]) => mockRemoveUser(...args),
-      revokeUserSessions: (...args: unknown[]) =>
-        mockRevokeUserSessions(...args),
-      revokeUserSession: (...args: unknown[]) => mockRevokeUserSession(...args),
+      removeUser: mockRemoveUser,
+      revokeUserSessions: mockRevokeUserSessions,
+      revokeUserSession: mockRevokeUserSession,
     },
   },
 }));
@@ -50,7 +50,7 @@ const mockSessionFromDb = {
   token: 'session-token-1',
   createdAt: now,
   updatedAt: now,
-  expiresAt: new Date(Date.now() + 86400000),
+  expiresAt: new Date(Date.now() + 86_400_000),
 };
 
 describe('user router', () => {
@@ -61,7 +61,7 @@ describe('user router', () => {
 
       const result = await call(userRouter.getAll, {});
 
-      expect(result).toEqual({
+      expect(result).toStrictEqual({
         items: [mockUserFromDb],
         nextCursor: undefined,
         total: 1,
@@ -73,6 +73,7 @@ describe('user router', () => {
         ...mockUserFromDb,
         id: `user-${i + 1}`,
       }));
+
       mockDb.user.count.mockResolvedValue(10);
       mockDb.user.findMany.mockResolvedValue(usersFromDb);
 
@@ -133,7 +134,7 @@ describe('user router', () => {
 
       const result = await call(userRouter.getById, { id: 'target-user-1' });
 
-      expect(result).toEqual(mockUserFromDb);
+      expect(result).toStrictEqual(mockUserFromDb);
     });
 
     it('should throw NOT_FOUND when user does not exist', async () => {
@@ -197,7 +198,7 @@ describe('user router', () => {
 
       const result = await call(userRouter.create, createInput);
 
-      expect(result).toEqual(createdUser);
+      expect(result).toStrictEqual(createdUser);
     });
 
     it('should throw CONFLICT on unique constraint violation (P2002)', async () => {
@@ -277,7 +278,7 @@ describe('user router', () => {
 
       const result = await call(userRouter.updateById, updateInput);
 
-      expect(result).toEqual(updatedUser);
+      expect(result).toStrictEqual(updatedUser);
     });
 
     it('should prevent changing own role', async () => {
@@ -287,9 +288,11 @@ describe('user router', () => {
         email: 'self@example.com',
         role: 'admin' as const,
       };
+
       mockDb.user.findUnique.mockResolvedValue({
         email: 'self@example.com',
       });
+
       const returnedUser = {
         ...mockUserFromDb,
         id: mockUser.id,
@@ -297,6 +300,7 @@ describe('user router', () => {
         email: 'self@example.com',
         role: 'user',
       };
+
       mockDb.user.update.mockResolvedValue(returnedUser);
 
       const result = await call(userRouter.updateById, selfUpdateInput);
@@ -465,7 +469,7 @@ describe('user router', () => {
         userId: 'target-user-1',
       });
 
-      expect(result).toEqual({
+      expect(result).toStrictEqual({
         items: [mockSessionFromDb],
         nextCursor: undefined,
         total: 1,
@@ -477,6 +481,7 @@ describe('user router', () => {
         ...mockSessionFromDb,
         id: `session-${i + 1}`,
       }));
+
       mockDb.session.count.mockResolvedValue(10);
       mockDb.session.findMany.mockResolvedValue(sessions);
 

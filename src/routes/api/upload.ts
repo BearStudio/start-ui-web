@@ -1,4 +1,5 @@
-import { handleRequest, type Router } from '@better-upload/server';
+import { handleRequest } from '@better-upload/server';
+import type { Router } from '@better-upload/server';
 import { createFileRoute } from '@tanstack/react-router';
 
 import { envClient } from '@/env/client';
@@ -25,6 +26,7 @@ export const Route = createFileRoute('/api/upload')({
         if (envClient.VITE_IS_DEMO) {
           return new Response('Demo Mode', { status: 405 });
         }
+
         return handleRequest(request, router);
       },
     },

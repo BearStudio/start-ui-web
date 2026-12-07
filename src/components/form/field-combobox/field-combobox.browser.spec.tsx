@@ -1,4 +1,5 @@
-import { expect, test, vi } from 'vitest';
+import type { FieldValues, SubmitHandler } from 'react-hook-form';
+import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
 import {
@@ -18,143 +19,146 @@ const options = [
   { value: 'jemibear', label: 'Mae Jemibear', disabled: true },
 ];
 
-test('should select item on click', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
+describe('FieldCombobox', () => {
+  it('should select item on click', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
 
-  await render(
-    <FormMocked
-      schema={z.object({ bear: z.string() })}
-      useFormOptions={{ defaultValues: { bear: '' } }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="combobox"
-            control={form.control}
-            name="bear"
-            items={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
+    await render(
+      <FormMocked
+        schema={z.object({ bear: z.string() })}
+        useFormOptions={{ defaultValues: { bear: '' } }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="combobox"
+              control={form.control}
+              name="bear"
+              items={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
 
-  const input = page.getByRole('combobox', { name: 'Bearstronaut' });
-  await user.click(input);
+    const input = page.getByRole('combobox', { name: 'Bearstronaut' });
+    await user.click(input);
 
-  const option = page.getByRole('option', { name: 'Buzz Pawdrin' });
-  await user.click(option);
+    const option = page.getByRole('option', { name: 'Buzz Pawdrin' });
+    await user.click(option);
 
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({ bear: 'pawdrin' });
-});
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({ bear: 'pawdrin' });
+  });
 
-test('default value', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
+  it('default value', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
 
-  await render(
-    <FormMocked
-      schema={z.object({ bear: z.string() })}
-      useFormOptions={{ defaultValues: { bear: 'grizzlyrin' } }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="combobox"
-            control={form.control}
-            name="bear"
-            items={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
+    await render(
+      <FormMocked
+        schema={z.object({ bear: z.string() })}
+        useFormOptions={{ defaultValues: { bear: 'grizzlyrin' } }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="combobox"
+              control={form.control}
+              name="bear"
+              items={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
 
-  const input = page.getByRole('combobox', {
-    name: 'Bearstronaut',
-  }) as unknown as { element(): HTMLInputElement };
-  expect(input.element().value).toBe('Yuri Grizzlyrin');
+    const input = page.getByRole('combobox', { name: 'Bearstronaut' });
 
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({ bear: 'grizzlyrin' });
-});
+    await expect.element(input).toHaveValue('Yuri Grizzlyrin');
 
-test('disabled', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({ bear: 'grizzlyrin' });
+  });
 
-  await render(
-    <FormMocked
-      schema={z.object({ bear: z.string() })}
-      useFormOptions={{ defaultValues: { bear: 'pawdrin' } }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="combobox"
-            control={form.control}
-            name="bear"
-            disabled
-            items={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
+  it('disabled', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
 
-  const input = page.getByRole('combobox', { name: 'Bearstronaut' });
-  await expect.element(input).toBeDisabled();
+    await render(
+      <FormMocked
+        schema={z.object({ bear: z.string() })}
+        useFormOptions={{ defaultValues: { bear: 'pawdrin' } }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="combobox"
+              control={form.control}
+              name="bear"
+              disabled
+              items={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
 
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({ bear: undefined });
-});
+    const input = page.getByRole('combobox', { name: 'Bearstronaut' });
+    await expect.element(input).toBeDisabled();
 
-test('disabled option', async () => {
-  const user = setupUser();
-  const mockedSubmit = vi.fn();
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({ bear: undefined });
+  });
 
-  await render(
-    <FormMocked
-      schema={z.object({ bear: z.string() })}
-      useFormOptions={{ defaultValues: { bear: '' } }}
-      onSubmit={mockedSubmit}
-    >
-      {({ form }) => (
-        <FormField>
-          <FormFieldLabel>Bearstronaut</FormFieldLabel>
-          <FormFieldController
-            type="combobox"
-            control={form.control}
-            name="bear"
-            items={options}
-          />
-        </FormField>
-      )}
-    </FormMocked>
-  );
+  it('disabled option', async () => {
+    const user = setupUser();
+    const mockedSubmit = vi.fn<SubmitHandler<FieldValues>>();
 
-  const input = page.getByRole('combobox', { name: 'Bearstronaut' });
-  await user.click(input);
+    await render(
+      <FormMocked
+        schema={z.object({ bear: z.string() })}
+        useFormOptions={{ defaultValues: { bear: '' } }}
+        onSubmit={mockedSubmit}
+      >
+        {({ form }) => (
+          <FormField>
+            <FormFieldLabel>Bearstronaut</FormFieldLabel>
+            <FormFieldController
+              type="combobox"
+              control={form.control}
+              name="bear"
+              items={options}
+            />
+          </FormField>
+        )}
+      </FormMocked>
+    );
 
-  const disabledOption = page.getByRole('option', { name: 'Mae Jemibear' });
-  await expect.element(disabledOption).toHaveAttribute('aria-disabled', 'true');
+    const input = page.getByRole('combobox', { name: 'Bearstronaut' });
+    await user.click(input);
 
-  try {
-    await user.click(disabledOption, { timeout: FAILED_CLICK_TIMEOUT_MS });
-  } catch {
-    // Expected to fail since option is disabled
-  }
+    const disabledOption = page.getByRole('option', { name: 'Mae Jemibear' });
+    await expect
+      .element(disabledOption)
+      .toHaveAttribute('aria-disabled', 'true');
 
-  await user.keyboard('{Escape}');
+    try {
+      await user.click(disabledOption, { timeout: FAILED_CLICK_TIMEOUT_MS });
+    } catch {
+      // Expected to fail since option is disabled
+    }
 
-  await user.click(page.getByRole('button', { name: 'Submit' }));
-  expect(mockedSubmit).toHaveBeenCalledWith({ bear: '' });
+    await user.keyboard('{Escape}');
+
+    await user.click(page.getByRole('button', { name: 'Submit' }));
+    expect(mockedSubmit).toHaveBeenCalledWith({ bear: '' });
+  });
 });

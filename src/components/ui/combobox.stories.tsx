@@ -28,8 +28,69 @@ const options = [
   { id: 5, label: 'Pineapple' },
 ];
 
-export function Default() {
-  return (
+export const Default = () => (
+  <Combobox items={options} defaultValue={options[0]}>
+    <ComboboxInput placeholder="Select a fruit" showClear />
+    <ComboboxContent>
+      <ComboboxEmpty>No items found.</ComboboxEmpty>
+      <ComboboxList>
+        {(item: (typeof options)[number]) => (
+          <ComboboxItem value={item} key={item.id}>
+            {item.label}
+          </ComboboxItem>
+        )}
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+);
+
+export const Invalid = () => (
+  <Combobox items={options} defaultValue={options[0]}>
+    <ComboboxInput aria-invalid={true} placeholder="Select a fruit" showClear />
+    <ComboboxContent>
+      <ComboboxEmpty>No items found.</ComboboxEmpty>
+      <ComboboxList>
+        {(item: (typeof options)[number]) => (
+          <ComboboxItem value={item} key={item.id}>
+            {item.label}
+          </ComboboxItem>
+        )}
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+);
+
+export const Disabled = () => (
+  <Combobox items={options} defaultValue={options[0]}>
+    <ComboboxInput disabled placeholder="Select a fruit" showClear />
+    <ComboboxContent>
+      <ComboboxEmpty>No items found.</ComboboxEmpty>
+      <ComboboxList>
+        {(item: (typeof options)[number]) => (
+          <ComboboxItem value={item} key={item.id}>
+            {item.label}
+          </ComboboxItem>
+        )}
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+);
+
+export const Sizes = () => (
+  <div className="flex gap-4">
+    <Combobox items={options} defaultValue={options[0]}>
+      <ComboboxInput size="sm" placeholder="Select a fruit" showClear />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxList>
+          {(item: (typeof options)[number]) => (
+            <ComboboxItem value={item} key={item.id}>
+              {item.label}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
     <Combobox items={options} defaultValue={options[0]}>
       <ComboboxInput placeholder="Select a fruit" showClear />
       <ComboboxContent>
@@ -43,17 +104,8 @@ export function Default() {
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
-  );
-}
-
-export function Invalid() {
-  return (
     <Combobox items={options} defaultValue={options[0]}>
-      <ComboboxInput
-        aria-invalid={true}
-        placeholder="Select a fruit"
-        showClear
-      />
+      <ComboboxInput size="lg" placeholder="Select a fruit" showClear />
       <ComboboxContent>
         <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
@@ -65,87 +117,24 @@ export function Invalid() {
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
-  );
-}
+  </div>
+);
 
-export function Disabled() {
-  return (
-    <Combobox items={options} defaultValue={options[0]}>
-      <ComboboxInput disabled placeholder="Select a fruit" showClear />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <ComboboxList>
-          {(item: (typeof options)[number]) => (
-            <ComboboxItem value={item} key={item.id}>
-              {item.label}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
-  );
-}
-
-export function Sizes() {
-  return (
-    <div className="flex gap-4">
-      <Combobox items={options} defaultValue={options[0]}>
-        <ComboboxInput size="sm" placeholder="Select a fruit" showClear />
-        <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
-          <ComboboxList>
-            {(item: (typeof options)[number]) => (
-              <ComboboxItem value={item} key={item.id}>
-                {item.label}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>
-      <Combobox items={options} defaultValue={options[0]}>
-        <ComboboxInput placeholder="Select a fruit" showClear />
-        <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
-          <ComboboxList>
-            {(item: (typeof options)[number]) => (
-              <ComboboxItem value={item} key={item.id}>
-                {item.label}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>
-      <Combobox items={options} defaultValue={options[0]}>
-        <ComboboxInput size="lg" placeholder="Select a fruit" showClear />
-        <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
-          <ComboboxList>
-            {(item: (typeof options)[number]) => (
-              <ComboboxItem value={item} key={item.id}>
-                {item.label}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>
-    </div>
-  );
-}
-
-export function Multiple() {
+export const Multiple = () => {
   const anchor = useComboboxAnchor();
+
   return (
     <Combobox items={options} defaultValue={[options[0]]} multiple>
       <ComboboxChips ref={anchor}>
         <ComboboxValue>
           {(items) => (
-            <React.Fragment>
+            <>
               {items.map((item: (typeof options)[number]) => (
                 <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
               ))}
               <ComboboxChipsInput placeholder="Add..." />
               <ComboboxClear />
-            </React.Fragment>
+            </>
           )}
         </ComboboxValue>
       </ComboboxChips>
@@ -162,22 +151,23 @@ export function Multiple() {
       </ComboboxContent>
     </Combobox>
   );
-}
+};
 
-export function MultipleDisabled() {
+export const MultipleDisabled = () => {
   const anchor = useComboboxAnchor();
+
   return (
     <Combobox disabled items={options} defaultValue={[options[0]]} multiple>
       <ComboboxChips ref={anchor}>
         <ComboboxValue>
           {(items) => (
-            <React.Fragment>
+            <>
               {items.map((item: (typeof options)[number]) => (
                 <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
               ))}
               <ComboboxChipsInput placeholder="Add..." />
               <ComboboxClear />
-            </React.Fragment>
+            </>
           )}
         </ComboboxValue>
       </ComboboxChips>
@@ -194,22 +184,23 @@ export function MultipleDisabled() {
       </ComboboxContent>
     </Combobox>
   );
-}
+};
 
-export function MultipleInvalid() {
+export const MultipleInvalid = () => {
   const anchor = useComboboxAnchor();
+
   return (
     <Combobox items={options} defaultValue={[options[0]]} multiple>
       <ComboboxChips ref={anchor}>
         <ComboboxValue>
           {(items) => (
-            <React.Fragment>
+            <>
               {items.map((item: (typeof options)[number]) => (
                 <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
               ))}
               <ComboboxChipsInput aria-invalid={true} placeholder="Add..." />
               <ComboboxClear />
-            </React.Fragment>
+            </>
           )}
         </ComboboxValue>
       </ComboboxChips>
@@ -226,25 +217,26 @@ export function MultipleInvalid() {
       </ComboboxContent>
     </Combobox>
   );
-}
+};
 
-export function MultipleSizes() {
+export const MultipleSizes = () => {
   const anchorSm = useComboboxAnchor();
   const anchorDefault = useComboboxAnchor();
   const anchorLg = useComboboxAnchor();
+
   return (
     <div className="flex items-start gap-4">
       <Combobox items={options} defaultValue={[options[0]]} multiple>
         <ComboboxChips className="flex-1" size="sm" ref={anchorSm}>
           <ComboboxValue>
             {(items) => (
-              <React.Fragment>
+              <>
                 {items.map((item: (typeof options)[number]) => (
                   <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
                 ))}
                 <ComboboxChipsInput placeholder="Add..." />
                 <ComboboxClear />
-              </React.Fragment>
+              </>
             )}
           </ComboboxValue>
         </ComboboxChips>
@@ -265,13 +257,13 @@ export function MultipleSizes() {
         <ComboboxChips className="flex-1" ref={anchorDefault}>
           <ComboboxValue>
             {(items) => (
-              <React.Fragment>
+              <>
                 {items.map((item: (typeof options)[number]) => (
                   <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
                 ))}
                 <ComboboxChipsInput placeholder="Add..." />
                 <ComboboxClear />
-              </React.Fragment>
+              </>
             )}
           </ComboboxValue>
         </ComboboxChips>
@@ -292,13 +284,13 @@ export function MultipleSizes() {
         <ComboboxChips className="flex-1" size="lg" ref={anchorLg}>
           <ComboboxValue>
             {(items) => (
-              <React.Fragment>
+              <>
                 {items.map((item: (typeof options)[number]) => (
                   <ComboboxChip key={item.id}>{item.label}</ComboboxChip>
                 ))}
                 <ComboboxChipsInput placeholder="Add..." />
                 <ComboboxClear />
-              </React.Fragment>
+              </>
             )}
           </ComboboxValue>
         </ComboboxChips>
@@ -316,4 +308,4 @@ export function MultipleSizes() {
       </Combobox>
     </div>
   );
-}
+};

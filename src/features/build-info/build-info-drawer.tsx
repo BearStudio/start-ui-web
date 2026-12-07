@@ -1,5 +1,5 @@
 import { CheckCircle2Icon, CopyIcon } from 'lucide-react';
-import { ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useClipboard } from '@/hooks/use-clipboard';
@@ -67,6 +67,7 @@ export const BuildInfoDrawer = ({
           <div className="flex flex-col">
             {Object.entries(buildInfo).map(([key, value]) => {
               if (key === 'display') return null;
+
               return (
                 <div
                   key={key}

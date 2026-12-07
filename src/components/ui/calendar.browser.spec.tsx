@@ -5,7 +5,7 @@ import { page, render } from '@/tests/utils';
 
 import { Calendar } from './calendar';
 
-describe('Calendar', () => {
+describe(Calendar, () => {
   it('should render with previous and next button by default', async () => {
     await render(<Calendar />);
 
@@ -35,7 +35,7 @@ describe('Calendar', () => {
   });
 
   it('should give the selected value on select', async () => {
-    const onSelect = vi.fn();
+    const onSelect = vi.fn<(date: Date) => void>();
 
     await render(
       <Calendar
@@ -62,12 +62,13 @@ describe('Calendar', () => {
   });
 
   it('should be able to select today using aria-label', async () => {
-    const onSelect = vi.fn();
+    const onSelect = vi.fn<(date: Date) => void>();
 
     await render(
       <Calendar
         mode="single"
-        selected={dayjs().add(2, 'days').toDate()} // just to make sure that today will be selected
+        // Make sure that today is not already selected
+        selected={dayjs().add(2, 'days').toDate()}
         onSelect={(v) => {
           // Start of day is easier to expect
           onSelect(dayjs(v).startOf('day').toDate());

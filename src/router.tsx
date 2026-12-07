@@ -4,8 +4,8 @@ import { queryClient } from '@/lib/tanstack-query/query-client';
 
 import { routeTree } from './routeTree.gen';
 
-export function getRouter() {
-  return createRouter({
+export const getRouter = () =>
+  createRouter({
     context: {
       queryClient,
     },
@@ -16,4 +16,3 @@ export function getRouter() {
     scrollRestoration: true,
     routeTree,
   });
-}

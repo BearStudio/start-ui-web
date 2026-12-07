@@ -1,30 +1,30 @@
 import dayjs from 'dayjs';
-import {
-  ChangeEvent,
-  ChangeEventHandler,
-  ComponentProps,
-  useState,
-} from 'react';
+import type { ChangeEvent, ChangeEventHandler, ComponentProps } from 'react';
+import { useState } from 'react';
+import { doNothing } from 'remeda';
 
 import { parseStringToDate } from '@/lib/dayjs/parse-string-to-date';
 
 import { Input } from '@/components/ui/input';
 
-type UseDayPickerInputManagement = {
+interface UseDayPickerInputManagement {
   inputValue: string;
   setInputValue: (value: string) => void;
   handleInputChange: (e: ChangeEvent<HTMLInputElement>) => void;
   handleInputBlur: (inputValue: string) => void;
-};
-type UseDayPickerInputManagementParams = {
+}
+
+interface UseDayPickerInputManagementParams {
   dateValue?: Date | null;
   dateFormat: string;
   onChange: (newDate: Date | null) => void;
-};
+}
+
 export const useDatePickerInputManagement = (
   params: UseDayPickerInputManagementParams
 ): UseDayPickerInputManagement => {
   const { dateValue, dateFormat, onChange } = params;
+
   const [inputValue, setInputValue] = useState<string>(
     dateValue ? dayjs(dateValue).format(dateFormat) : ''
   );
@@ -32,6 +32,7 @@ export const useDatePickerInputManagement = (
   // Update the state if the value or the format changes (adjusting state during render)
   const [prevDateValue, setPrevDateValue] = useState(dateValue);
   const [prevDateFormat, setPrevDateFormat] = useState(dateFormat);
+
   if (dateValue !== prevDateValue || dateFormat !== prevDateFormat) {
     setPrevDateValue(dateValue);
     setPrevDateFormat(dateFormat);
@@ -41,18 +42,19 @@ export const useDatePickerInputManagement = (
   const handleInputChange: ChangeEventHandler<HTMLInputElement> = (e) => {
     setInputValue(e.currentTarget.value);
     const date = dayjs(e.currentTarget.value, dateFormat);
+
     if (date.isValid()) {
-      const dateValue = date.startOf('day').toDate();
-      onChange(dateValue);
+      onChange(date.startOf('day').toDate());
     }
   };
 
-  const handleInputBlur = (inputValue: string) => {
-    const date = dayjs(parseStringToDate(inputValue));
+  const handleInputBlur = (blurredValue: string) => {
+    const date = dayjs(parseStringToDate(blurredValue));
 
     if (!date.isValid()) {
-      if (!inputValue) {
+      if (!blurredValue) {
         onChange(null);
+
         return;
       }
 
@@ -60,12 +62,15 @@ export const useDatePickerInputManagement = (
       setInputValue(
         dateValueAsDayjs.isValid() ? dateValueAsDayjs.format(dateFormat) : ''
       );
+
       return;
     }
 
     const isNewValue = !date.isSame(dateValue, 'date');
+
     if (!isNewValue) {
       setInputValue(date.format('DD/MM/YYYY'));
+
       // To avoid the issue of non-selection when:
       // * The input is focused with an already selected value
       // * A new date is clicked directly
@@ -93,7 +98,7 @@ export const DateInput = ({
 }) => {
   const datePickerInputManagement = useDatePickerInputManagement({
     dateFormat: format,
-    onChange: onChange ?? (() => undefined),
+    onChange: onChange ?? doNothing(),
     dateValue: value,
   });
 
@@ -107,6 +112,7 @@ export const DateInput = ({
         if (e.key === 'Enter') {
           datePickerInputManagement.handleInputBlur(e.currentTarget.value);
         }
+
         onKeyDown?.(e);
       }}
       onChange={datePickerInputManagement.handleInputChange}

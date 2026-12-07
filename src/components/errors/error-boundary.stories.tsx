@@ -1,4 +1,4 @@
-import { Meta } from '@storybook/tanstack-react';
+import type { Meta } from '@storybook/tanstack-react';
 
 import { ErrorBoundary } from '@/components/errors/error-boundary';
 
@@ -12,20 +12,16 @@ const Boom = () => {
   );
 };
 
-export const Default = () => {
-  return (
+export const Default = () => (
+  <ErrorBoundary>
+    <Boom />
+  </ErrorBoundary>
+);
+
+export const InSmallArea = () => (
+  <div className="size-20">
     <ErrorBoundary>
       <Boom />
     </ErrorBoundary>
-  );
-};
-
-export const InSmallArea = () => {
-  return (
-    <div className="size-20">
-      <ErrorBoundary>
-        <Boom />
-      </ErrorBoundary>
-    </div>
-  );
-};
+  </div>
+);

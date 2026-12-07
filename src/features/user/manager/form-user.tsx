@@ -10,7 +10,7 @@ import {
 
 import { rolesNames } from '@/features/auth/permissions';
 import { useSession } from '@/features/auth/use-session';
-import { FormFieldsUser } from '@/features/user/schema';
+import type { FormFieldsUser } from '@/features/user/schema';
 
 export const FormUser = (props: { userId?: string }) => {
   const { t } = useTranslation(['user']);

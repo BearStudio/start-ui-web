@@ -16,17 +16,15 @@ import {
  * @returns {string} - Returns the language key if it is available in the list of supported languages. Otherwise, returns the default language key.
  */
 export const getUserLanguage = (input?: string) => {
+  // Keep the first language, without its region: `en-US,fr` gives `en`
   const value =
     input ??
     getCookie('i18next') ??
-    getRequestHeaders()
-      .get('accept-language')
-      ?.split(',')?.[0] // Get the first language ar,en-US -> ar
-      ?.split('-')?.[0]; // Get the first part en-US -> en
+    getRequestHeaders().get('accept-language')?.split(',')[0]?.split('-')[0];
 
-  const language = AVAILABLE_LANGUAGES.some((l) => l.key === value)
-    ? value!
-    : DEFAULT_LANGUAGE_KEY;
+  const language =
+    AVAILABLE_LANGUAGES.find((l) => l.key === value)?.key ??
+    DEFAULT_LANGUAGE_KEY;
 
   setCookie('i18next', language);
 

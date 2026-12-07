@@ -1,4 +1,5 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
+import type { VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import TextareaAutosize from 'react-textarea-autosize';
 
@@ -62,20 +63,19 @@ const inputGroupVariants = cva(
     },
   }
 );
-function InputGroup({
+
+const InputGroup = ({
   className,
   size,
   ...props
-}: React.ComponentProps<'div'> & VariantProps<typeof inputGroupVariants>) {
-  return (
-    <div
-      data-slot="input-group"
-      role="group"
-      className={cn(inputGroupVariants({ size }), className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<'div'> & VariantProps<typeof inputGroupVariants>) => (
+  <div
+    data-slot="input-group"
+    role="group"
+    className={cn(inputGroupVariants({ size }), className)}
+    {...props}
+  />
+);
 
 const inputGroupAddonVariants = cva(
   "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&>kbd]:rounded-[calc(var(--radius)-5px)]",
@@ -98,105 +98,100 @@ const inputGroupAddonVariants = cva(
   }
 );
 
-function InputGroupAddon({
+const InputGroupAddon = ({
   className,
   align = 'inline-start',
   ...props
-}: React.ComponentProps<'div'> & VariantProps<typeof inputGroupAddonVariants>) {
-  return (
-    <div
-      role="group"
-      data-slot="input-group-addon"
-      data-align={align}
-      className={cn(inputGroupAddonVariants({ align }), className)}
-      {...props}
-      onClick={(e) => {
-        if ((e.target as HTMLElement).closest('button')) {
-          return;
-        }
+}: React.ComponentProps<'div'> &
+  VariantProps<typeof inputGroupAddonVariants>) => (
+  <div
+    role="group"
+    data-slot="input-group-addon"
+    data-align={align}
+    className={cn(inputGroupAddonVariants({ align }), className)}
+    {...props}
+    onClick={(e) => {
+      if (e.target instanceof HTMLElement && e.target.closest('button')) {
+        return;
+      }
+
+      e.currentTarget.parentElement
+        ?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+          'input, textarea'
+        )
+        ?.focus();
+    }}
+    onKeyDown={(e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
         e.currentTarget.parentElement
           ?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
             'input, textarea'
           )
           ?.focus();
-      }}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.currentTarget.parentElement
-            ?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
-              'input, textarea'
-            )
-            ?.focus();
-        }
-      }}
-    />
-  );
-}
+      }
+    }}
+  />
+);
 
-function InputGroupButton({
+const InputGroupButton = ({
   type = 'button',
   size = 'xs',
   variant = 'ghost',
   ...props
-}: React.ComponentProps<typeof Button>) {
-  return (
-    <Button
-      type={type}
-      data-size={size}
-      size={size}
-      variant={variant}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof Button>) => (
+  <Button
+    type={type}
+    data-size={size}
+    size={size}
+    variant={variant}
+    {...props}
+  />
+);
 
-function InputGroupText({ className, ...props }: React.ComponentProps<'span'>) {
-  return (
-    <span
-      className={cn(
-        "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-function InputGroupInput({
+const InputGroupText = ({
   className,
   ...props
-}: React.ComponentProps<'input'>) {
-  return (
-    <input
-      data-slot="input-group-control"
-      className={cn(
-        'flex h-full w-full flex-1 rounded-none border-0 bg-transparent shadow-none outline-none focus-visible:ring-0 dark:bg-transparent',
-        'read-only:cursor-not-allowed disabled:cursor-not-allowed',
+}: React.ComponentProps<'span'>) => (
+  <span
+    className={cn(
+      "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+      className
+    )}
+    {...props}
+  />
+);
 
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-function InputGroupTextarea({
+const InputGroupInput = ({
   className,
   ...props
-}: React.ComponentProps<typeof TextareaAutosize>) {
-  return (
-    <TextareaAutosize
-      data-slot="input-group-control"
-      className={cn(
-        'flex field-sizing-content w-full flex-1 resize-none rounded-none border-0 bg-transparent shadow-none outline-none focus-visible:ring-0 dark:bg-transparent',
-        'read-only:cursor-not-allowed disabled:cursor-not-allowed',
+}: React.ComponentProps<'input'>) => (
+  <input
+    data-slot="input-group-control"
+    className={cn(
+      'flex h-full w-full flex-1 rounded-none border-0 bg-transparent shadow-none outline-none focus-visible:ring-0 dark:bg-transparent',
+      'read-only:cursor-not-allowed disabled:cursor-not-allowed',
 
-        className
-      )}
-      {...props}
-    />
-  );
-}
+      className
+    )}
+    {...props}
+  />
+);
+
+const InputGroupTextarea = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof TextareaAutosize>) => (
+  <TextareaAutosize
+    data-slot="input-group-control"
+    className={cn(
+      'flex field-sizing-content w-full flex-1 resize-none rounded-none border-0 bg-transparent shadow-none outline-none focus-visible:ring-0 dark:bg-transparent',
+      'read-only:cursor-not-allowed disabled:cursor-not-allowed',
+
+      className
+    )}
+    {...props}
+  />
+);
 
 export {
   InputGroup,

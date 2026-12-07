@@ -1,4 +1,5 @@
-import { pixelBasedPreset, type TailwindConfig } from 'react-email';
+import { pixelBasedPreset } from 'react-email';
+import type { TailwindConfig } from 'react-email';
 
 export const emailTailwindConfig = {
   presets: [pixelBasedPreset],

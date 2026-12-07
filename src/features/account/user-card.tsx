@@ -14,6 +14,7 @@ import { useSession } from '@/features/auth/use-session';
 export const UserCard = () => {
   const { t } = useTranslation(['auth', 'account']);
   const session = useSession();
+
   return (
     <Card variant="flush">
       <CardHeader>

@@ -2,8 +2,9 @@ import { useFormField } from '@/components/form/form-field';
 import { FormFieldContainer } from '@/components/form/form-field-container';
 import { useFormFieldController } from '@/components/form/form-field-controller/context';
 import { FormFieldError } from '@/components/form/form-field-error';
-import { FieldProps } from '@/components/form/types';
-import { Checkbox, CheckboxProps } from '@/components/ui/checkbox';
+import type { FieldProps } from '@/components/form/types';
+import type { CheckboxProps } from '@/components/ui/checkbox';
+import { Checkbox } from '@/components/ui/checkbox';
 import { CheckboxGroup } from '@/components/ui/checkbox-group';
 
 type CheckboxOption = Omit<CheckboxProps, 'children' | 'value' | 'render'> & {
@@ -14,17 +15,19 @@ type CheckboxOption = Omit<CheckboxProps, 'children' | 'value' | 'render'> & {
 export const FieldCheckboxGroup = (
   props: FieldProps<
     {
-      options: Array<CheckboxOption>;
+      options: CheckboxOption[];
       containerProps?: React.ComponentProps<typeof FormFieldContainer>;
     } & Omit<React.ComponentProps<typeof CheckboxGroup>, 'allValues'>
   >
 ) => {
   const { containerProps, options, ...rest } = props;
   const ctx = useFormField();
+
   const {
     field: { value, onChange, ...field },
     fieldState,
   } = useFormFieldController();
+
   return (
     <FormFieldContainer {...containerProps}>
       <CheckboxGroup
@@ -33,9 +36,9 @@ export const FieldCheckboxGroup = (
         aria-labelledby={ctx.labelId}
         aria-describedby={ctx.describedBy(fieldState.invalid)}
         value={value}
-        onValueChange={(value, event) => {
-          onChange?.(value);
-          rest.onValueChange?.(value, event);
+        onValueChange={(newValue, event) => {
+          onChange?.(newValue);
+          rest.onValueChange?.(newValue, event);
         }}
         {...rest}
       >

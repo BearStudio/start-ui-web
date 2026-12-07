@@ -3,8 +3,9 @@ import { describe, expect, it } from 'vitest';
 
 import { parseStringToDate } from '@/lib/dayjs/parse-string-to-date';
 
-describe('parseStringToDate', () => {
+describe(parseStringToDate, () => {
   const FORMAT = 'DD/MM/YYYY';
+
   it.each([
     { input: '10', expected: dayjs().set('date', 10).format(FORMAT) },
     {

@@ -1,9 +1,9 @@
 import type { Preview } from '@storybook/tanstack-react';
 import { useDarkMode } from '@vueless/storybook-dark-mode';
 import { StrictMode, useEffect } from 'react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StoryContext } from 'storybook/internal/csf';
+import type { StoryContext } from 'storybook/internal/csf';
 
 import '@/styles/app.css';
 import './preview.css';
@@ -27,9 +27,11 @@ const DocumentationWrapper = ({
   // Update language
   useEffect(() => {
     i18n.changeLanguage(context.globals.locale);
+
     const languageConfig = AVAILABLE_LANGUAGES.find(
       ({ key }) => key === context.globals.locale
     );
+
     if (languageConfig) {
       document.documentElement.lang = languageConfig.key;
       document.documentElement.dir = languageConfig.dir ?? 'ltr';
@@ -74,6 +76,7 @@ const preview: Preview = {
   decorators: [
     (story, context) => {
       const isDarkMode = useDarkMode();
+
       return (
         <Providers forcedTheme={isDarkMode ? 'dark' : 'light'}>
           <StrictMode>

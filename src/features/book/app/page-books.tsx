@@ -18,6 +18,7 @@ import {
 
 export const PageBooks = () => {
   const { t } = useTranslation(['book']);
+
   const booksQuery = useInfiniteQuery(
     orpc.book.getAll.infiniteOptions({
       input: (cursor: string | undefined) => ({
@@ -31,10 +32,13 @@ export const PageBooks = () => {
 
   const ui = getUiState((set) => {
     if (booksQuery.status === 'pending') return set('pending');
+
     if (booksQuery.status === 'error') return set('error');
 
     const items = booksQuery.data?.pages.flatMap((p) => p.items) ?? [];
+
     if (!items.length) return set('empty');
+
     return set('default', { items });
   });
 

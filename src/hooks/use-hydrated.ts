@@ -1,11 +1,11 @@
 import { useSyncExternalStore } from 'react';
+import { doNothing } from 'remeda';
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => doNothing();
 
-export const useHydrated = () => {
-  return useSyncExternalStore(
+export const useHydrated = () =>
+  useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false
   );
-};

@@ -10,8 +10,8 @@ import {
   SunMoonIcon,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { match } from 'ts-pattern';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -39,7 +39,13 @@ import { WithPermissions } from '@/features/auth/with-permissions';
 import { BuildInfoDrawer } from '@/features/build-info/build-info-drawer';
 import { BuildInfoVersion } from '@/features/build-info/build-info-version';
 
-export function NavUser() {
+const THEME_ICONS = {
+  system: <SunMoonIcon className="text-muted-foreground" />,
+  light: <SunIcon className="text-muted-foreground" />,
+  dark: <MoonIcon className="text-muted-foreground" />,
+} satisfies Record<(typeof themes)[number], ReactNode>;
+
+export const NavUser = () => {
   const { t } = useTranslation(['common', 'auth', 'layout']);
   const { isMobile } = useSidebar();
   const session = useSession();
@@ -112,17 +118,11 @@ export function NavUser() {
                 <DropdownMenuRadioItem
                   key={item}
                   value={item}
-                  icon={match((theme as (typeof themes)[number]) ?? 'system')
-                    .with('system', () => (
-                      <SunMoonIcon className="text-muted-foreground" />
-                    ))
-                    .with('light', () => (
-                      <SunIcon className="text-muted-foreground" />
-                    ))
-                    .with('dark', () => (
-                      <MoonIcon className="text-muted-foreground" />
-                    ))
-                    .exhaustive()}
+                  icon={
+                    THEME_ICONS[
+                      themes.find((value) => value === theme) ?? 'system'
+                    ]
+                  }
                 >
                   {t(`common:themes.values.${item}`)}
                 </DropdownMenuRadioItem>
@@ -175,4 +175,4 @@ export function NavUser() {
       </SidebarMenuItem>
     </SidebarMenu>
   );
-}
+};

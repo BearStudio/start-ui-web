@@ -9,19 +9,17 @@ import {
   ResponsiveDrawerTitle,
 } from '@/components/ui/responsive-drawer';
 
-type Store = {
+interface Store {
   open: boolean;
   setOpen: (open: boolean) => void;
-};
+}
 
 const useStore = create<Store>()((set) => ({
   open: false,
   setOpen: (open) => set(() => ({ open })),
 }));
 
-export const useIsDemoModeDrawerVisible = () => {
-  return useStore((state) => state.open);
-};
+export const useIsDemoModeDrawerVisible = () => useStore((state) => state.open);
 
 export const openDemoModeDrawer = () => {
   useStore.getState().setOpen(true);

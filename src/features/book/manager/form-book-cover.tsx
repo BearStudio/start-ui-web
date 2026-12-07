@@ -4,7 +4,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { orpc } from '@/lib/orpc/client';
 
 import { BookCover } from '@/features/book/book-cover';
-import { FormFieldsBook } from '@/features/book/schema';
+import type { FormFieldsBook } from '@/features/book/schema';
 
 export const FormBookCover = () => {
   const form = useFormContext<FormFieldsBook>();

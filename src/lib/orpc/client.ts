@@ -14,8 +14,8 @@ const link = new RPCLink({
   // Relative URLs only work in the browser, SSR needs an explicit origin
   origin: typeof window === 'undefined' ? envClient.VITE_BASE_URL : undefined,
   interceptors: [
-    onError((error) => {
-      if (error instanceof DemoModeError) {
+    onError((cause) => {
+      if (cause instanceof DemoModeError) {
         openDemoModeDrawer();
       }
     }),

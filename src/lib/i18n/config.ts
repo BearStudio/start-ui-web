@@ -1,4 +1,4 @@
-import { InitOptions } from 'i18next';
+import type { InitOptions } from 'i18next';
 import { keys } from 'remeda';
 
 import { DEFAULT_LANGUAGE_KEY, DEFAULT_NAMESPACE } from '@/lib/i18n/constants';
@@ -13,7 +13,8 @@ export const i18nConfig: InitOptions = {
   supportedLngs: keys(locales),
   detection: {
     caches: ['cookie'],
-    cookieMinutes: 43200, // 30 days
+    // 30 days
+    cookieMinutes: 43_200,
     cookieOptions: { path: '/', sameSite: 'lax' },
   },
 
@@ -22,6 +23,7 @@ export const i18nConfig: InitOptions = {
   returnNull: false,
 
   interpolation: {
-    escapeValue: false, // react already safes from xss
+    // React already escapes values (XSS safe)
+    escapeValue: false,
   },
 };

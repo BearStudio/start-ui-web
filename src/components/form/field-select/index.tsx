@@ -14,11 +14,11 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-type Item = {
+interface Item {
   label: string;
   value: ExplicitAny;
   disabled?: boolean;
-};
+}
 
 export const FieldSelect = <TItem extends Item>(
   props: FieldProps<

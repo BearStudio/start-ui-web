@@ -37,8 +37,77 @@ const items = [
   },
 ];
 
-export function Default() {
-  return (
+export const Default = () => (
+  <Select items={items}>
+    <SelectTrigger>
+      <SelectValue placeholder="Select a fruit" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectGroup>
+        <SelectLabel>Fruits</SelectLabel>
+        {items.map((item) => (
+          <SelectItem value={item.value} key={item.value}>
+            {item.label}
+          </SelectItem>
+        ))}
+      </SelectGroup>
+    </SelectContent>
+  </Select>
+);
+
+export const Invalid = () => (
+  <Select items={items}>
+    <SelectTrigger aria-invalid="true">
+      <SelectValue placeholder="Select a fruit" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectGroup>
+        <SelectLabel>Fruits</SelectLabel>
+        {items.map((item) => (
+          <SelectItem value={item.value} key={item.value}>
+            {item.label}
+          </SelectItem>
+        ))}
+      </SelectGroup>
+    </SelectContent>
+  </Select>
+);
+
+export const Disabled = () => (
+  <Select disabled items={items}>
+    <SelectTrigger>
+      <SelectValue placeholder="Select a fruit" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectGroup>
+        <SelectLabel>Fruits</SelectLabel>
+        {items.map((item) => (
+          <SelectItem value={item.value} key={item.value}>
+            {item.label}
+          </SelectItem>
+        ))}
+      </SelectGroup>
+    </SelectContent>
+  </Select>
+);
+
+export const Sizes = () => (
+  <div className="flex gap-4">
+    <Select items={items}>
+      <SelectTrigger size="sm">
+        <SelectValue placeholder="Select a fruit" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          <SelectLabel>Fruits</SelectLabel>
+          {items.map((item) => (
+            <SelectItem value={item.value} key={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
     <Select items={items}>
       <SelectTrigger>
         <SelectValue placeholder="Select a fruit" />
@@ -54,13 +123,8 @@ export function Default() {
         </SelectGroup>
       </SelectContent>
     </Select>
-  );
-}
-
-export function Invalid() {
-  return (
     <Select items={items}>
-      <SelectTrigger aria-invalid="true">
+      <SelectTrigger size="lg">
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
       <SelectContent>
@@ -74,77 +138,5 @@ export function Invalid() {
         </SelectGroup>
       </SelectContent>
     </Select>
-  );
-}
-
-export function Disabled() {
-  return (
-    <Select disabled items={items}>
-      <SelectTrigger>
-        <SelectValue placeholder="Select a fruit" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>Fruits</SelectLabel>
-          {items.map((item) => (
-            <SelectItem value={item.value} key={item.value}>
-              {item.label}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  );
-}
-
-export function Sizes() {
-  return (
-    <div className="flex gap-4">
-      <Select items={items}>
-        <SelectTrigger size="sm">
-          <SelectValue placeholder="Select a fruit" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel>Fruits</SelectLabel>
-            {items.map((item) => (
-              <SelectItem value={item.value} key={item.value}>
-                {item.label}
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        </SelectContent>
-      </Select>
-      <Select items={items}>
-        <SelectTrigger>
-          <SelectValue placeholder="Select a fruit" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel>Fruits</SelectLabel>
-            {items.map((item) => (
-              <SelectItem value={item.value} key={item.value}>
-                {item.label}
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        </SelectContent>
-      </Select>
-      <Select items={items}>
-        <SelectTrigger size="lg">
-          <SelectValue placeholder="Select a fruit" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel>Fruits</SelectLabel>
-            {items.map((item) => (
-              <SelectItem value={item.value} key={item.value}>
-                {item.label}
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        </SelectContent>
-      </Select>
-    </div>
-  );
-}
+  </div>
+);

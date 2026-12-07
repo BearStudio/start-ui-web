@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import {
   InputGroup,
@@ -33,25 +33,23 @@ type InputProps = Pick<
     endAddon?: ReactNode;
   };
 
-function Input({
+const Input = ({
   ref,
   size,
   className,
   startAddon,
   endAddon,
   ...props
-}: InputProps) {
-  return (
-    <InputGroup size={size} className={className}>
-      {!!startAddon && (
-        <InputGroupAddon align="inline-start">{startAddon}</InputGroupAddon>
-      )}
-      <InputGroupInput {...props} ref={ref} data-slot="input" />
-      {!!endAddon && (
-        <InputGroupAddon align="inline-end">{endAddon}</InputGroupAddon>
-      )}
-    </InputGroup>
-  );
-}
+}: InputProps) => (
+  <InputGroup size={size} className={className}>
+    {!!startAddon && (
+      <InputGroupAddon align="inline-start">{startAddon}</InputGroupAddon>
+    )}
+    <InputGroupInput {...props} ref={ref} data-slot="input" />
+    {!!endAddon && (
+      <InputGroupAddon align="inline-end">{endAddon}</InputGroupAddon>
+    )}
+  </InputGroup>
+);
 
 export { Input };

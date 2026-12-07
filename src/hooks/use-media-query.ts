@@ -1,25 +1,22 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
-export function useMediaQuery(query: string) {
+const getServerSnapshot = () => false;
+
+export const useMediaQuery = (query: string) => {
   const subscribe = useCallback(
-    (callback: () => unknown) => {
+    (onStoreChange: () => void) => {
       const matchMedia = window.matchMedia(query);
 
-      matchMedia.addEventListener('change', callback);
+      matchMedia.addEventListener('change', onStoreChange);
+
       return () => {
-        matchMedia.removeEventListener('change', callback);
+        matchMedia.removeEventListener('change', onStoreChange);
       };
     },
     [query]
   );
 
-  const getSnapshot = () => {
-    return window.matchMedia(query).matches;
-  };
-
-  const getServerSnapshot = () => {
-    return false;
-  };
+  const getSnapshot = () => window.matchMedia(query).matches;
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-}
+};

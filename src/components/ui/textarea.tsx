@@ -26,12 +26,10 @@ type TextareaProps = Pick<
     ref?: React.Ref<HTMLTextAreaElement>;
   };
 
-function Textarea({ ref, size, className, ...props }: TextareaProps) {
-  return (
-    <InputGroup size={size} className={className}>
-      <InputGroupTextarea {...props} ref={ref} data-slot="input" />
-    </InputGroup>
-  );
-}
+const Textarea = ({ ref, size, className, ...props }: TextareaProps) => (
+  <InputGroup size={size} className={className}>
+    <InputGroupTextarea {...props} ref={ref} data-slot="input" />
+  </InputGroup>
+);
 
 export { Textarea };

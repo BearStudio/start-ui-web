@@ -1,9 +1,9 @@
-import {
+import type {
   FieldValues,
-  FormProvider,
   FormProviderProps,
   SubmitHandler,
 } from 'react-hook-form';
+import { FormProvider } from 'react-hook-form';
 
 import { cn } from '@/lib/tailwind/utils';
 

@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { TanStackDevtools } from '@tanstack/react-devtools';
-import { QueryClient } from '@tanstack/react-query';
+import type { QueryClient } from '@tanstack/react-query';
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools';
 import {
   createRootRouteWithContext,
@@ -11,7 +11,7 @@ import {
 } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { createServerFn } from '@tanstack/react-start';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getPageTitle } from '@/lib/get-page-title';
@@ -21,17 +21,41 @@ import { AVAILABLE_LANGUAGES } from '@/lib/i18n/constants';
 import { PageError } from '@/components/errors/page-error';
 
 import { MailDevDevtoolPanel } from '@/devtools/maildev';
-import { type AuthSession, initAuthSsr } from '@/features/auth/session';
+import { initAuthSsr } from '@/features/auth/session';
+import type { AuthSession } from '@/features/auth/session';
 import { EnvHint } from '@/features/devtools/env-hint';
 import { Providers } from '@/providers';
 import { getUserLanguage } from '@/server/utils';
 import appCss from '@/styles/app.css?url';
 
-const initSsrApp = createServerFn({ method: 'GET' }).handler(() => {
-  return {
-    language: getUserLanguage(),
-  };
-});
+const initSsrApp = createServerFn({ method: 'GET' }).handler(() => ({
+  language: getUserLanguage(),
+}));
+
+const RootComponent = () => (
+  <RootDocument>
+    <Providers>
+      <Outlet />
+      <TanStackDevtools
+        config={{
+          // Disable keyboard shortcut
+          openHotkey: [],
+        }}
+        plugins={[
+          { name: 'Tanstack Query', render: <ReactQueryDevtoolsPanel /> },
+          {
+            name: 'Tanstack Router',
+            render: <TanStackRouterDevtoolsPanel />,
+          },
+          {
+            name: 'MailDev iframe',
+            render: <MailDevDevtoolPanel />,
+          },
+        ]}
+      />
+    </Providers>
+  </RootDocument>
+);
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
@@ -40,13 +64,16 @@ export const Route = createRootRouteWithContext<{
     if (!import.meta.env.SSR) {
       return { authSession: null };
     }
+
     try {
       const { authSession } = await initAuthSsr();
+
       return { authSession };
     } catch (error) {
       // Do not break the app shell if the session cannot be resolved on the
       // server; the client will re-fetch the session via authClient.useSession()
       console.error('Failed to init auth session during SSR', error);
+
       return { authSession: null };
     }
   },
@@ -58,13 +85,11 @@ export const Route = createRootRouteWithContext<{
     }
   },
   notFoundComponent: () => <PageError type="404" />,
-  errorComponent: () => {
-    return (
-      <RootDocument>
-        <PageError type="error-boundary" />
-      </RootDocument>
-    );
-  },
+  errorComponent: () => (
+    <RootDocument>
+      <PageError type="error-boundary" />
+    </RootDocument>
+  ),
   component: RootComponent,
   head: () => ({
     meta: [
@@ -116,50 +141,22 @@ export const Route = createRootRouteWithContext<{
 
 export const RootRouteApi = getRouteApi('__root__');
 
-function RootComponent() {
-  return (
-    <RootDocument>
-      <Providers>
-        <Outlet />
-        <TanStackDevtools
-          config={{
-            openHotkey: [], // Disable keyboard shortcut
-          }}
-          plugins={[
-            { name: 'Tanstack Query', render: <ReactQueryDevtoolsPanel /> },
-            {
-              name: 'Tanstack Router',
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-            {
-              name: 'MailDev iframe',
-              render: <MailDevDevtoolPanel />,
-            },
-          ]}
-        />
-      </Providers>
-    </RootDocument>
-  );
-}
-
-function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
-  const { i18n } = useTranslation();
-  syncLanguage(i18n.language);
+const RootDocument = ({ children }: Readonly<{ children: ReactNode }>) => {
+  const { i18n: i18nInstance } = useTranslation();
+  syncLanguage(i18nInstance.language);
 
   const languageConfig = AVAILABLE_LANGUAGES.find(
-    ({ key }) => key === i18n.language
+    ({ key }) => key === i18nInstance.language
   );
 
   return (
     <html
       suppressHydrationWarning
-      lang={i18n.language}
+      lang={i18nInstance.language}
       dir={languageConfig?.dir ?? 'ltr'}
-      style={
-        {
-          '--font-scale': languageConfig?.fontScale,
-        } as React.CSSProperties
-      }
+      style={{
+        '--font-scale': languageConfig?.fontScale,
+      }}
     >
       <head suppressHydrationWarning>
         <HeadContent />
@@ -171,4 +168,4 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       </body>
     </html>
   );
-}
+};

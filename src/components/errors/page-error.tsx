@@ -1,5 +1,5 @@
 import { HomeIcon, Undo2Icon } from 'lucide-react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
@@ -54,6 +54,7 @@ export const PageError = (props: {
 
 export const PageErrorButtonBack = () => {
   const { t } = useTranslation(['components']);
+
   return (
     <Button
       variant="link-muted"
@@ -69,8 +70,10 @@ export const PageErrorButtonBack = () => {
     </Button>
   );
 };
+
 export const PageErrorButtonHome = () => {
   const { t } = useTranslation(['components']);
+
   return (
     <Button variant="link-muted" render={<a href="/" />} nativeButton={false}>
       <HomeIcon className="opacity-60" />

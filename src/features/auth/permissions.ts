@@ -1,12 +1,10 @@
-import {
-  createAccessControl,
-  Role as BetterAuthRole,
-} from 'better-auth/plugins/access';
+import type { Role as BetterAuthRole } from 'better-auth/plugins/access';
+import { createAccessControl } from 'better-auth/plugins/access';
 import { adminAc, defaultStatements } from 'better-auth/plugins/admin/access';
 import { z } from 'zod';
 
-import { authClient } from '@/features/auth/client';
-import { UserRole } from '@/server/db/generated/client';
+import type { authClient } from '@/features/auth/client';
+import type { UserRole } from '@/server/db/generated/client';
 
 const statement = {
   ...defaultStatements,
@@ -35,7 +33,13 @@ const admin = ac.newRole({
 
 export const rolesNames = ['admin', 'user'] as const;
 export const zRole: () => z.ZodType<Role> = () => z.enum(rolesNames);
+
 export type Role = keyof typeof roles;
+
+/** Is the value one of the app roles? */
+export const isRole = (value: unknown): value is Role =>
+  zRole().safeParse(value).success;
+
 const roles = {
   admin,
   user,

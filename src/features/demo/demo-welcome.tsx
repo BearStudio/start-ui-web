@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 
 export const DemoWelcome = () => {
   const { t } = useTranslation(['demo']);
+
   return (
     <div className="flex flex-col gap-3 py-3">
       <div className="flex flex-col gap-1">

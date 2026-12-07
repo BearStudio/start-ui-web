@@ -4,7 +4,7 @@ import { db } from '@/server/db';
 
 import { emphasis } from './_utils';
 
-export async function createUsers() {
+export const createUsers = async () => {
   console.log(`⏳ Seeding users`);
 
   let createdCounter = 0;
@@ -55,4 +55,4 @@ export async function createUsers() {
   );
   console.log(`👉 Admin connect with: ${emphasis('admin@admin.com')}`);
   console.log(`👉 User connect with: ${emphasis('user@user.com')}`);
-}
+};

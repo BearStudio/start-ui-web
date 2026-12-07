@@ -1,8 +1,5 @@
-import {
-  NavigateOptions,
-  useCanGoBack,
-  useRouter,
-} from '@tanstack/react-router';
+import type { NavigateOptions } from '@tanstack/react-router';
+import { useCanGoBack, useRouter } from '@tanstack/react-router';
 
 export const useNavigateBack = () => {
   const canGoBack = useCanGoBack();

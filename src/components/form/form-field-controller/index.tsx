@@ -1,23 +1,14 @@
 import { useMemo } from 'react';
-import {
-  Controller,
-  ControllerProps,
-  FieldPath,
-  FieldValues,
-} from 'react-hook-form';
+import type { ControllerProps, FieldPath, FieldValues } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
 
-import {
-  FieldComponentProps,
-  fieldComponents,
-  FieldType,
-} from '@/components/form/_fields';
+import type { FieldComponentProps, FieldType } from '@/components/form/_fields';
+import { fieldComponents } from '@/components/form/_fields';
 
-import {
-  FormFieldControllerContext,
-  NonGenericFormFieldControllerContextValue,
-} from './context';
+import type { NonGenericFormFieldControllerContextValue } from './context';
+import { FormFieldControllerContext } from './context';
 
-export function FormFieldController<
+export const FormFieldController = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
   TTransformedValues extends FieldValues = TFieldValues,
@@ -36,7 +27,7 @@ export function FormFieldController<
     Omit<ControllerProps<TFieldValues, TName, TTransformedValues>, 'render'> & {
       displayError?: boolean;
     }
-) {
+) => {
   const {
     name,
     control,
@@ -67,9 +58,9 @@ export function FormFieldController<
       )}
     />
   );
-}
+};
 
-function FormFieldControllerRender<
+const FormFieldControllerRender = <
   TFieldValues extends FieldValues,
   TName extends FieldPath<TFieldValues>,
 >({
@@ -83,9 +74,9 @@ function FormFieldControllerRender<
 }: Parameters<ControllerProps<TFieldValues, TName>['render']>[0] & {
   type: FieldType | 'custom';
   displayError: boolean;
-  fieldProps: Record<string, unknown>;
+  fieldProps: FieldComponentProps<ExplicitAny>;
   customRender?: ControllerProps<TFieldValues, TName>['render'];
-}) {
+}) => {
   const contextValue = useMemo(
     () => ({ type, displayError, field, fieldState }),
     [type, displayError, field, fieldState]
@@ -95,14 +86,16 @@ function FormFieldControllerRender<
     if (type === 'custom')
       return customRender?.({ field, fieldState, formState });
     const Field = fieldComponents[type];
-    return <Field {...(fieldProps as FieldComponentProps<ExplicitAny>)} />;
+
+    return <Field {...fieldProps} />;
   }, [type, customRender, field, fieldState, formState, fieldProps]);
 
   return (
     <FormFieldControllerContext
+      // SAFETY: the context only drops the generics of the field values
       value={contextValue as NonGenericFormFieldControllerContextValue}
     >
       {fieldContent}
     </FormFieldControllerContext>
   );
-}
+};

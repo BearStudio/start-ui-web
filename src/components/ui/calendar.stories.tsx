@@ -16,9 +16,7 @@ export default {
   },
 } satisfies Meta<typeof Calendar>;
 
-export const Default = () => {
-  return <Calendar />;
-};
+export const Default = () => <Calendar />;
 
 export const Controlled = () => {
   const [selected, setSelected] = useState<Date | undefined>(undefined);
@@ -43,22 +41,16 @@ export const Controlled = () => {
   );
 };
 
-export const WithStartAndEndMonths = () => {
-  return (
-    <Calendar
-      startMonth={dayjs().startOf('year').subtract(2, 'months').toDate()}
-      endMonth={dayjs().endOf('year').add(2, 'months').toDate()}
-    />
-  );
-};
+export const WithStartAndEndMonths = () => (
+  <Calendar
+    startMonth={dayjs().startOf('year').subtract(2, 'months').toDate()}
+    endMonth={dayjs().endOf('year').add(2, 'months').toDate()}
+  />
+);
 
-export const MultipleMonths = () => {
-  return <Calendar numberOfMonths={3} />;
-};
+export const MultipleMonths = () => <Calendar numberOfMonths={3} />;
 
-export const Dropdowns = () => {
-  return <Calendar captionLayout="dropdown" />;
-};
+export const Dropdowns = () => <Calendar captionLayout="dropdown" />;
 
 export const DisabledSelected = () => {
   const date = dayjs().set('date', 8).toDate();

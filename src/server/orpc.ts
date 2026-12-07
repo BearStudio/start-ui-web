@@ -1,20 +1,21 @@
 import { getOpenAPIMeta } from '@orpc/openapi';
 import { DEFAULT_ERROR_STATUS, ORPCError, os } from '@orpc/server';
-import { type ResponseHeadersHandlerPluginContext } from '@orpc/server/plugins';
+import type { ResponseHeadersHandlerPluginContext } from '@orpc/server/plugins';
 import { getRequestHeaders } from '@tanstack/react-start/server';
 import { randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import { match } from 'ts-pattern';
 
-import { DemoModeError, ERROR_STATUS_MAP } from '@/lib/orpc/errors';
+import { DemoModeError, getErrorStatus } from '@/lib/orpc/errors';
 
 import { envClient } from '@/env/client';
-import { Permission } from '@/features/auth/permissions';
+import type { Permission } from '@/features/auth/permissions';
 import { auth } from '@/server/auth';
 import { db } from '@/server/db';
 import { Prisma } from '@/server/db/generated/client';
 import { logger } from '@/server/logger';
-import { MCP_SCOPES, McpPrincipal } from '@/server/mcp/config';
+import type { McpPrincipal } from '@/server/mcp/config';
+import { MCP_SCOPES } from '@/server/mcp/config';
 import { timingStore } from '@/server/timing-store';
 
 // OpenAPI meta method defaults to POST when not set
@@ -22,15 +23,19 @@ const getProcedureMethod = (procedure: Parameters<typeof getOpenAPIMeta>[0]) =>
   getOpenAPIMeta(procedure)?.method ?? 'POST';
 
 type AuthSession = Awaited<ReturnType<typeof auth.api.getSession>>;
+
 type AuthUser = NonNullable<AuthSession>['user'];
 
 /** User of an MCP tool call, from the OAuth access token subject */
 const getMcpUser = async (mcp: McpPrincipal): Promise<AuthUser | undefined> => {
   const user = await db.user.findUnique({ where: { id: mcp.userId } });
+
   // Users are onboarded on the consent page (GuardAuthenticated)
   if (!user?.onboardedAt) return undefined;
+
   const isBanned =
     !!user.banned && (!user.banExpires || user.banExpires > new Date());
+
   return isBanned ? undefined : { ...user, onboardedAt: user.onboardedAt };
 };
 
@@ -49,6 +54,7 @@ const base = os
     const session = context.mcp
       ? undefined
       : await auth.api.getSession({ headers: getRequestHeaders() });
+
     const user = context.mcp ? await getMcpUser(context.mcp) : session?.user;
 
     const duration = performance.now() - start;
@@ -70,6 +76,7 @@ const base = os
   // Logger
   .use(async ({ next, context, procedure, path }) => {
     const start = performance.now();
+
     const meta = {
       path: path.join('.'),
       type: getProcedureMethod(procedure),
@@ -98,11 +105,16 @@ const base = os
     } catch (error) {
       const logLevel = (() => {
         if (error instanceof DemoModeError) return 'info';
+
         if (!(error instanceof ORPCError)) return 'error';
-        const status = ERROR_STATUS_MAP[error.code] ?? DEFAULT_ERROR_STATUS;
+        const status = getErrorStatus(error.code) ?? DEFAULT_ERROR_STATUS;
+
         if (status >= 500) return 'error';
+
         if (status >= 400) return 'warn';
+
         if (status >= 300) return 'info';
+
         return 'error';
       })();
 
@@ -111,8 +123,8 @@ const base = os
     }
   })
   // Middleware to add database Server Timing header
-  .use(async ({ next, context }) => {
-    return timingStore.run({ prisma: [] }, async () => {
+  .use(({ next, context }) =>
+    timingStore.run({ prisma: [] }, async () => {
       const result = await next();
 
       // Add the Server-Timing header if there are timings
@@ -129,13 +141,14 @@ const base = os
       }
 
       return result;
-    });
-  })
+    })
+  )
   // Demo Mode
   .use(async ({ next, procedure, errors }) => {
     if (envClient.VITE_IS_DEMO && getProcedureMethod(procedure) !== 'GET') {
       throw errors.DEMO_MODE_ENABLED();
     }
+
     return await next();
   })
   // Prisma Error Handler
@@ -154,6 +167,7 @@ const base = os
               error.meta,
               `Prisma Error: ${error.code} ${error.message}`
             );
+
             return new ORPCError('CONFLICT', {
               message: 'Unique constraint violation',
               data: { target: error.meta?.target },
@@ -164,6 +178,7 @@ const base = os
               error.meta,
               `Prisma Error ${error.code}: ${error.message}`
             );
+
             return new ORPCError('NOT_FOUND', {
               message: 'Record not found',
             });
@@ -173,6 +188,7 @@ const base = os
               error.meta,
               `Prisma Error ${error.code}: ${error.message}`
             );
+
             return new ORPCError('BAD_REQUEST', {
               message: 'Foreign key constraint violation',
             });
@@ -182,6 +198,7 @@ const base = os
               error.meta,
               `Prisma Error ${error.code}: ${error.message}`
             );
+
             return new ORPCError('INTERNAL_SERVER_ERROR', {
               message: 'Database error',
             });
@@ -225,6 +242,7 @@ export const protectedProcedure = ({
         getProcedureMethod(procedure) === 'GET'
           ? MCP_SCOPES.read
           : MCP_SCOPES.write;
+
       if (!mcp.scopes.includes(requiredScope)) {
         throw new ORPCError('FORBIDDEN', {
           message: `The "${requiredScope}" scope is required`,

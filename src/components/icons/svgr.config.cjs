@@ -3,6 +3,7 @@ const comment =
 
 const template = (variables, { tpl }) => {
   const componentName = variables.componentName.replace('Svg', '');
+
   return tpl`
 ${comment}
 ${variables.imports};

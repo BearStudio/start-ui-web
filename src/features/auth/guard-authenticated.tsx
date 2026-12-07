@@ -1,12 +1,13 @@
 import { useRouter } from '@tanstack/react-router';
-import { ReactNode, useEffect } from 'react';
+import type { ReactNode } from 'react';
+import { useEffect } from 'react';
 
 import { PageError } from '@/components/errors/page-error';
 import { Spinner } from '@/components/ui/spinner';
 
-import { authClient } from '@/features/auth/client';
+import { checkRolePermission } from '@/features/auth/check-role-permission';
 import { PageOnboarding } from '@/features/auth/page-onboarding';
-import { Permission, Role } from '@/features/auth/permissions';
+import type { Permission } from '@/features/auth/permissions';
 import { useSession } from '@/features/auth/use-session';
 
 export const GuardAuthenticated = ({
@@ -54,15 +55,12 @@ export const GuardAuthenticated = ({
 
   if (
     permissionApps &&
-    !authClient.admin.checkRolePermission({
-      role: session.data.user.role as Role,
-      permissions: {
-        apps: permissionApps,
-      },
+    !checkRolePermission(session.data.user.role, {
+      apps: permissionApps,
     })
   ) {
     return <PageError type="403" />;
   }
 
-  return <>{children}</>;
+  return children;
 };

@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from '@tanstack/react-router';
 import { ArrowLeftIcon } from 'lucide-react';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import type { SubmitHandler } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
@@ -15,17 +16,15 @@ import {
 import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 
-import { authClient } from '@/features/auth/client';
+import { authClient, isAuthErrorCode } from '@/features/auth/client';
 import {
   AUTH_EMAIL_OTP_EXPIRATION_IN_MINUTES,
   AUTH_SIGNUP_ENABLED,
 } from '@/features/auth/config';
 import { useMascot } from '@/features/auth/mascot';
 import { isInvalidOAuthQueryError } from '@/features/auth/oauth';
-import {
-  FormFieldsLoginVerify,
-  zFormFieldsLoginVerify,
-} from '@/features/auth/schema';
+import type { FormFieldsLoginVerify } from '@/features/auth/schema';
+import { zFormFieldsLoginVerify } from '@/features/auth/schema';
 import { useSession } from '@/features/auth/use-session';
 import { LoginEmailOtpHint } from '@/features/devtools/login-hint';
 
@@ -49,6 +48,7 @@ export default function PageLoginVerify({
       otp: '',
     },
   });
+
   const { isValid, isSubmitted } = form.formState;
   useMascot({ isError: !isValid && isSubmitted });
 
@@ -70,7 +70,7 @@ export default function PageLoginVerify({
       email: search.email,
       otp,
       // Continue the OAuth authorization flow (MCP clients) after sign-in
-      ...(search.oauthQuery ? { oauth_query: search.oauthQuery } : {}),
+      oauth_query: search.oauthQuery || undefined,
     });
 
     // The OAuth flow expired: the OTP is not checked, retrying cannot succeed
@@ -80,20 +80,20 @@ export default function PageLoginVerify({
         to: '/login/error',
         search: { error: 'invalid_signature' },
       });
+
       return;
     }
 
     if (error) {
       toast.error(
-        error.code
-          ? t(
-              `auth:errorCode.${error.code as unknown as keyof typeof authClient.$ERROR_CODES}`
-            )
+        isAuthErrorCode(error.code)
+          ? t(`auth:errorCode.${error.code}`)
           : error.message || t('auth:errorCode.UNKNOWN_ERROR')
       );
       form.setError('otp', {
         message: t('auth:common.otp.invalid'),
       });
+
       return;
     }
 

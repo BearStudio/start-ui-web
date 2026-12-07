@@ -1,25 +1,21 @@
 import { getUiState } from '@bearstudio/ui-state';
-import {
-  type ClientUploadError,
-  type FileUploadInfo,
-  uploadFile,
-  type UploadStatus,
+import { uploadFile } from '@better-upload/client';
+import type {
+  ClientUploadError,
+  FileUploadInfo,
+  UploadStatus,
 } from '@better-upload/client';
 import { useMutation } from '@tanstack/react-query';
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
+import type { VariantProps } from 'class-variance-authority';
 import {
   CircleAlertIcon,
   FileIcon,
   UploadCloudIcon,
   XIcon,
 } from 'lucide-react';
-import {
-  type ChangeEvent,
-  type ComponentProps,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { ChangeEvent, ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import { match } from 'ts-pattern';
 
@@ -94,10 +90,10 @@ const filePreviewVariants = cva(
   }
 );
 
-export type UploadInputDefaultValue = {
+export interface UploadInputDefaultValue {
   name: string;
   url?: string;
-};
+}
 
 export type UploadInputProps = VariantProps<typeof uploadInputVariants> & {
   uploadRoute: UploadRoutes;
@@ -117,6 +113,11 @@ export type UploadInputProps = VariantProps<typeof uploadInputVariants> & {
   defaultValue?: UploadInputDefaultValue;
   'aria-invalid'?: ComponentProps<'input'>['aria-invalid'];
   'aria-describedby'?: string;
+};
+
+const handleDragOver = (e: React.DragEvent) => {
+  e.preventDefault();
+  e.stopPropagation();
 };
 
 export const UploadInput = ({
@@ -139,34 +140,36 @@ export const UploadInput = ({
   const [isDragOver, setIsDragOver] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null);
+
   const [clearedDefaultValue, setClearedDefaultValue] =
     useState<UploadInputDefaultValue>();
+
   const dragCounterRef = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       if (thumbnailUrl) {
         URL.revokeObjectURL(thumbnailUrl);
       }
-    };
-  }, [thumbnailUrl]);
+    },
+    [thumbnailUrl]
+  );
 
   const showDefault =
     !!defaultValue && !selectedFile && defaultValue !== clearedDefaultValue;
 
   const uploadMutation = useMutation({
     mutationKey: ['fileUpload', uploadRoute],
-    mutationFn: async (file: File) => {
-      return uploadFile({
+    mutationFn: (file: File) =>
+      uploadFile({
         file,
         route: uploadRoute,
-        onFileStateChange: ({ file }) => {
-          onUploadStateChange?.(file);
+        onFileStateChange: ({ file: fileState }) => {
+          onUploadStateChange?.(fileState);
         },
         metadata: getMetadata?.(file),
-      });
-    },
+      }),
     onSuccess: ({ file }) => {
       onSuccess?.(file);
     },
@@ -179,7 +182,9 @@ export const UploadInput = ({
 
   const ui = getUiState((set) => {
     if (selectedFile) return set('selected', { file: selectedFile });
-    if (showDefault) return set('default', { defaultValue: defaultValue! });
+
+    if (showDefault && defaultValue) return set('default', { defaultValue });
+
     return set('empty');
   });
 
@@ -187,6 +192,7 @@ export const UploadInput = ({
     if (thumbnailUrl) {
       URL.revokeObjectURL(thumbnailUrl);
     }
+
     setSelectedFile(file);
     setThumbnailUrl(
       file.type.startsWith('image/') ? URL.createObjectURL(file) : null
@@ -196,9 +202,11 @@ export const UploadInput = ({
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+
     if (file) {
       handleFile(file);
     }
+
     inputProps?.onChange?.(event);
     // Reset so re-selecting the same file triggers onChange
     event.target.value = '';
@@ -206,9 +214,11 @@ export const UploadInput = ({
 
   const handleClear = (e: React.MouseEvent) => {
     e.stopPropagation();
+
     if (thumbnailUrl) {
       URL.revokeObjectURL(thumbnailUrl);
     }
+
     setSelectedFile(null);
     setThumbnailUrl(null);
     setClearedDefaultValue(defaultValue);
@@ -219,7 +229,8 @@ export const UploadInput = ({
   const handleDragEnter = (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    dragCounterRef.current++;
+    dragCounterRef.current += 1;
+
     if (e.dataTransfer.items?.length) {
       setIsDragOver(true);
     }
@@ -228,15 +239,11 @@ export const UploadInput = ({
   const handleDragLeave = (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    dragCounterRef.current--;
+    dragCounterRef.current -= 1;
+
     if (dragCounterRef.current === 0) {
       setIsDragOver(false);
     }
-  };
-
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
   };
 
   const handleDrop = (e: React.DragEvent) => {
@@ -245,6 +252,7 @@ export const UploadInput = ({
     setIsDragOver(false);
     dragCounterRef.current = 0;
     const file = e.dataTransfer.files?.[0] ?? null;
+
     if (file && !isDisabled) {
       handleFile(file);
     }
@@ -275,6 +283,7 @@ export const UploadInput = ({
       onClick={() => !isDisabled && inputRef.current?.click()}
       onKeyDown={(e) => {
         if (e.target !== e.currentTarget) return;
+
         if (['Enter', ' '].includes(e.key)) {
           e.preventDefault();
           inputRef.current?.click();
@@ -303,10 +312,10 @@ export const UploadInput = ({
             </span>
           </>
         ))
-        .match('default', ({ defaultValue }) => (
+        .match('default', ({ defaultValue: shownValue }) => (
           <>
-            <FilePreview size={size} thumbnailUrl={defaultValue.url ?? null} />
-            <span className="min-w-0 flex-1 truncate">{defaultValue.name}</span>
+            <FilePreview size={size} thumbnailUrl={shownValue.url ?? null} />
+            <span className="min-w-0 flex-1 truncate">{shownValue.name}</span>
           </>
         ))
         .match('empty', () => (
@@ -342,7 +351,7 @@ export const UploadInput = ({
   );
 };
 
-function FilePreview({
+const FilePreview = ({
   status = 'idle',
   thumbnailUrl,
   size,
@@ -350,7 +359,7 @@ function FilePreview({
   status?: 'idle' | 'pending' | 'error' | 'success';
   thumbnailUrl: string | null;
   size?: VariantProps<typeof filePreviewVariants>['size'];
-}) {
+}) => {
   const previewClass = filePreviewVariants({ size });
 
   return match(status)
@@ -378,4 +387,4 @@ function FilePreview({
       )
     )
     .exhaustive();
-}
+};

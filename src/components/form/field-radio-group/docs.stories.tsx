@@ -176,6 +176,32 @@ export const WithDisabledOption = () => {
   );
 };
 
+type CustomRadioButtonProps = React.ComponentProps<'button'> & {
+  label: React.ReactNode;
+  checked: boolean;
+};
+
+const CustomRadioButton = ({
+  label,
+  checked,
+  ...props
+}: CustomRadioButtonProps) => (
+  <button
+    type="button"
+    {...props}
+    className="flex w-full items-center justify-between outline-none"
+  >
+    <span className="font-medium">{label}</span>
+    <span
+      className={cn('rounded-full bg-primary-foreground p-1 opacity-0', {
+        'opacity-100': checked,
+      })}
+    >
+      <CheckIcon className="size-4 text-primary" />
+    </span>
+  </button>
+);
+
 export const WithCustomRadio = () => {
   const form = useForm(formOptions);
 
@@ -190,38 +216,22 @@ export const WithCustomRadio = () => {
             type="radio-group"
             name="bear"
             options={options}
-            renderOption={({ label, ...props }) => {
-              return (
-                <Radio
-                  {...props}
-                  labelProps={{
-                    className:
-                      'relative flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-border p-4 transition-colors outline-none focus-within:ring-[3px] focus-within:ring-ring/50 hover:bg-muted/50 has-[:checked]:border-transparent has-[:checked]:bg-primary has-[:checked]:text-primary-foreground',
-                  }}
-                  render={(props, { checked }) => {
-                    return (
-                      <button
-                        type="button"
-                        {...props}
-                        className="flex w-full items-center justify-between outline-none"
-                      >
-                        <span className="font-medium">{label}</span>
-                        <span
-                          className={cn(
-                            'rounded-full bg-primary-foreground p-1 opacity-0',
-                            {
-                              'opacity-100': checked,
-                            }
-                          )}
-                        >
-                          <CheckIcon className="size-4 text-primary" />
-                        </span>
-                      </button>
-                    );
-                  }}
-                />
-              );
-            }}
+            renderOption={({ label, ...props }) => (
+              <Radio
+                {...props}
+                labelProps={{
+                  className:
+                    'relative flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-border p-4 transition-colors outline-none focus-within:ring-[3px] focus-within:ring-ring/50 hover:bg-muted/50 has-[:checked]:border-transparent has-[:checked]:bg-primary has-[:checked]:text-primary-foreground',
+                }}
+                render={(buttonProps, { checked }) => (
+                  <CustomRadioButton
+                    {...buttonProps}
+                    label={label}
+                    checked={checked}
+                  />
+                )}
+              />
+            )}
           />
         </FormField>
         <div>

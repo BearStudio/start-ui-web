@@ -1,7 +1,7 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
-import { authClient } from '@/features/auth/client';
-import { Permission, Role } from '@/features/auth/permissions';
+import { checkRolePermission } from '@/features/auth/check-role-permission';
+import type { Permission } from '@/features/auth/permissions';
 import { useSession } from '@/features/auth/use-session';
 
 export const WithPermissions = (props: {
@@ -20,11 +20,7 @@ export const WithPermissions = (props: {
   if (
     !userRole ||
     props.permissions.every(
-      (permissions) =>
-        !authClient.admin.checkRolePermission({
-          role: userRole as Role,
-          permissions,
-        })
+      (permissions) => !checkRolePermission(userRole, permissions)
     )
   ) {
     return props.fallback ?? null;

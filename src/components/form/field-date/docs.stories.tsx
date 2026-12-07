@@ -20,9 +20,6 @@ const zFormSchema = () =>
 const formOptions = {
   mode: 'onBlur',
   resolver: zodResolver(zFormSchema()),
-  defaultValues: {
-    date: null as unknown as Date,
-  },
 } as const;
 
 export const Default = () => {

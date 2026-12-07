@@ -20,6 +20,7 @@ export const zBook = () =>
   });
 
 export type FormFieldsBook = z.infer<ReturnType<typeof zFormFieldsBook>>;
+
 export const zFormFieldsBook = () =>
   zBook()
     .pick({ title: true, author: true, publisher: true, coverId: true })

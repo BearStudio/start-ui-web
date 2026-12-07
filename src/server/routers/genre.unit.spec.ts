@@ -27,7 +27,7 @@ describe('genre router', () => {
 
       const result = await call(genreRouter.getAll, {});
 
-      expect(result).toEqual({
+      expect(result).toStrictEqual({
         items: [mockGenreFromDb],
         nextCursor: undefined,
         total: 1,
@@ -39,6 +39,7 @@ describe('genre router', () => {
         ...mockGenreFromDb,
         id: `genre-${i + 1}`,
       }));
+
       mockDb.genre.count.mockResolvedValue(10);
       mockDb.genre.findMany.mockResolvedValue(genresFromDb);
 

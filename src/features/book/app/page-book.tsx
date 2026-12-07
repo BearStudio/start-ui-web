@@ -23,19 +23,23 @@ import {
 
 export const PageBook = (props: { params: { id: string } }) => {
   const { t } = useTranslation(['book']);
+
   const bookQuery = useQuery(
     orpc.book.getById.queryOptions({ input: { id: props.params.id } })
   );
 
   const ui = getUiState((set) => {
     if (bookQuery.status === 'pending') return set('pending');
+
     if (
       bookQuery.status === 'error' &&
       bookQuery.error instanceof ORPCError &&
       bookQuery.error.code === 'NOT_FOUND'
     )
       return set('not-found');
+
     if (bookQuery.status === 'error') return set('error');
+
     return set('default', { book: bookQuery.data });
   });
 
@@ -57,7 +61,7 @@ export const PageBook = (props: { params: { id: string } }) => {
             .match(['not-found', 'error'], () => (
               <AlertCircleIcon className="size-4 text-muted-foreground" />
             ))
-            .match('default', ({ book }) => <>{book.title}</>)
+            .match('default', ({ book }) => book.title)
             .exhaustive()}
         </PageLayoutTopBarTitle>
       </PageLayoutTopBar>

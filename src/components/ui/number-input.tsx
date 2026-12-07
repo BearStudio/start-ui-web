@@ -1,6 +1,7 @@
 import { NumberField } from '@base-ui/react/number-field';
 import { ChevronDown, ChevronUp, Minus, Plus } from 'lucide-react';
-import { ComponentProps, useRef } from 'react';
+import type { ComponentProps } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mergeRefs } from 'react-merge-refs';
 import { match } from 'ts-pattern';
@@ -16,6 +17,7 @@ import {
 } from '@/components/ui/input-group';
 
 type InputProps = ComponentProps<typeof Input>;
+
 type InputPropsRoot = Pick<InputProps, 'placeholder' | 'size' | 'aria-invalid'>;
 
 type NumberInputProps = ComponentProps<typeof NumberField.Root> &
@@ -41,6 +43,7 @@ export const NumberInput = ({
 }: NumberInputProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const { i18n } = useTranslation();
+
   const buttonSize = match(size)
     .with('default', undefined, null, () => 'icon' as const)
     .with('sm', () => 'icon-sm' as const)
@@ -60,6 +63,7 @@ export const NumberInput = ({
           inputRef.current?.blur();
           inputRef.current?.focus();
         }
+
         onKeyDown?.(e);
       }}
     >

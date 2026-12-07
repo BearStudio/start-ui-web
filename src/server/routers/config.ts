@@ -18,15 +18,13 @@ export default {
         isDev: z.boolean(),
       })
     )
-    .handler(() => {
-      return {
-        name: envClient.VITE_ENV_NAME,
-        color: envClient.VITE_ENV_COLOR,
-        emoji: envClient.VITE_ENV_EMOJI,
-        isDemo: envClient.VITE_IS_DEMO,
-        isDev: import.meta.env.DEV,
-      };
-    }),
+    .handler(() => ({
+      name: envClient.VITE_ENV_NAME,
+      color: envClient.VITE_ENV_COLOR,
+      emoji: envClient.VITE_ENV_EMOJI,
+      isDemo: envClient.VITE_IS_DEMO,
+      isDev: import.meta.env.DEV,
+    })),
   devtools: publicProcedure()
     .meta(openapi({ method: 'GET', path: '/config/devtools', tags }))
     .output(
@@ -34,14 +32,12 @@ export default {
         maildevIframeSrc: z.string().nullish(),
       })
     )
-    .handler(() => {
-      return {
-        maildevIframeSrc:
-          // oxlint-disable-next-line node/no-process-env
-          import.meta.env.DEV && process.env.DOCKER_MAILDEV_UI_PORT
-            ? // oxlint-disable-next-line node/no-process-env
-              `http://localhost:${process.env.DOCKER_MAILDEV_UI_PORT}/#/`
-            : null,
-      };
-    }),
+    .handler(() => ({
+      maildevIframeSrc:
+        // oxlint-disable-next-line node/no-process-env
+        import.meta.env.DEV && process.env.DOCKER_MAILDEV_UI_PORT
+          ? // oxlint-disable-next-line node/no-process-env
+            `http://localhost:${process.env.DOCKER_MAILDEV_UI_PORT}/#/`
+          : null,
+    })),
 };

@@ -1,4 +1,5 @@
-import React, { ReactElement } from 'react';
+import type { ReactElement } from 'react';
+import React from 'react';
 
 import * as icons from './generated';
 
@@ -22,14 +23,12 @@ const CustomIcon = ({
 }: {
   children: ReactElement;
   name: string;
-}) => {
-  return (
-    <button
-      type="button"
-      title={name}
-      className="text-4xl text-neutral-600 dark:text-neutral-300"
-    >
-      {children}
-    </button>
-  );
-};
+}) => (
+  <button
+    type="button"
+    title={name}
+    className="text-4xl text-neutral-600 dark:text-neutral-300"
+  >
+    {children}
+  </button>
+);

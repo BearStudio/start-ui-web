@@ -8,6 +8,7 @@ import { AccountCardRow } from '@/features/account/account-card-row';
 
 export const DisplayPreferences = () => {
   const { t } = useTranslation(['common', 'account']);
+
   return (
     <Card variant="flush">
       <CardHeader>

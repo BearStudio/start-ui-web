@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Meta } from '@storybook/tanstack-react';
+import type { Meta } from '@storybook/tanstack-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -11,7 +11,7 @@ import {
   FormFieldLabel,
 } from '@/components/form';
 import { onSubmit } from '@/components/form/docs.utils';
-import { FieldNumber } from '@/components/form/field-number';
+import type { FieldNumber } from '@/components/form/field-number';
 import { Button } from '@/components/ui/button';
 
 export default {

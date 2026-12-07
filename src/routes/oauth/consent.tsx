@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useSyncExternalStore } from 'react';
+import { doNothing } from 'remeda';
 
 import { PageError } from '@/components/errors/page-error';
 import { Spinner } from '@/components/ui/spinner';
@@ -9,18 +10,7 @@ import { LayoutLogin } from '@/features/auth/layout-login';
 import { getSignedOAuthQuery } from '@/features/auth/oauth';
 import PageOAuthConsent from '@/features/auth/page-oauth-consent';
 
-/**
- * Consent page of the OAuth provider (MCP clients), see `consentPage` in
- * src/server/auth.tsx
- */
-export const Route = createFileRoute('/oauth/consent')({
-  component: RouteComponent,
-  errorComponent: () => <PageError type="error-boundary" />,
-});
-
-const noopSubscribe = () => () => {};
-
-function RouteComponent() {
+const RouteComponent = () => {
   // The signature covers the raw param values, so read them from the browser:
   // the router search state re-serializes repeated params (`ba_param`)
   const oauthQuery = useSyncExternalStore(
@@ -38,4 +28,15 @@ function RouteComponent() {
       </LayoutLogin>
     </GuardAuthenticated>
   );
-}
+};
+
+/**
+ * Consent page of the OAuth provider (MCP clients), see `consentPage` in
+ * src/server/auth.tsx
+ */
+export const Route = createFileRoute('/oauth/consent')({
+  component: RouteComponent,
+  errorComponent: () => <PageError type="error-boundary" />,
+});
+
+const noopSubscribe = () => doNothing();

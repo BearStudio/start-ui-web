@@ -19,6 +19,7 @@ export default {
 
 const zFormSchema = (options: { length?: number } = {}) => {
   const length = options.length ?? 6;
+
   return z.object({
     code: zu.fieldText
       .required({ error: 'Invalid code' })

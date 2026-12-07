@@ -14,105 +14,57 @@ export default {
   title: 'Avatar',
 } satisfies Meta<typeof Avatar>;
 
-export function Default() {
-  return (
-    <Avatar>
+export const Default = () => (
+  <Avatar>
+    <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
+    <AvatarFallback variant="initials" name="Cosmo Bear" />
+  </Avatar>
+);
+
+export const Sizes = () => (
+  <div className="flex items-center gap-4">
+    <Avatar size="sm">
       <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
       <AvatarFallback variant="initials" name="Cosmo Bear" />
     </Avatar>
-  );
-}
-
-export function Sizes() {
-  return (
-    <div className="flex items-center gap-4">
-      <Avatar size="sm">
-        <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
-        <AvatarFallback variant="initials" name="Cosmo Bear" />
-      </Avatar>
-      <Avatar size="default">
-        <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
-        <AvatarFallback variant="initials" name="Cosmo Bear" />
-      </Avatar>
-      <Avatar size="lg">
-        <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
-        <AvatarFallback variant="initials" name="Cosmo Bear" />
-      </Avatar>
-    </div>
-  );
-}
-
-export function Icon() {
-  return (
-    <Avatar>
-      <AvatarFallback>
-        <User2Icon className="size-4 opacity-40" />
-      </AvatarFallback>
+    <Avatar size="default">
+      <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
+      <AvatarFallback variant="initials" name="Cosmo Bear" />
     </Avatar>
-  );
-}
+    <Avatar size="lg">
+      <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
+      <AvatarFallback variant="initials" name="Cosmo Bear" />
+    </Avatar>
+  </div>
+);
 
-export function Initials() {
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex gap-4">
-        <Avatar>
-          <AvatarFallback variant="initials" name="Cosmo Bear" />
-        </Avatar>
-        <Avatar>
-          <AvatarFallback variant="initials" name="Ivan Dalmet" />
-        </Avatar>
-        <Avatar>
-          <AvatarFallback variant="initials" name="Yoann Fleury" />
-        </Avatar>
-      </div>
-    </div>
-  );
-}
+export const Icon = () => (
+  <Avatar>
+    <AvatarFallback>
+      <User2Icon className="size-4 opacity-40" />
+    </AvatarFallback>
+  </Avatar>
+);
 
-export function Boring() {
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex gap-4">
-        <Avatar>
-          <AvatarFallback variant="boring" name="Cosmo Bear" />
-        </Avatar>
-        <Avatar>
-          <AvatarFallback variant="boring" name="Ivan Dalmet" />
-        </Avatar>
-        <Avatar>
-          <AvatarFallback variant="boring" name="Yoann Fleury" />
-        </Avatar>
-      </div>
-    </div>
-  );
-}
-
-export function WithBadge() {
-  return (
-    <div className="flex items-center gap-4">
-      <Avatar size="sm">
-        <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
+export const Initials = () => (
+  <div className="flex flex-col gap-4">
+    <div className="flex gap-4">
+      <Avatar>
         <AvatarFallback variant="initials" name="Cosmo Bear" />
-        <AvatarBadge />
       </Avatar>
-      <Avatar size="default">
-        <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
-        <AvatarFallback variant="initials" name="Cosmo Bear" />
-        <AvatarBadge />
+      <Avatar>
+        <AvatarFallback variant="initials" name="Ivan Dalmet" />
       </Avatar>
-      <Avatar size="lg">
-        <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
-        <AvatarFallback variant="initials" name="Cosmo Bear" />
-        <AvatarBadge />
+      <Avatar>
+        <AvatarFallback variant="initials" name="Yoann Fleury" />
       </Avatar>
     </div>
-  );
-}
+  </div>
+);
 
-export function Group() {
-  return (
-    <AvatarGroup>
+export const Boring = () => (
+  <div className="flex flex-col gap-4">
+    <div className="flex gap-4">
       <Avatar>
         <AvatarFallback variant="boring" name="Cosmo Bear" />
       </Avatar>
@@ -122,50 +74,82 @@ export function Group() {
       <Avatar>
         <AvatarFallback variant="boring" name="Yoann Fleury" />
       </Avatar>
+    </div>
+  </div>
+);
+
+export const WithBadge = () => (
+  <div className="flex items-center gap-4">
+    <Avatar size="sm">
+      <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
+      <AvatarFallback variant="initials" name="Cosmo Bear" />
+      <AvatarBadge />
+    </Avatar>
+    <Avatar size="default">
+      <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
+      <AvatarFallback variant="initials" name="Cosmo Bear" />
+      <AvatarBadge />
+    </Avatar>
+    <Avatar size="lg">
+      <AvatarImage src="/avatar.jpg" alt="@cosmobear" />
+      <AvatarFallback variant="initials" name="Cosmo Bear" />
+      <AvatarBadge />
+    </Avatar>
+  </div>
+);
+
+export const Group = () => (
+  <AvatarGroup>
+    <Avatar>
+      <AvatarFallback variant="boring" name="Cosmo Bear" />
+    </Avatar>
+    <Avatar>
+      <AvatarFallback variant="boring" name="Ivan Dalmet" />
+    </Avatar>
+    <Avatar>
+      <AvatarFallback variant="boring" name="Yoann Fleury" />
+    </Avatar>
+    <AvatarGroupCount>+2</AvatarGroupCount>
+  </AvatarGroup>
+);
+
+export const GroupSizes = () => (
+  <div className="flex flex-col gap-4">
+    <AvatarGroup>
+      <Avatar size="sm">
+        <AvatarFallback variant="boring" name="Cosmo Bear" />
+      </Avatar>
+      <Avatar size="sm">
+        <AvatarFallback variant="boring" name="Ivan Dalmet" />
+      </Avatar>
+      <Avatar size="sm">
+        <AvatarFallback variant="boring" name="Yoann Fleury" />
+      </Avatar>
       <AvatarGroupCount>+2</AvatarGroupCount>
     </AvatarGroup>
-  );
-}
-
-export function GroupSizes() {
-  return (
-    <div className="flex flex-col gap-4">
-      <AvatarGroup>
-        <Avatar size="sm">
-          <AvatarFallback variant="boring" name="Cosmo Bear" />
-        </Avatar>
-        <Avatar size="sm">
-          <AvatarFallback variant="boring" name="Ivan Dalmet" />
-        </Avatar>
-        <Avatar size="sm">
-          <AvatarFallback variant="boring" name="Yoann Fleury" />
-        </Avatar>
-        <AvatarGroupCount>+2</AvatarGroupCount>
-      </AvatarGroup>
-      <AvatarGroup>
-        <Avatar size="default">
-          <AvatarFallback variant="boring" name="Cosmo Bear" />
-        </Avatar>
-        <Avatar size="default">
-          <AvatarFallback variant="boring" name="Ivan Dalmet" />
-        </Avatar>
-        <Avatar size="default">
-          <AvatarFallback variant="boring" name="Yoann Fleury" />
-        </Avatar>
-        <AvatarGroupCount>+2</AvatarGroupCount>
-      </AvatarGroup>
-      <AvatarGroup>
-        <Avatar size="lg">
-          <AvatarFallback variant="boring" name="Cosmo Bear" />
-        </Avatar>
-        <Avatar size="lg">
-          <AvatarFallback variant="boring" name="Ivan Dalmet" />
-        </Avatar>
-        <Avatar size="lg">
-          <AvatarFallback variant="boring" name="Yoann Fleury" />
-        </Avatar>
-        <AvatarGroupCount>+2</AvatarGroupCount>
-      </AvatarGroup>
-    </div>
-  );
-}
+    <AvatarGroup>
+      <Avatar size="default">
+        <AvatarFallback variant="boring" name="Cosmo Bear" />
+      </Avatar>
+      <Avatar size="default">
+        <AvatarFallback variant="boring" name="Ivan Dalmet" />
+      </Avatar>
+      <Avatar size="default">
+        <AvatarFallback variant="boring" name="Yoann Fleury" />
+      </Avatar>
+      <AvatarGroupCount>+2</AvatarGroupCount>
+    </AvatarGroup>
+    <AvatarGroup>
+      <Avatar size="lg">
+        <AvatarFallback variant="boring" name="Cosmo Bear" />
+      </Avatar>
+      <Avatar size="lg">
+        <AvatarFallback variant="boring" name="Ivan Dalmet" />
+      </Avatar>
+      <Avatar size="lg">
+        <AvatarFallback variant="boring" name="Yoann Fleury" />
+      </Avatar>
+      <AvatarGroupCount>+2</AvatarGroupCount>
+    </AvatarGroup>
+  </div>
+);

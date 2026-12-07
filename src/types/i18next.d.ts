@@ -1,8 +1,8 @@
 import 'i18next';
 
-import { DEFAULT_NAMESPACE } from '@/lib/i18n/constants';
+import type { DEFAULT_NAMESPACE } from '@/lib/i18n/constants';
 
-import locales from '@/locales';
+import type locales from '@/locales';
 
 // Fix issue with i18next types
 // https://www.i18next.com/overview/typescript#argument-of-type-defaulttfuncreturn-is-not-assignable-to-parameter-of-type-xyz

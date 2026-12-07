@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import type { SubmitHandler } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
@@ -14,14 +15,15 @@ import {
 import { Button } from '@/components/ui/button';
 
 import { envClient } from '@/env/client';
-import { authClient } from '@/features/auth/client';
+import { authClient, isAuthErrorCode } from '@/features/auth/client';
 import { AUTH_SIGNUP_ENABLED } from '@/features/auth/config';
 import { useMascot } from '@/features/auth/mascot';
 import {
   getSignedOAuthQuery,
   isInvalidOAuthQueryError,
 } from '@/features/auth/oauth';
-import { FormFieldsLogin, zFormFieldsLogin } from '@/features/auth/schema';
+import type { FormFieldsLogin } from '@/features/auth/schema';
+import { zFormFieldsLogin } from '@/features/auth/schema';
 import { LoginEmailHint } from '@/features/devtools/login-hint';
 
 const I18N_KEY_PAGE_PREFIX = AUTH_SIGNUP_ENABLED
@@ -50,6 +52,7 @@ export default function PageLogin({
     ) => {
       const callbackURL = search.redirect ?? '/';
       let response;
+
       try {
         response = await authClient.signIn.social({
           provider,
@@ -61,13 +64,17 @@ export default function PageLogin({
           ? error
           : new Error(t('auth:errorCode.UNKNOWN_ERROR'));
       }
+
       if (isInvalidOAuthQueryError(response.error)) {
         await navigateToInvalidOAuthQuery();
+
         return;
       }
+
       if (response.error) {
         throw new Error(response.error.message);
       }
+
       return response.data;
     },
     onError: (error) => {
@@ -89,6 +96,7 @@ export default function PageLogin({
 
   const submitHandler: SubmitHandler<FormFieldsLogin> = async ({ email }) => {
     let result;
+
     try {
       result = await authClient.emailOtp.sendVerificationOtp({
         email,
@@ -96,22 +104,23 @@ export default function PageLogin({
       });
     } catch {
       toast.error(t('auth:errorCode.UNKNOWN_ERROR'));
+
       return;
     }
 
     if (isInvalidOAuthQueryError(result.error)) {
       navigateToInvalidOAuthQuery();
+
       return;
     }
 
     if (result.error) {
-      const errorMessage = result.error.code
-        ? t(
-            `auth:errorCode.${result.error.code as unknown as keyof typeof authClient.$ERROR_CODES}`
-          )
-        : (typeof result.error.message === 'string' && result.error.message) ||
-          t('auth:errorCode.UNKNOWN_ERROR');
+      const errorMessage = isAuthErrorCode(result.error.code)
+        ? t(`auth:errorCode.${result.error.code}`)
+        : result.error.message || t('auth:errorCode.UNKNOWN_ERROR');
+
       toast.error(errorMessage);
+
       return;
     }
 

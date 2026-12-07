@@ -1,12 +1,13 @@
-import { Link, LinkProps } from '@tanstack/react-router';
-import { VariantProps } from 'class-variance-authority';
-import { ComponentProps } from 'react';
+import type { LinkProps } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
+import type { VariantProps } from 'class-variance-authority';
+import type { ComponentProps } from 'react';
 
 import { cn } from '@/lib/tailwind/utils';
 
 import { buttonVariants } from '@/components/ui/button';
 
-function ButtonLink({
+const ButtonLink = ({
   className,
   children,
   variant,
@@ -14,17 +15,12 @@ function ButtonLink({
   ...props
 }: VariantProps<typeof buttonVariants> &
   Omit<ComponentProps<'a'>, 'disabled'> &
-  LinkProps & { className?: string }) {
-  return (
-    <Link
-      {...props}
-      className={cn(buttonVariants({ variant, size, className }))}
-    >
-      <span className={'flex min-w-0 flex-1 items-center justify-center'}>
-        {children}
-      </span>
-    </Link>
-  );
-}
+  LinkProps & { className?: string }) => (
+  <Link {...props} className={cn(buttonVariants({ variant, size, className }))}>
+    <span className="flex min-w-0 flex-1 items-center justify-center">
+      {children}
+    </span>
+  </Link>
+);
 
 export { ButtonLink };

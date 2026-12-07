@@ -4,8 +4,9 @@ import { useFormField } from '@/components/form/form-field';
 import { FormFieldContainer } from '@/components/form/form-field-container';
 import { useFormFieldController } from '@/components/form/form-field-controller/context';
 import { FormFieldError } from '@/components/form/form-field-error';
-import { FieldProps } from '@/components/form/types';
-import { Radio, RadioGroup, RadioProps } from '@/components/ui/radio-group';
+import type { FieldProps } from '@/components/form/types';
+import type { RadioProps } from '@/components/ui/radio-group';
+import { Radio, RadioGroup } from '@/components/ui/radio-group';
 
 type RadioOption = Omit<RadioProps, 'children' | 'render'> & {
   label: string;
@@ -14,7 +15,7 @@ type RadioOption = Omit<RadioProps, 'children' | 'render'> & {
 export const FieldRadioGroup = (
   props: FieldProps<
     {
-      options: Array<RadioOption>;
+      options: RadioOption[];
       renderOption?: (props: RadioOption) => React.JSX.Element;
       containerProps?: React.ComponentProps<typeof FormFieldContainer>;
     } & React.ComponentProps<typeof RadioGroup>
@@ -22,10 +23,12 @@ export const FieldRadioGroup = (
 ) => {
   const { containerProps, options, renderOption, ...rest } = props;
   const ctx = useFormField();
+
   const {
     field: { value, onChange, ...field },
     fieldState,
   } = useFormFieldController();
+
   return (
     <FormFieldContainer {...containerProps}>
       <RadioGroup

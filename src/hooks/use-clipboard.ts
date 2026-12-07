@@ -20,5 +20,5 @@ export const useClipboard = (options: { showDuration?: number } = {}) => {
     return () => clearTimeout(timer);
   }, [options?.showDuration, isCopied]);
 
-  return { copyToClipboard: copyToClipboard, isCopied };
+  return { copyToClipboard, isCopied };
 };

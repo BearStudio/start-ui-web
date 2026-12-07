@@ -13,20 +13,23 @@ const SECRET = 'test-secret';
 /** Sign a query the way Better Auth's OAuth provider does (`signParams`) */
 const signQuery = async (entries: Record<string, string>) => {
   const params = new URLSearchParams(entries);
-  for (const name of [...params.keys(), 'ba_param'].sort()) {
+
+  for (const name of [...params.keys(), 'ba_param'].toSorted()) {
     params.append('ba_param', name);
   }
+
   // Canonical form: sorted by key then value. sort() is stable and the ba_param values are appended already sorted
   const canonical = new URLSearchParams(params);
   canonical.sort();
   params.set('sig', await makeSignature(canonical.toString(), SECRET));
+
   return params.toString();
 };
 
 const signedSearch =
   '?client_id=abc&scope=openid+mcp%3Aread&exp=1&ba_iat=1000&ba_param=ba_iat&ba_param=ba_param&ba_param=client_id&ba_param=exp&ba_param=scope&sig=s%2Fig%3D';
 
-describe('getSignedOAuthQuery', () => {
+describe(getSignedOAuthQuery, () => {
   it('keeps every signed param', () => {
     const query = getSignedOAuthQuery(signedSearch);
     const params = new URLSearchParams(query);
@@ -36,7 +39,7 @@ describe('getSignedOAuthQuery', () => {
     expect(params.get('exp')).toBe('1');
     expect(params.get('ba_iat')).toBe('1000');
     // Repeated params must be kept, they are part of the signature
-    expect(params.getAll('ba_param')).toEqual([
+    expect(params.getAll('ba_param')).toStrictEqual([
       'ba_iat',
       'ba_param',
       'client_id',
@@ -59,13 +62,14 @@ describe('getSignedOAuthQuery', () => {
       scope: 'openid mcp:read',
       exp: String(Math.floor(Date.now() / 1000) + 600),
     });
+
     const search = `?utm_source=newsletter&${signed}&redirect=%2Fmanager`;
 
     // The extra params break the signature of the raw query
-    expect(await verifyOAuthQueryParams(search, SECRET)).toBe(false);
-    expect(
-      await verifyOAuthQueryParams(getSignedOAuthQuery(search) ?? '', SECRET)
-    ).toBe(true);
+    await expect(verifyOAuthQueryParams(search, SECRET)).resolves.toBeFalsy();
+    await expect(
+      verifyOAuthQueryParams(getSignedOAuthQuery(search) ?? '', SECRET)
+    ).resolves.toBeTruthy();
   });
 
   it('keeps a signed query without signed param names invalid', () => {
@@ -80,7 +84,7 @@ describe('getSignedOAuthQuery', () => {
   });
 });
 
-describe('isInvalidOAuthQueryError', () => {
+describe(isInvalidOAuthQueryError, () => {
   it('detects the expired signed query error of the auth client', () => {
     expect(
       isInvalidOAuthQueryError({
@@ -88,7 +92,7 @@ describe('isInvalidOAuthQueryError', () => {
         status: 400,
         statusText: 'BAD_REQUEST',
       })
-    ).toBe(true);
+    ).toBeTruthy();
   });
 
   it('ignores other errors', () => {
@@ -98,28 +102,28 @@ describe('isInvalidOAuthQueryError', () => {
         message: 'Invalid OTP',
         status: 400,
       })
-    ).toBe(false);
-    expect(isInvalidOAuthQueryError(new Error('invalid_signature'))).toBe(
-      false
-    );
-    expect(isInvalidOAuthQueryError(null)).toBe(false);
-    expect(isInvalidOAuthQueryError(undefined)).toBe(false);
+    ).toBeFalsy();
+    expect(
+      isInvalidOAuthQueryError(new Error('invalid_signature'))
+    ).toBeFalsy();
+    expect(isInvalidOAuthQueryError(null)).toBeFalsy();
+    expect(isInvalidOAuthQueryError(undefined)).toBeFalsy();
   });
 });
 
-describe('isOAuthFlowSearch', () => {
+describe(isOAuthFlowSearch, () => {
   it('detects the signed query on the login page', () => {
-    expect(isOAuthFlowSearch({ client_id: 'abc', sig: 'xyz' })).toBe(true);
+    expect(isOAuthFlowSearch({ client_id: 'abc', sig: 'xyz' })).toBeTruthy();
   });
 
   it('detects the forwarded query on the verify page', () => {
     expect(
       isOAuthFlowSearch({ email: 'a@b.c', oauthQuery: 'client_id=abc&sig=x' })
-    ).toBe(true);
+    ).toBeTruthy();
   });
 
   it('ignores regular login searches', () => {
-    expect(isOAuthFlowSearch({ redirect: '/manager' })).toBe(false);
-    expect(isOAuthFlowSearch({ email: 'a@b.c', oauthQuery: '' })).toBe(false);
+    expect(isOAuthFlowSearch({ redirect: '/manager' })).toBeFalsy();
+    expect(isOAuthFlowSearch({ email: 'a@b.c', oauthQuery: '' })).toBeFalsy();
   });
 });

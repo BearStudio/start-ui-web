@@ -2,12 +2,14 @@ import { t } from 'i18next';
 import { z } from 'zod';
 
 const emptyStringAsNull = (input: string) =>
-  // Cast null value to string for React Hook Form inference
-  input.trim() === '' ? (null as unknown as string) : input.trim();
+  // SAFETY: typed as a string for React Hook Form inference, the next schema
+  // of the pipe rejects or accepts the null value
+  input.trim() === '' ? (null as never) : input.trim();
 
 const emptyStringAsUndefined = (input: string) =>
-  // Cast undefined value to string for React Hook Form inference
-  input.trim() === '' ? (undefined as unknown as string) : input.trim();
+  // SAFETY: typed as a string for React Hook Form inference, the next schema
+  // of the pipe rejects or accepts the undefined value
+  input.trim() === '' ? (undefined as never) : input.trim();
 
 export const zu = {
   fieldText: {

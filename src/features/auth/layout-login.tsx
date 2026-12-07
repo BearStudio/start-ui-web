@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { Logo } from '@/components/brand/logo';
 import { LocalSwitcher } from '@/components/ui/local-switcher';
@@ -16,6 +16,7 @@ export const LayoutLogin = (props: {
   footer?: ReactNode;
 }) => {
   const mascotState = useMascotState();
+
   return (
     <div
       className="flex flex-1 bg-white pt-safe-top pb-safe-bottom dark:bg-neutral-950"

@@ -1,4 +1,4 @@
-import { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { match } from 'ts-pattern';
 
 import { cn } from '@/lib/tailwind/utils';
@@ -19,12 +19,14 @@ export const ResponsiveIconButtonLink = ({
   breakpoint?: number;
 }) => {
   const isMobile = useIsMobile(breakpoint);
+
   const buttonIconSize = match(size)
     .with('default', undefined, () => 'icon' as const)
     .with('xs', () => 'icon-xs' as const)
     .with('sm', () => 'icon-sm' as const)
     .with('lg', () => 'icon-lg' as const)
     .exhaustive();
+
   const buttonSize = isMobile ? buttonIconSize : size;
 
   return (

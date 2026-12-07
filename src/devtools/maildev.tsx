@@ -6,13 +6,16 @@ import { orpc } from '@/lib/orpc/client';
 import { PageError } from '@/components/errors/page-error';
 import { Spinner } from '@/components/ui/spinner';
 
-export function MailDevDevtoolPanel() {
+export const MailDevDevtoolPanel = () => {
   const devtoolsQuery = useQuery(orpc.config.devtools.queryOptions());
 
   const ui = getUiState((set) => {
     if (devtoolsQuery.status === 'pending') return set('pending');
+
     if (devtoolsQuery.status === 'error') return set('error');
+
     if (!devtoolsQuery.data.maildevIframeSrc) return set('unavailable');
+
     return set('default', {
       maildevIframeSrc: devtoolsQuery.data.maildevIframeSrc,
     });
@@ -22,16 +25,14 @@ export function MailDevDevtoolPanel() {
     <div className="flex h-full flex-1 flex-col">
       {ui
         .match('pending', () => <Spinner full />)
-        .match('error', () => <PageError type="unknown">{''}</PageError>)
+        .match('error', () => <PageError type="unknown" />)
         .match('unavailable', () => (
           <PageError
             type="unknown"
             errorCode="No URL"
             title="Unavailable"
             message="No maildev url available"
-          >
-            {''}
-          </PageError>
+          />
         ))
         .match('default', (data) => (
           <iframe
@@ -45,4 +46,4 @@ export function MailDevDevtoolPanel() {
         .exhaustive()}
     </div>
   );
-}
+};

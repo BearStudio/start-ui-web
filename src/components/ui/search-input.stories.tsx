@@ -8,8 +8,9 @@ export default {
   title: 'SearchInput',
 } satisfies Meta<typeof SearchInput>;
 
-export function Default() {
+export const Default = () => {
   const [searchTerm, setSearchTerm] = useState('');
+
   return (
     <div className="flex flex-col gap-4">
       <SearchInput
@@ -26,7 +27,7 @@ export function Default() {
           variant="secondary"
           onClick={() => setSearchTerm('Start UI')}
         >
-          Set to "Start UI"
+          Set to “Start UI”
         </Button>
         <Button
           disabled={searchTerm === 'React'}
@@ -34,7 +35,7 @@ export function Default() {
           variant="secondary"
           onClick={() => setSearchTerm('React')}
         >
-          Set to "React"
+          Set to “React”
         </Button>
         <Button
           disabled={searchTerm === 'TypeScript'}
@@ -42,7 +43,7 @@ export function Default() {
           variant="secondary"
           onClick={() => setSearchTerm('TypeScript')}
         >
-          Set to "TypeScript"
+          Set to “TypeScript”
         </Button>
         <Button
           disabled={searchTerm === ''}
@@ -55,29 +56,24 @@ export function Default() {
       </div>
     </div>
   );
-}
+};
 
-export function Disabled() {
-  return <SearchInput disabled />;
-}
+export const Disabled = () => <SearchInput disabled />;
 
-export function Loading() {
-  return <SearchInput loading />;
-}
+export const Loading = () => <SearchInput loading />;
 
-export function Sizes() {
-  return (
-    <div className="flex flex-col gap-4">
-      <SearchInput size="sm" />
-      <SearchInput size="default" />
-      <SearchInput size="lg" />
-    </div>
-  );
-}
+export const Sizes = () => (
+  <div className="flex flex-col gap-4">
+    <SearchInput size="sm" />
+    <SearchInput size="default" />
+    <SearchInput size="lg" />
+  </div>
+);
 
-export function DebounceDelay() {
+export const DebounceDelay = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [delay, setDelay] = useState(500);
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex gap-2">
@@ -120,4 +116,4 @@ export function DebounceDelay() {
       </p>
     </div>
   );
-}
+};

@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 import { zSession, zUser } from '@/features/user/schema';
 import { auth } from '@/server/auth';
-import { Prisma } from '@/server/db/generated/client';
+import type { Prisma } from '@/server/db/generated/client';
 import { protectedProcedure } from '@/server/orpc';
 
 const tags = ['users'];
@@ -58,6 +58,7 @@ export default {
       } satisfies Prisma.UserWhereInput;
 
       context.logger.info('Getting users from database');
+
       const [total, items] = await Promise.all([
         context.db.user.count({
           where,
@@ -73,7 +74,8 @@ export default {
         }),
       ]);
 
-      let nextCursor: typeof input.cursor | undefined = undefined;
+      let nextCursor: typeof input.cursor | undefined;
+
       if (items.length > input.limit) {
         const nextItem = items.pop();
         nextCursor = nextItem?.id;
@@ -106,6 +108,7 @@ export default {
     .output(zUser())
     .handler(async ({ context, input }) => {
       context.logger.info('Getting user');
+
       const user = await context.db.user.findUnique({
         where: { id: input.id },
       });
@@ -141,6 +144,7 @@ export default {
     .output(zUser())
     .handler(async ({ context, input }) => {
       context.logger.info('Getting current user email');
+
       const currentUser = await context.db.user.findUnique({
         where: { id: input.id },
         select: { email: true },
@@ -152,6 +156,7 @@ export default {
       }
 
       context.logger.info('Update user');
+
       return await context.db.user.update({
         where: { id: input.id },
         data: {
@@ -160,7 +165,7 @@ export default {
           role: context.user.id === input.id ? undefined : input.role,
           email: input.email,
           // Set email as verified if admin changed the email
-          emailVerified: currentUser.email !== input.email ? true : undefined,
+          emailVerified: currentUser.email === input.email ? undefined : true,
         },
       });
     }),
@@ -187,6 +192,7 @@ export default {
     .output(zUser())
     .handler(async ({ context, input }) => {
       context.logger.info('Create user');
+
       return await context.db.user.create({
         data: {
           email: input.email,
@@ -224,6 +230,7 @@ export default {
       }
 
       context.logger.info('Delete user');
+
       const response = await auth.api.removeUser({
         body: {
           userId: input.id,
@@ -269,6 +276,7 @@ export default {
       } satisfies Prisma.SessionWhereInput;
 
       context.logger.info('Getting user sessions from database');
+
       const [total, items] = await Promise.all([
         context.db.session.count({
           where,
@@ -284,7 +292,8 @@ export default {
         }),
       ]);
 
-      let nextCursor: typeof input.cursor | undefined = undefined;
+      let nextCursor: typeof input.cursor | undefined;
+
       if (items.length > input.limit) {
         const nextItem = items.pop();
         nextCursor = nextItem?.id;
@@ -326,6 +335,7 @@ export default {
       }
 
       context.logger.info('Revoke all user sessions');
+
       const response = await auth.api.revokeUserSessions({
         body: {
           userId: input.id,
@@ -369,6 +379,7 @@ export default {
       }
 
       context.logger.info('Revoke user session');
+
       const response = await auth.api.revokeUserSession({
         body: {
           sessionToken: input.sessionToken,

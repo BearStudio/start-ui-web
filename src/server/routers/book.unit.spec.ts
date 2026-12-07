@@ -2,8 +2,9 @@ import { call } from '@orpc/server';
 import { omit } from 'remeda';
 import { describe, expect, it } from 'vitest';
 
-import { Book } from '@/features/book/schema';
-import { Book as BookFromDb, Prisma } from '@/server/db/generated/client';
+import type { Book } from '@/features/book/schema';
+import type { Book as BookFromDb } from '@/server/db/generated/client';
+import { Prisma } from '@/server/db/generated/client';
 import bookRouter from '@/server/routers/book';
 import {
   mockDb,
@@ -44,7 +45,7 @@ describe('book router', () => {
 
       const result = await call(bookRouter.getAll, {});
 
-      expect(result).toEqual({
+      expect(result).toStrictEqual({
         items: [toExpectedBook(mockBookFromDb)],
         nextCursor: undefined,
         total: 1,
@@ -56,6 +57,7 @@ describe('book router', () => {
         ...mockBookFromDb,
         id: `book-${i + 1}`,
       }));
+
       mockDb.book.count.mockResolvedValue(10);
       mockDb.book.findMany.mockResolvedValue(booksFromDb);
 
@@ -116,7 +118,7 @@ describe('book router', () => {
 
       const result = await call(bookRouter.getById, { id: 'book-1' });
 
-      expect(result).toEqual(toExpectedBook(mockBookFromDb));
+      expect(result).toStrictEqual(toExpectedBook(mockBookFromDb));
     });
 
     it('should throw NOT_FOUND when book does not exist', async () => {
@@ -182,11 +184,12 @@ describe('book router', () => {
         ...createInput,
         id: 'new-book-1',
       };
+
       mockDb.book.create.mockResolvedValue(createdBookFromDb);
 
       const result = await call(bookRouter.create, createInput);
 
-      expect(result).toEqual(toExpectedBook(createdBookFromDb));
+      expect(result).toStrictEqual(toExpectedBook(createdBookFromDb));
     });
 
     it('should throw CONFLICT on unique constraint violation (P2002)', async () => {
@@ -265,7 +268,7 @@ describe('book router', () => {
 
       const result = await call(bookRouter.updateById, updateInput);
 
-      expect(result).toEqual(toExpectedBook(updatedBookFromDb));
+      expect(result).toStrictEqual(toExpectedBook(updatedBookFromDb));
     });
 
     it('should throw CONFLICT on unique constraint violation (P2002)', async () => {
@@ -277,6 +280,7 @@ describe('book router', () => {
           meta: { target: ['title', 'author'] },
         }
       );
+
       mockDb.book.update.mockRejectedValue(prismaError);
 
       await expect(

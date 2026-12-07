@@ -29,15 +29,17 @@ export const PageBookUpdate = (props: { params: { id: string } }) => {
   const { t } = useTranslation(['book']);
   const { navigateBack } = useNavigateBack();
   const queryClient = useQueryClient();
+
   const bookQuery = useQuery(
     orpc.book.getById.queryOptions({ input: { id: props.params.id } })
   );
+
   const form = useForm({
     resolver: zodResolver(zFormFieldsBook()),
     values: {
       title: bookQuery.data?.title ?? '',
       author: bookQuery.data?.author ?? '',
-      genreId: bookQuery.data?.genre?.id ?? null!,
+      genreId: bookQuery.data?.genre?.id ?? '',
       publisher: bookQuery.data?.publisher ?? '',
       coverId: bookQuery.data?.coverId ?? '',
     },
@@ -66,6 +68,7 @@ export const PageBookUpdate = (props: { params: { id: string } }) => {
           form.setError('title', {
             message: t('book:manager.form.titleAlreadyExist'),
           });
+
           return;
         }
 
@@ -79,7 +82,7 @@ export const PageBookUpdate = (props: { params: { id: string } }) => {
       <PreventNavigation shouldBlock={form.formState.isDirty} />
       <Form
         {...form}
-        onSubmit={async (values) => {
+        onSubmit={(values) => {
           bookUpdate.mutate({ id: props.params.id, ...values });
         }}
       >

@@ -1,5 +1,6 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
+import type { VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/lib/tailwind/utils';
 
@@ -56,7 +57,7 @@ type ButtonProps = ButtonPrimitive.Props &
     loading?: boolean;
   };
 
-function Button({
+const Button = ({
   className,
   children,
   variant,
@@ -64,29 +65,27 @@ function Button({
   disabled,
   loading,
   ...props
-}: ButtonProps) {
-  return (
-    <ButtonPrimitive
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      disabled={loading || disabled}
-      {...props}
-    >
-      {!!loading && (
-        <span className="absolute inset-0 flex items-center justify-center">
-          <Spinner />
-        </span>
-      )}
-      <span
-        className={cn(
-          'flex min-w-0 flex-1 items-center justify-center',
-          loading && 'opacity-0'
-        )}
-      >
-        {children}
+}: ButtonProps) => (
+  <ButtonPrimitive
+    data-slot="button"
+    className={cn(buttonVariants({ variant, size, className }))}
+    disabled={loading || disabled}
+    {...props}
+  >
+    {!!loading && (
+      <span className="absolute inset-0 flex items-center justify-center">
+        <Spinner />
       </span>
-    </ButtonPrimitive>
-  );
-}
+    )}
+    <span
+      className={cn(
+        'flex min-w-0 flex-1 items-center justify-center',
+        loading && 'opacity-0'
+      )}
+    >
+      {children}
+    </span>
+  </ButtonPrimitive>
+);
 
 export { Button, buttonVariants };

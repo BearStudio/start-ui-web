@@ -55,6 +55,7 @@ export const PageUser = (props: { params: { id: string } }) => {
   const { navigateBack } = useNavigateBack();
   const session = useSession();
   const { t } = useTranslation(['user']);
+
   const userQuery = useQuery(
     orpc.user.getById.queryOptions({
       input: { id: props.params.id },
@@ -87,12 +88,14 @@ export const PageUser = (props: { params: { id: string } }) => {
 
   const ui = getUiState((set) => {
     if (userQuery.status === 'pending') return set('pending');
+
     if (
       userQuery.status === 'error' &&
       userQuery.error instanceof ORPCError &&
       userQuery.error.code === 'NOT_FOUND'
     )
       return set('not-found');
+
     if (userQuery.status === 'error') return set('error');
 
     return set('default', { user: userQuery.data });
@@ -103,37 +106,33 @@ export const PageUser = (props: { params: { id: string } }) => {
       <PageLayoutTopBar
         startActions={<BackButton />}
         endActions={
-          <>
-            {session.data?.user.id !== props.params.id && (
-              <WithPermissions
-                permissions={[
-                  {
-                    user: ['delete'],
-                  },
-                ]}
+          session.data?.user.id !== props.params.id && (
+            <WithPermissions
+              permissions={[
+                {
+                  user: ['delete'],
+                },
+              ]}
+            >
+              <ConfirmResponsiveDrawer
+                onConfirm={() => deleteUser()}
+                title={t('user:manager.detail.confirmDeleteTitle', {
+                  user: userQuery.data?.name ?? userQuery.data?.email ?? '--',
+                })}
+                description={t('user:manager.detail.confirmDeleteDescription')}
+                confirmText={t('user:manager.detail.deleteButton.label')}
+                confirmVariant="destructive"
               >
-                <ConfirmResponsiveDrawer
-                  onConfirm={() => deleteUser()}
-                  title={t('user:manager.detail.confirmDeleteTitle', {
-                    user: userQuery.data?.name ?? userQuery.data?.email ?? '--',
-                  })}
-                  description={t(
-                    'user:manager.detail.confirmDeleteDescription'
-                  )}
-                  confirmText={t('user:manager.detail.deleteButton.label')}
-                  confirmVariant="destructive"
+                <ResponsiveIconButton
+                  variant="ghost"
+                  label={t('user:manager.detail.deleteButton.label')}
+                  size="sm"
                 >
-                  <ResponsiveIconButton
-                    variant="ghost"
-                    label={t('user:manager.detail.deleteButton.label')}
-                    size="sm"
-                  >
-                    <Trash2Icon />
-                  </ResponsiveIconButton>
-                </ConfirmResponsiveDrawer>
-              </WithPermissions>
-            )}
-          </>
+                  <Trash2Icon />
+                </ResponsiveIconButton>
+              </ConfirmResponsiveDrawer>
+            </WithPermissions>
+          )
         }
       >
         <PageLayoutTopBarTitle>
@@ -142,7 +141,7 @@ export const PageUser = (props: { params: { id: string } }) => {
             .match(['not-found', 'error'], () => (
               <AlertCircleIcon className="size-4 text-muted-foreground" />
             ))
-            .match('default', ({ user }) => <>{user.name || user.email}</>)
+            .match('default', ({ user }) => user.name || user.email)
             .exhaustive()}
         </PageLayoutTopBarTitle>
       </PageLayoutTopBar>
@@ -234,6 +233,7 @@ export const PageUser = (props: { params: { id: string } }) => {
 
 const UserSessions = (props: { userId: string }) => {
   const { t } = useTranslation(['user']);
+
   const sessionsQuery = useInfiniteQuery(
     orpc.user.getUserSessions.infiniteOptions({
       input: (cursor: string | undefined) => ({
@@ -249,10 +249,13 @@ const UserSessions = (props: { userId: string }) => {
 
   const ui = getUiState((set) => {
     if (sessionsQuery.status === 'pending') return set('pending');
+
     if (sessionsQuery.status === 'error') return set('error');
 
     const items = sessionsQuery.data?.pages.flatMap((p) => p.items) ?? [];
+
     if (!items.length) return set('empty');
+
     return set('default', {
       items,
     });
@@ -352,6 +355,7 @@ const RevokeAllSessionsButton = (props: { userId: string }) => {
   const queryClient = useQueryClient();
   const currentSession = useSession();
   const { t } = useTranslation(['user']);
+
   const revokeAllSessions = useMutation(
     orpc.user.revokeUserSessions.mutationOptions({
       onSuccess: async () => {
@@ -392,6 +396,7 @@ const RevokeSessionButton = (props: {
   const queryClient = useQueryClient();
   const currentSession = useSession();
   const { t } = useTranslation(['user']);
+
   const revokeSession = useMutation(
     orpc.user.revokeUserSession.mutationOptions({
       onSuccess: async () => {
@@ -407,6 +412,7 @@ const RevokeSessionButton = (props: {
       },
     })
   );
+
   return (
     <Button
       size="xs"

@@ -32,9 +32,11 @@ export const PageUserUpdate = (props: { params: { id: string } }) => {
   const { navigateBack } = useNavigateBack();
   const session = useSession();
   const queryClient = useQueryClient();
+
   const userQuery = useQuery(
     orpc.user.getById.queryOptions({ input: { id: props.params.id } })
   );
+
   const userUpdate = useMutation(
     orpc.user.updateById.mutationOptions({
       onSuccess: async (data) => {
@@ -69,6 +71,7 @@ export const PageUserUpdate = (props: { params: { id: string } }) => {
           form.setError('email', {
             message: t('user:manager.form.emailAlreadyExist'),
           });
+
           return;
         }
 
@@ -88,12 +91,14 @@ export const PageUserUpdate = (props: { params: { id: string } }) => {
 
   const ui = getUiState((set) => {
     if (userQuery.status === 'pending') return set('pending');
+
     if (
       userQuery.status === 'error' &&
       userQuery.error instanceof ORPCError &&
       userQuery.error.code === 'NOT_FOUND'
     )
       return set('not-found');
+
     if (userQuery.status === 'error') return set('error');
 
     return set('default', { user: userQuery.data });
@@ -128,7 +133,7 @@ export const PageUserUpdate = (props: { params: { id: string } }) => {
                 .match(['not-found', 'error'], () => (
                   <AlertCircleIcon className="size-4 text-muted-foreground" />
                 ))
-                .match('default', ({ user }) => <>{user.name || user.email}</>)
+                .match('default', ({ user }) => user.name || user.email)
                 .exhaustive()}
             </PageLayoutTopBarTitle>
           </PageLayoutTopBar>

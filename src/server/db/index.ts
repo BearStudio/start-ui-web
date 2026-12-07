@@ -16,8 +16,8 @@ const levels = {
 
 const CONNECTION_TIME_MILLIS = 10_000;
 
-function createPrisma() {
-  return new PrismaClient({
+const createPrisma = () =>
+  new PrismaClient({
     adapter: new PrismaPg({
       connectionString: envServer.DATABASE_URL,
       connectionTimeoutMillis: CONNECTION_TIME_MILLIS,
@@ -35,6 +35,7 @@ function createPrisma() {
           const duration = performance.now() - start;
 
           const store = timingStore.getStore();
+
           if (store) {
             store.prisma.push({
               model,
@@ -48,11 +49,11 @@ function createPrisma() {
       },
     },
   });
-}
 
-const globalForPrisma = globalThis as unknown as {
+// SAFETY: these globals are only written by this module, with these types
+const globalForPrisma = globalThis as typeof globalThis & {
   prisma: ReturnType<typeof createPrisma> | undefined;
-  serverTiming?: Array<{ key: string; duration: string }>;
+  serverTiming?: { key: string; duration: string }[];
 };
 
 export const db = globalForPrisma.prisma ?? createPrisma();

@@ -46,18 +46,19 @@ export type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, 'type'> & {
   size?: 'default' | 'sm' | 'lg';
 };
 
-export function Checkbox({
+export const Checkbox = ({
   children,
   className,
   noLabel,
   labelProps,
   size,
   ...props
-}: CheckboxProps) {
+}: CheckboxProps) => {
   const Comp = noLabel ? React.Fragment : 'label';
 
   const _compId = useId();
   const id = labelProps?.id ?? _compId;
+
   const compProps = noLabel
     ? {}
     : {
@@ -79,8 +80,8 @@ export function Checkbox({
             'flex transition-transform duration-150 ease-in-out',
             'data-checked:scale-100 data-unchecked:invisible data-unchecked:scale-75'
           )}
-          render={(props, state) => (
-            <span {...props}>
+          render={(indicatorProps, state) => (
+            <span {...indicatorProps}>
               {state.indeterminate ? <MinusIcon /> : <CheckIcon />}
             </span>
           )}
@@ -89,4 +90,4 @@ export function Checkbox({
       {children}
     </Comp>
   );
-}
+};

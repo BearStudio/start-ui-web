@@ -25,14 +25,12 @@ export default {
   },
 } satisfies Meta<typeof DateInput>;
 
-export const Default = () => {
-  return <DateInput onChange={onSubmit} />;
-};
+export const Default = () => <DateInput onChange={onSubmit} />;
 
 export const ExternalState = () => {
   const [date, setDate] = useState<Date | null>(null);
 
-  return <DateInput onChange={(date) => setDate(date)} value={date} />;
+  return <DateInput onChange={(newDate) => setDate(newDate)} value={date} />;
 };
 
 export const WithPicker = () => {
@@ -41,7 +39,7 @@ export const WithPicker = () => {
 
   return (
     <DateInput
-      onChange={(date) => setDate(date)}
+      onChange={(newDate) => setDate(newDate)}
       value={date}
       endAddon={
         <Popover
@@ -55,8 +53,8 @@ export const WithPicker = () => {
             <Calendar
               mode="single"
               selected={date ?? undefined}
-              onSelect={(date) => {
-                setDate(date ?? null);
+              onSelect={(selectedDate) => {
+                setDate(selectedDate ?? null);
                 datePicker.close();
               }}
               defaultMonth={date ?? undefined}

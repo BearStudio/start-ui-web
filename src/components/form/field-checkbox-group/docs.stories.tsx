@@ -19,12 +19,14 @@ const zFormSchema = () =>
       .nonempty('Select at least one answer.'),
   });
 
+const defaultBears: string[] = [];
+
 const formOptions = {
   mode: 'onBlur',
   resolver: zodResolver(zFormSchema()),
   defaultValues: {
-    bears: [],
-  } as z.infer<ReturnType<typeof zFormSchema>>,
+    bears: defaultBears,
+  },
 } as const;
 
 const options = [

@@ -1,18 +1,13 @@
 import { SearchIcon, XIcon } from 'lucide-react';
-import React, {
-  ComponentProps,
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-} from 'react';
+import type { ComponentProps } from 'react';
+import React, { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mergeRefs } from 'react-merge-refs';
 
 import { cn } from '@/lib/tailwind/utils';
 import { useValueHasChanged } from '@/hooks/use-value-has-changed';
 
-import { Input } from '@/components/ui/input';
+import type { Input } from '@/components/ui/input';
 import {
   InputGroup,
   InputGroupAddon,
@@ -21,14 +16,14 @@ import {
 } from '@/components/ui/input-group';
 import { Spinner } from '@/components/ui/spinner';
 
-type CustomProps = {
+interface CustomProps {
   value?: string;
   defaultValue?: string;
-  onChange?(value?: string): void;
+  onChange?: (value: string) => void;
   delay?: number;
   clearLabel?: string;
   loading?: boolean;
-};
+}
 
 type SearchInputProps = Overwrite<ComponentProps<typeof Input>, CustomProps>;
 
@@ -72,8 +67,10 @@ export const SearchInput = ({
   }, [search, delay]);
 
   const externalValueHasChanged = useValueHasChanged(value);
+
   if (externalValueHasChanged) {
     setLastValue(value ?? '');
+
     if (value !== search) setSearch(value ?? '');
   }
 
@@ -90,11 +87,13 @@ export const SearchInput = ({
     if (event?.key?.toLowerCase() === 'escape') {
       handleClear();
     }
+
     rest.onKeyDown?.(event);
   };
 
   const getEndElement = () => {
     if (loading) return <Spinner />;
+
     if (!disabled && search)
       return (
         <InputGroupButton
@@ -109,6 +108,7 @@ export const SearchInput = ({
           <XIcon />
         </InputGroupButton>
       );
+
     return <SearchIcon className={cn(disabled && 'opacity-30')} />;
   };
 

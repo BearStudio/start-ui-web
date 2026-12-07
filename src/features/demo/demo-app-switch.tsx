@@ -15,8 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 
-import { authClient } from '@/features/auth/client';
-import { Role } from '@/features/auth/permissions';
+import { checkRolePermission } from '@/features/auth/check-role-permission';
 import { useSession } from '@/features/auth/use-session';
 
 export const DemoAppSwitch = () => {
@@ -24,22 +23,17 @@ export const DemoAppSwitch = () => {
   const session = useSession();
   const userRole = session.data?.user.role;
   const matchRoute = useMatchRoute();
+
   const currentApp = matchRoute({ to: '/manager', fuzzy: true })
     ? 'manager'
     : 'app';
 
-  const hasAppAccess = authClient.admin.checkRolePermission({
-    role: userRole as Role,
-    permissions: {
-      apps: ['app'],
-    },
+  const hasAppAccess = checkRolePermission(userRole, {
+    apps: ['app'],
   });
 
-  const hasManagerAccess = authClient.admin.checkRolePermission({
-    role: userRole as Role,
-    permissions: {
-      apps: ['manager'],
-    },
+  const hasManagerAccess = checkRolePermission(userRole, {
+    apps: ['manager'],
   });
 
   return (

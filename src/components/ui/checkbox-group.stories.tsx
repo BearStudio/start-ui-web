@@ -1,7 +1,8 @@
-import { Meta } from '@storybook/tanstack-react';
+import type { Meta } from '@storybook/tanstack-react';
 
 import { Checkbox } from '@/components/ui/checkbox';
 import { CheckboxGroup } from '@/components/ui/checkbox-group';
+
 export default {
   title: 'CheckboxGroup',
   component: CheckboxGroup,
@@ -13,54 +14,46 @@ const astrobears = [
   { value: 'grizzlyrin', label: 'Yuri Grizzlyrin', disabled: true },
 ] as const;
 
-export const Default = () => {
-  return (
-    <CheckboxGroup>
-      {astrobears.map((option) => (
-        <Checkbox key={option.value} value={option.value}>
-          {option.label}
-        </Checkbox>
-      ))}
-    </CheckboxGroup>
-  );
-};
+export const Default = () => (
+  <CheckboxGroup>
+    {astrobears.map((option) => (
+      <Checkbox key={option.value} value={option.value}>
+        {option.label}
+      </Checkbox>
+    ))}
+  </CheckboxGroup>
+);
 
-export const DefaultValue = () => {
-  return (
-    <CheckboxGroup defaultValue={['bearstrong']}>
-      {astrobears.map((option) => (
-        <Checkbox key={option.value} value={option.value}>
-          {option.label}
-        </Checkbox>
-      ))}
-    </CheckboxGroup>
-  );
-};
+export const DefaultValue = () => (
+  <CheckboxGroup defaultValue={['bearstrong']}>
+    {astrobears.map((option) => (
+      <Checkbox key={option.value} value={option.value}>
+        {option.label}
+      </Checkbox>
+    ))}
+  </CheckboxGroup>
+);
 
-export const Disabled = () => {
-  return (
-    <CheckboxGroup disabled>
-      {astrobears.map((option) => (
-        <Checkbox key={option.value} value={option.value}>
-          {option.label}
-        </Checkbox>
-      ))}
-    </CheckboxGroup>
-  );
-};
+export const Disabled = () => (
+  <CheckboxGroup disabled>
+    {astrobears.map((option) => (
+      <Checkbox key={option.value} value={option.value}>
+        {option.label}
+      </Checkbox>
+    ))}
+  </CheckboxGroup>
+);
 
-export const DisabledOption = () => {
-  return (
-    <CheckboxGroup>
-      {astrobears.map((option) => (
-        <Checkbox
-          key={option.value}
-          value={option.value}
-          disabled={option.disabled}
-        >
-          {option.label}
-        </Checkbox>
-      ))}
-    </CheckboxGroup>
-  );
-};
+export const DisabledOption = () => (
+  <CheckboxGroup>
+    {astrobears.map((option) => (
+      <Checkbox
+        key={option.value}
+        value={option.value}
+        disabled={option.disabled}
+      >
+        {option.label}
+      </Checkbox>
+    ))}
+  </CheckboxGroup>
+);

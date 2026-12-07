@@ -14,10 +14,8 @@ import {
 } from '@/components/form';
 
 import { envClient } from '@/env/client';
-import {
-  bookCoverAcceptedFileTypes,
-  FormFieldsBook,
-} from '@/features/book/schema';
+import type { FormFieldsBook } from '@/features/book/schema';
+import { bookCoverAcceptedFileTypes } from '@/features/book/schema';
 import { openDemoModeDrawer } from '@/features/demo/demo-mode-drawer';
 
 export const FormBook = () => {
@@ -77,8 +75,10 @@ export const FormBook = () => {
           onError={() => {
             if (envClient.VITE_IS_DEMO) {
               openDemoModeDrawer();
+
               return;
             }
+
             toast.error(t('book:manager.uploadErrors.failed'));
           }}
         />

@@ -1,4 +1,4 @@
-import { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 
 import { cn } from '@/lib/tailwind/utils';
 
@@ -9,6 +9,7 @@ export const FormFieldHelper = ({
   ...props
 }: ComponentProps<'div'>) => {
   const ctx = useFormField();
+
   return (
     <div
       id={ctx.descriptionId}

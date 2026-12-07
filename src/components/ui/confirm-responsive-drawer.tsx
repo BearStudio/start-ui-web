@@ -1,10 +1,5 @@
-import {
-  cloneElement,
-  ComponentProps,
-  ReactElement,
-  ReactNode,
-  useState,
-} from 'react';
+import type { ComponentProps, ReactElement, ReactNode } from 'react';
+import { cloneElement, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDisclosure } from 'react-use-disclosure';
 
@@ -24,7 +19,7 @@ export const ConfirmResponsiveDrawer = (props: {
   children: ReactElement<{ onClick: () => void }>;
   title?: ReactNode;
   description?: ReactNode;
-  onConfirm: () => unknown | Promise<unknown>;
+  onConfirm: () => void | Promise<void>;
   confirmText?: ReactNode;
   confirmVariant?: ComponentProps<typeof Button>['variant'];
   cancelText?: ReactNode;
@@ -41,12 +36,11 @@ export const ConfirmResponsiveDrawer = (props: {
 
   if (props.enabled === false) {
     // eslint-disable-next-line @eslint-react/no-clone-element
-    const childrenWithOnConfirm = cloneElement(props.children, {
+    return cloneElement(props.children, {
       onClick: () => {
         props.onConfirm();
       },
     });
-    return <>{childrenWithOnConfirm}</>;
   }
 
   // eslint-disable-next-line @eslint-react/no-clone-element
@@ -80,8 +74,10 @@ export const ConfirmResponsiveDrawer = (props: {
 
           if (isOpenChange) {
             open();
+
             return;
           }
+
           handleCancel();
         }}
         disablePointerDismissal={isPending}

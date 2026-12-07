@@ -3,6 +3,12 @@ import { z } from 'zod';
 
 import { PageUsers } from '@/features/user/manager/page-users';
 
+const RouteComponent = () => {
+  const search = Route.useSearch();
+
+  return <PageUsers search={search} />;
+};
+
 export const Route = createFileRoute('/manager/users/')({
   component: RouteComponent,
   validateSearch: z.object({
@@ -12,8 +18,3 @@ export const Route = createFileRoute('/manager/users/')({
     middlewares: [stripSearchParams({ searchTerm: '' })],
   },
 });
-
-function RouteComponent() {
-  const search = Route.useSearch();
-  return <PageUsers search={search} />;
-}

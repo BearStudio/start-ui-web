@@ -7,9 +7,11 @@ import { auth } from '@/server/auth';
 
 export const bookCover = route({
   fileTypes: bookCoverAcceptedFileTypes,
-  maxFileSize: 1024 * 1024 * 100, // 100Mb
+  // 100Mb
+  maxFileSize: 1024 * 1024 * 100,
   onBeforeUpload: async ({ req, file }) => {
     const session = await auth.api.getSession({ headers: req.headers });
+
     if (!session?.user) {
       throw new RejectUpload(
         i18n.t('book:manager.uploadErrors.NOT_AUTHENTICATED')
@@ -32,7 +34,8 @@ export const bookCover = route({
     }
 
     // normalize file extension from detected mimetype (file.type)
-    const fileExtension = file.type.split('/').at(-1) as string;
+    const fileExtension = file.type.split('/').at(-1) ?? '';
+
     return {
       // I think it is a good idea to create a random file id
       // This allow us to invalidate cache (because the id will always be random)

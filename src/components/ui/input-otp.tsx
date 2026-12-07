@@ -1,7 +1,8 @@
-import { cva, VariantProps } from 'class-variance-authority';
+import type { VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { OTPInput, OTPInputContext as OTPInputContextFromLib } from 'input-otp';
 import { MinusIcon } from 'lucide-react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import * as React from 'react';
 
 import { cn } from '@/lib/tailwind/utils';
@@ -30,20 +31,23 @@ const inputOTPVariants = cva(
 
 const useInputOTPContext = () => {
   const ctx = React.use(InputOTPContext);
+
   if (!ctx) {
     throw new Error('Missing <InputOTP /> parent component');
   }
+
   return ctx;
 };
 
-function InputOTP({
+const InputOTP = ({
   className,
   containerClassName,
   size,
   ...props
 }: Omit<React.ComponentProps<typeof OTPInput>, 'size' | 'render'> &
-  VariantProps<typeof inputOTPVariants> & { children: ReactNode }) {
+  VariantProps<typeof inputOTPVariants> & { children: ReactNode }) => {
   const invalid = !!props['aria-invalid'];
+
   const value = React.useMemo(
     () => ({
       size,
@@ -61,7 +65,8 @@ function InputOTP({
           containerClassName
         )}
         className={cn(
-          'text-base!', // Prevent zoom on iOS (no impact on visual render)
+          // Prevent zoom on iOS (no impact on visual render)
+          'text-base!',
           'disabled:cursor-not-allowed',
           className
         )}
@@ -69,26 +74,28 @@ function InputOTP({
       />
     </InputOTPContext>
   );
-}
+};
 
-function InputOTPGroup({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="input-otp-group"
-      className={cn('flex items-center', className)}
-      {...props}
-    />
-  );
-}
+const InputOTPGroup = ({
+  className,
+  ...props
+}: React.ComponentProps<'div'>) => (
+  <div
+    data-slot="input-otp-group"
+    className={cn('flex items-center', className)}
+    {...props}
+  />
+);
 
-function InputOTPSlot({
+const InputOTPSlot = ({
   index,
   className,
   ...props
 }: React.ComponentProps<'div'> & {
   index: number;
-}) {
+}) => {
   const ctx = useInputOTPContext();
+
   const { char, hasFakeCaret, isActive } =
     React.use(OTPInputContextFromLib)?.slots[index] ?? {};
 
@@ -108,14 +115,12 @@ function InputOTPSlot({
       )}
     </div>
   );
-}
+};
 
-function InputOTPSeparator({ ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div data-slot="input-otp-separator" role="separator" {...props}>
-      <MinusIcon />
-    </div>
-  );
-}
+const InputOTPSeparator = ({ ...props }: React.ComponentProps<'div'>) => (
+  <div data-slot="input-otp-separator" role="separator" {...props}>
+    <MinusIcon />
+  </div>
+);
 
 export { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot };

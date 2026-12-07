@@ -3,6 +3,12 @@ import { z } from 'zod';
 
 import PageLoginVerify from '@/features/auth/page-login-verify';
 
+const RouteComponent = () => {
+  const search = Route.useSearch();
+
+  return <PageLoginVerify search={search} />;
+};
+
 export const Route = createFileRoute('/login/verify/')({
   component: RouteComponent,
   validateSearch: z.object({
@@ -11,8 +17,3 @@ export const Route = createFileRoute('/login/verify/')({
     oauthQuery: z.string().optional(),
   }),
 });
-
-function RouteComponent() {
-  const search = Route.useSearch();
-  return <PageLoginVerify search={search} />;
-}

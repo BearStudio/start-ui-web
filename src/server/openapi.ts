@@ -4,8 +4,8 @@ export const scalarUiResponse = ({
 }: {
   title: string;
   schemaUrl: string;
-}) => {
-  return new Response(
+}) =>
+  new Response(
     `
     <!doctype html>
     <html>
@@ -30,4 +30,3 @@ export const scalarUiResponse = ({
       },
     }
   );
-};

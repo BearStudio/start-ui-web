@@ -1,5 +1,6 @@
-import { expect, Page } from '@playwright/test';
-import { CustomFixture } from 'e2e/utils/types';
+import type { Page } from '@playwright/test';
+import { expect } from '@playwright/test';
+import type { CustomFixture } from 'e2e/utils/types';
 
 import { DEFAULT_LANGUAGE_KEY } from '@/lib/i18n/constants';
 
@@ -9,7 +10,7 @@ import {
   AUTH_SIGNUP_ENABLED,
 } from '@/features/auth/config';
 import locales from '@/locales';
-import { FileRouteTypes } from '@/routeTree.gen';
+import type { FileRouteTypes } from '@/routeTree.gen';
 
 interface PageUtils {
   /**
@@ -31,7 +32,11 @@ const MAILDEV_URL =
   process.env.MAILDEV_API_URL ??
   `http://localhost:${process.env.DOCKER_MAILDEV_UI_PORT || 1080}`;
 
-type MaildevEmail = { to: { address: string }[]; date: string; text: string };
+interface MaildevEmail {
+  to: { address: string }[];
+  date: string;
+  text: string;
+}
 
 /**
  * Read the login code from the email the app sent, through the Maildev API.
@@ -43,22 +48,32 @@ const readLoginCode = async (email: string, sentAfter: number) => {
   await expect
     .poll(async () => {
       const response = await fetch(`${MAILDEV_URL}/email`);
-      const emails = (await response.json()) as MaildevEmail[];
+      const emails: MaildevEmail[] = await response.json();
       // Better Auth lowercases the address before sending the code
       const recipient = email.toLowerCase();
+
       const latest = emails.findLast(
         (e) =>
           e.to.some((to) => to.address.toLowerCase() === recipient) &&
           new Date(e.date).getTime() >= sentAfter - 1000
       );
-      code = latest?.text.match(/\b\d{6}\b/)?.[0];
+
+      code = latest?.text.match(/\b\d{6}\b/u)?.[0];
+
       return code;
     })
     .toBeTruthy();
-  return code as string;
+
+  if (!code) {
+    throw new Error(`No login code received for ${email}`);
+  }
+
+  return code;
 };
 
-export type ExtendedPage = { page: PageUtils };
+export interface ExtendedPage {
+  page: PageUtils;
+}
 
 export const pageWithUtils: CustomFixture<Page & PageUtils> = async (
   { page },
@@ -94,12 +109,14 @@ export const pageWithUtils: CustomFixture<Page & PageUtils> = async (
       .click();
 
     await page.waitForURL(`**${routeLoginVerify}**`);
+
     // Demo builds use the mocked code, no need to read the email
     const code =
       input.code ??
       (envClient.VITE_IS_DEMO
         ? AUTH_EMAIL_OTP_MOCKED
         : await readLoginCode(input.email, sentAfter));
+
     await page
       .getByText(locales[DEFAULT_LANGUAGE_KEY].auth.common.otp.label)
       .fill(code);
@@ -115,6 +132,7 @@ export const pageWithUtils: CustomFixture<Page & PageUtils> = async (
         key.startsWith('__reactFiber$')
       )
     );
+
     return response;
   };
 

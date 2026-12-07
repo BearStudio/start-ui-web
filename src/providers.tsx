@@ -19,6 +19,7 @@ export const Providers = (props: {
   forcedTheme?: string;
 }) => {
   const isDemoModeDrawerVisible = useIsDemoModeDrawerVisible();
+
   return (
     <ThemeProvider
       attribute="class"

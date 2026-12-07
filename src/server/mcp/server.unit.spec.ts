@@ -44,12 +44,14 @@ const clients: Client[] = [];
 const connect = async (scopes: string[]) => {
   const [clientTransport, serverTransport] =
     InMemoryTransport.createLinkedPair();
+
   const authInfo: AuthInfo = {
     token: 'token',
     clientId: 'client-1',
     scopes,
     extra: { userId: 'user-1' },
   };
+
   const send = clientTransport.send.bind(clientTransport);
   clientTransport.send = (message, options) =>
     send(message, { ...options, authInfo });
@@ -60,26 +62,29 @@ const connect = async (scopes: string[]) => {
   const client = new Client({ name: 'test', version: '1.0.0' });
   await client.connect(clientTransport);
   clients.push(client);
+
   return client;
 };
 
 const getErrorCode = (result: Awaited<ReturnType<Client['callTool']>>) => {
-  expect(result.isError).toBe(true);
-  const [content] = result.content as Array<{ type: string; text: string }>;
-  return JSON.parse(content!.text).code;
+  expect(result.isError).toBeTruthy();
+  // SAFETY: the MCP server answers tool errors with a single text content
+  const [content] = result.content as { type: string; text: string }[];
+
+  return JSON.parse(content?.text ?? '').code;
 };
 
-afterEach(async () => {
-  await Promise.all(clients.splice(0).map((client) => client.close()));
-});
-
 describe('MCP server', () => {
+  afterEach(async () => {
+    await Promise.all(clients.splice(0).map((client) => client.close()));
+  });
+
   it('should only expose the procedures that opted in with mcp.tool()', async () => {
     const client = await connect([MCP_SCOPES.read]);
 
     const { tools } = await client.listTools();
 
-    expect(tools.map((tool) => tool.name).sort()).toEqual([
+    expect(tools.map((tool) => tool.name).toSorted()).toStrictEqual([
       'book_create',
       'book_deleteById',
       'book_getAll',
@@ -89,9 +94,9 @@ describe('MCP server', () => {
     ]);
     const getAll = tools.find((tool) => tool.name === 'book_getAll');
     expect(getAll?.title).toBe('List books');
-    expect(getAll?.annotations?.readOnlyHint).toBe(true);
+    expect(getAll?.annotations?.readOnlyHint).toBeTruthy();
     const deleteById = tools.find((tool) => tool.name === 'book_deleteById');
-    expect(deleteById?.annotations?.destructiveHint).toBe(true);
+    expect(deleteById?.annotations?.destructiveHint).toBeTruthy();
   });
 
   it('should call the procedure as the token user, without session cookie', async () => {
@@ -106,7 +111,8 @@ describe('MCP server', () => {
     });
 
     expect(result.isError).toBeFalsy();
-    expect(result.structuredContent).toEqual({
+    // The MCP client parses the result into null-prototype objects
+    expect(structuredClone(result.structuredContent)).toStrictEqual({
       items: [
         {
           ...mockGenreFromDb,

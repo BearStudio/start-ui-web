@@ -1,10 +1,12 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { MAIN_NAV_LINKS, NavLinkItem } from '@/layout/app/main-nav-config';
+import type { NavLinkItem } from '@/layout/app/main-nav-config';
+import { MAIN_NAV_LINKS } from '@/layout/app/main-nav-config';
 
 export const MainNavMobile = () => {
   const { t } = useTranslation(['layout']);
+
   return (
     <div className="md:hidden">
       <div className="h-main-nav-bottom" />
@@ -26,6 +28,7 @@ const Item = ({
   ...linkProps
 }: NavLinkItem) => {
   const IconActive = iconActive ?? ItemIcon;
+
   return (
     <Link
       {...linkProps}

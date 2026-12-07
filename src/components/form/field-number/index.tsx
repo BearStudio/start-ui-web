@@ -4,7 +4,7 @@ import { useFormField } from '@/components/form/form-field';
 import { FormFieldContainer } from '@/components/form/form-field-container';
 import { useFormFieldController } from '@/components/form/form-field-controller/context';
 import { FormFieldError } from '@/components/form/form-field-error';
-import { FieldProps } from '@/components/form/types';
+import type { FieldProps } from '@/components/form/types';
 import { NumberInput } from '@/components/ui/number-input';
 
 export const FieldNumber = (
@@ -19,18 +19,24 @@ export const FieldNumber = (
 
   const ctx = useFormField();
   const { field, fieldState } = useFormFieldController();
+
   const formatValue = (
     value: number | undefined | null,
     type: 'to-cents' | 'from-cents'
   ) => {
     if (isNullish(value)) return null;
+
     if (inCents !== true) return value ?? null;
+
     if (type === 'to-cents') return Math.round(value * 100);
+
     if (type === 'from-cents') return value / 100;
+
     return null;
   };
 
   const { onChange, value, ...fieldProps } = field;
+
   return (
     <FormFieldContainer {...containerProps}>
       <NumberInput
@@ -40,9 +46,9 @@ export const FieldNumber = (
         {...rest}
         {...fieldProps}
         value={formatValue(value, 'from-cents')}
-        onValueChange={(value, event) => {
-          onChange(formatValue(value, 'to-cents'));
-          rest.onValueChange?.(value, event);
+        onValueChange={(newValue, event) => {
+          onChange(formatValue(newValue, 'to-cents'));
+          rest.onValueChange?.(newValue, event);
         }}
         onBlur={(e) => {
           field.onBlur();
