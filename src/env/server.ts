@@ -30,6 +30,8 @@ export const envServer = createEnv({
 
     GITHUB_CLIENT_ID: zOptionalWithReplaceMe(),
     GITHUB_CLIENT_SECRET: zOptionalWithReplaceMe(),
+    // Sign in with GitHub through Mockatoo's mock GitHub when no GitHub app is configured (always on in dev)
+    AUTH_GITHUB_MOCKED: z.stringbool().default(false),
 
     EMAIL_SERVER: z.url(),
     EMAIL_FROM: z.string(),
