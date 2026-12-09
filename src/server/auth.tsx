@@ -2,6 +2,7 @@ import { cimd } from '@better-auth/cimd';
 import { fetchClientMetadataResource } from '@better-auth/cimd/node';
 import { expo } from '@better-auth/expo';
 import { mcp } from '@better-auth/mcp';
+import { mockGitHub } from '@mockatoo/connect-better-auth';
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { APIError } from 'better-auth/api';
@@ -24,6 +25,14 @@ import { sendEmail } from '@/server/email';
 import { MCP_SCOPES_LIST } from '@/server/mcp/config';
 import { MCP_RESOURCE } from '@/server/mcp/resource';
 import { getUserLanguage } from '@/server/utils';
+
+const isGitHubConfigured = !!(
+  envServer.GITHUB_CLIENT_ID && envServer.GITHUB_CLIENT_SECRET
+);
+// Without a GitHub app, dev builds and e2e runs (AUTH_GITHUB_MOCKED=true)
+// sign in with GitHub through Mockatoo's mock: https://mockatoo.globalunderdog.com
+const isGitHubMocked =
+  !isGitHubConfigured && (import.meta.env.DEV || envServer.AUTH_GITHUB_MOCKED);
 
 export type Auth = typeof auth;
 export const auth = betterAuth({
@@ -84,7 +93,7 @@ export const auth = betterAuth({
   },
   socialProviders: {
     github: {
-      enabled: !!(envServer.GITHUB_CLIENT_ID && envServer.GITHUB_CLIENT_SECRET),
+      enabled: isGitHubConfigured,
       clientId: envServer.GITHUB_CLIENT_ID!,
       clientSecret: envServer.GITHUB_CLIENT_SECRET!,
       disableImplicitSignUp: !AUTH_SIGNUP_ENABLED,
@@ -92,6 +101,11 @@ export const auth = betterAuth({
   },
 
   plugins: [
+    // Mock GitHub keeps the tuple shape (as const): a plain conditional
+    // array breaks better-auth's plugin type inference downstream.
+    ...(isGitHubMocked
+      ? ([mockGitHub({ disableImplicitSignUp: !AUTH_SIGNUP_ENABLED })] as const)
+      : ([] as const)),
     /**
      * Allows an Expo native app to use auth, can be deleted if not needed.
      * disableOriginOverride: workaround for a crash in onRequest. Learn more at:

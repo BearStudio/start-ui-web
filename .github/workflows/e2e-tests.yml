@@ -69,6 +69,11 @@ jobs:
       S3_SECURE: false
       S3_FORCE_PATH_STYLE: true
       VITE_S3_BUCKET_PUBLIC_URL: http://localhost:7070/default
+      # GitHub login runs against Mockatoo's mock GitHub. The full login test
+      # skips without a free test account (https://app.mockatoo.globalunderdog.com).
+      AUTH_GITHUB_MOCKED: true
+      MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+      MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,6 +100,10 @@ jobs:
 
       - name: Add default data into database
         run: pnpm db:seed
+
+      - name: Note skipped GitHub login test
+        if: env.MOCKATOO_TEST_EMAIL == '' || env.MOCKATOO_TEST_PASSWORD == ''
+        run: echo "::notice::MOCKATOO_TEST_EMAIL and MOCKATOO_TEST_PASSWORD are not set, so the full GitHub login test is skipped."
 
       - name: Run Playwright tests
         run: .github/scripts/budget.sh 60 node_modules/.bin/playwright test --project=${{ matrix.browser }}
