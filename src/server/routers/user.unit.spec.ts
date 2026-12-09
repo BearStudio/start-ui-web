@@ -92,6 +92,20 @@ describe('user router', () => {
       expect(result.nextCursor).toBeUndefined();
     });
 
+    it('should order by name with id as a tie-breaker for stable pagination', async () => {
+      mockDb.user.count.mockResolvedValue(0);
+      mockDb.user.findMany.mockResolvedValue([]);
+
+      await call(userRouter.getAll, { cursor: 'user-2', limit: 2 });
+
+      expect(mockDb.user.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          cursor: { id: 'user-2' },
+          orderBy: [{ name: 'asc' }, { id: 'asc' }],
+        })
+      );
+    });
+
     it('should throw UNAUTHORIZED when user is not authenticated', async () => {
       mockGetSession.mockResolvedValue(null);
 
@@ -488,6 +502,24 @@ describe('user router', () => {
       expect(result.items).toHaveLength(3);
       expect(result.nextCursor).toBe('session-4');
       expect(result.total).toBe(10);
+    });
+
+    it('should order by createdAt with id as a tie-breaker for stable pagination', async () => {
+      mockDb.session.count.mockResolvedValue(0);
+      mockDb.session.findMany.mockResolvedValue([]);
+
+      await call(userRouter.getUserSessions, {
+        userId: 'target-user-1',
+        cursor: 'session-2',
+        limit: 2,
+      });
+
+      expect(mockDb.session.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          cursor: { id: 'session-2' },
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        })
+      );
     });
 
     it('should throw UNAUTHORIZED when user is not authenticated', async () => {

@@ -75,6 +75,20 @@ describe('book router', () => {
       expect(result.nextCursor).toBeUndefined();
     });
 
+    it('should order by title with id as a tie-breaker for stable pagination', async () => {
+      mockDb.book.count.mockResolvedValue(0);
+      mockDb.book.findMany.mockResolvedValue([]);
+
+      await call(bookRouter.getAll, { cursor: 'book-2', limit: 2 });
+
+      expect(mockDb.book.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          cursor: { id: 'book-2' },
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
+        })
+      );
+    });
+
     it('should throw UNAUTHORIZED when user is not authenticated', async () => {
       mockGetSession.mockResolvedValue(null);
 

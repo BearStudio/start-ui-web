@@ -70,9 +70,8 @@ export default {
           // Get an extra item at the end which we'll use as next cursor
           take: input.limit + 1,
           cursor: input.cursor ? { id: input.cursor } : undefined,
-          orderBy: {
-            title: 'asc',
-          },
+          // `title` is not unique, so `id` breaks ties to keep cursor pagination stable
+          orderBy: [{ title: 'asc' }, { id: 'asc' }],
           where,
           include: { genre: true },
         }),

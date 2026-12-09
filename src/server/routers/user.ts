@@ -66,9 +66,8 @@ export default {
           // Get an extra item at the end which we'll use as next cursor
           take: input.limit + 1,
           cursor: input.cursor ? { id: input.cursor } : undefined,
-          orderBy: {
-            name: 'asc',
-          },
+          // `name` is not unique, so `id` breaks ties to keep cursor pagination stable
+          orderBy: [{ name: 'asc' }, { id: 'asc' }],
           where,
         }),
       ]);
@@ -277,9 +276,8 @@ export default {
           // Get an extra item at the end which we'll use as next cursor
           take: input.limit + 1,
           cursor: input.cursor ? { id: input.cursor } : undefined,
-          orderBy: {
-            createdAt: 'desc',
-          },
+          // `createdAt` is not unique, so `id` breaks ties to keep cursor pagination stable
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
           where,
         }),
       ]);
