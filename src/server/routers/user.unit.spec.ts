@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { Prisma } from '@/server/db/generated/client';
 import {
+  collectAllPages,
+  fakeCursorFindMany,
   mockDb,
   mockGetSession,
   mockSession,
@@ -92,18 +94,30 @@ describe('user router', () => {
       expect(result.nextCursor).toBeUndefined();
     });
 
-    it('should order by name with id as a tie-breaker for stable pagination', async () => {
-      mockDb.user.count.mockResolvedValue(0);
-      mockDb.user.findMany.mockResolvedValue([]);
-
-      await call(userRouter.getAll, { cursor: 'user-2', limit: 2 });
-
-      expect(mockDb.user.findMany).toHaveBeenCalledWith(
-        expect.objectContaining({
-          cursor: { id: 'user-2' },
-          orderBy: [{ name: 'asc' }, { id: 'asc' }],
+    it('should return every user exactly once when paging through shared names', async () => {
+      const usersFromDb = ['Alex', 'Sam', 'Alex', 'Sam', 'Alex', 'Sam'].map(
+        (name, i) => ({
+          ...mockUserFromDb,
+          id: `user-${i + 1}`,
+          name,
+          email: `user-${i + 1}@example.com`,
         })
       );
+      mockDb.user.count.mockResolvedValue(usersFromDb.length);
+      mockDb.user.findMany.mockImplementation(fakeCursorFindMany(usersFromDb));
+
+      const users = await collectAllPages((cursor) =>
+        call(userRouter.getAll, { cursor, limit: 2 })
+      );
+
+      expect(users.map((user) => user.id)).toEqual([
+        'user-1',
+        'user-3',
+        'user-5',
+        'user-2',
+        'user-4',
+        'user-6',
+      ]);
     });
 
     it('should throw UNAUTHORIZED when user is not authenticated', async () => {
@@ -504,22 +518,37 @@ describe('user router', () => {
       expect(result.total).toBe(10);
     });
 
-    it('should order by createdAt with id as a tie-breaker for stable pagination', async () => {
-      mockDb.session.count.mockResolvedValue(0);
-      mockDb.session.findMany.mockResolvedValue([]);
-
-      await call(userRouter.getUserSessions, {
-        userId: 'target-user-1',
-        cursor: 'session-2',
-        limit: 2,
-      });
-
-      expect(mockDb.session.findMany).toHaveBeenCalledWith(
-        expect.objectContaining({
-          cursor: { id: 'session-2' },
-          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    it('should return every session exactly once when createdAt values tie', async () => {
+      const earlier = new Date(now.getTime() - 60_000);
+      const sessionsFromDb = [now, earlier, now, earlier, now, earlier].map(
+        (createdAt, i) => ({
+          ...mockSessionFromDb,
+          id: `session-${i + 1}`,
+          token: `session-token-${i + 1}`,
+          createdAt,
         })
       );
+      mockDb.session.count.mockResolvedValue(sessionsFromDb.length);
+      mockDb.session.findMany.mockImplementation(
+        fakeCursorFindMany(sessionsFromDb)
+      );
+
+      const sessions = await collectAllPages((cursor) =>
+        call(userRouter.getUserSessions, {
+          userId: 'target-user-1',
+          cursor,
+          limit: 2,
+        })
+      );
+
+      expect(sessions.map((session) => session.id)).toEqual([
+        'session-5',
+        'session-3',
+        'session-1',
+        'session-6',
+        'session-4',
+        'session-2',
+      ]);
     });
 
     it('should throw UNAUTHORIZED when user is not authenticated', async () => {
