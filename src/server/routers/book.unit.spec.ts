@@ -6,6 +6,8 @@ import { Book } from '@/features/book/schema';
 import { Book as BookFromDb, Prisma } from '@/server/db/generated/client';
 import bookRouter from '@/server/routers/book';
 import {
+  collectAllPages,
+  fakeCursorFindMany,
   mockDb,
   mockGetSession,
   mockUser,
@@ -73,6 +75,33 @@ describe('book router', () => {
       const result = await call(bookRouter.getAll, { limit: 5 });
 
       expect(result.nextCursor).toBeUndefined();
+    });
+
+    it('should return every book exactly once when paging through shared titles', async () => {
+      // Two titles, three authors each: the title alone does not order them.
+      const booksFromDb = ['Dune', 'Emma', 'Dune', 'Emma', 'Dune', 'Emma'].map(
+        (title, i) => ({
+          ...mockBookFromDb,
+          id: `book-${i + 1}`,
+          title,
+          author: `Author ${i + 1}`,
+        })
+      );
+      mockDb.book.count.mockResolvedValue(booksFromDb.length);
+      mockDb.book.findMany.mockImplementation(fakeCursorFindMany(booksFromDb));
+
+      const books = await collectAllPages((cursor) =>
+        call(bookRouter.getAll, { cursor, limit: 2 })
+      );
+
+      expect(books.map((book) => book.id)).toEqual([
+        'book-1',
+        'book-3',
+        'book-5',
+        'book-2',
+        'book-4',
+        'book-6',
+      ]);
     });
 
     it('should throw UNAUTHORIZED when user is not authenticated', async () => {
