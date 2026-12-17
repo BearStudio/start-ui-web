@@ -465,11 +465,23 @@ describe('user router', () => {
         userId: 'target-user-1',
       });
 
+      const { token: _token, ...sessionWithoutToken } = mockSessionFromDb;
       expect(result).toEqual({
-        items: [mockSessionFromDb],
+        items: [sessionWithoutToken],
         nextCursor: undefined,
         total: 1,
       });
+    });
+
+    it('should not expose the session token', async () => {
+      mockDb.session.count.mockResolvedValue(1);
+      mockDb.session.findMany.mockResolvedValue([mockSessionFromDb]);
+
+      const result = await call(userRouter.getUserSessions, {
+        userId: 'target-user-1',
+      });
+
+      expect(result.items[0]).not.toHaveProperty('token');
     });
 
     it('should return nextCursor when there are more items than limit', async () => {
@@ -596,26 +608,52 @@ describe('user router', () => {
 
   describe('revokeUserSession', () => {
     it('should revoke a specific session', async () => {
+      mockDb.session.findUnique.mockResolvedValue({ token: 'other-token' });
       mockRevokeUserSession.mockResolvedValue({ success: true });
 
       await expect(
         call(userRouter.revokeUserSession, {
           id: 'target-user-1',
-          sessionToken: 'other-token',
+          sessionId: 'other-session',
         })
       ).resolves.toBeUndefined();
+
+      expect(mockRevokeUserSession).toHaveBeenCalledWith({
+        headers: expect.any(Headers),
+        body: { sessionToken: 'other-token' },
+      });
+    });
+
+    it('should throw NOT_FOUND when the session does not belong to the user', async () => {
+      mockRevokeUserSession.mockClear();
+      mockDb.session.findUnique.mockResolvedValue(null);
+
+      await expect(
+        call(userRouter.revokeUserSession, {
+          id: 'target-user-1',
+          sessionId: 'session-of-another-user',
+        })
+      ).rejects.toMatchObject({
+        code: 'NOT_FOUND',
+      });
+
+      expect(mockDb.session.findUnique).toHaveBeenCalledWith({
+        where: { id: 'session-of-another-user', userId: 'target-user-1' },
+        select: { token: true },
+      });
+      expect(mockRevokeUserSession).not.toHaveBeenCalled();
     });
 
     it('should prevent revoking own current session', async () => {
       mockGetSession.mockResolvedValue({
         user: mockUser,
-        session: { ...mockSession, token: 'my-token' },
+        session: { ...mockSession, id: 'my-session' },
       });
 
       await expect(
         call(userRouter.revokeUserSession, {
           id: mockUser.id,
-          sessionToken: 'my-token',
+          sessionId: 'my-session',
         })
       ).rejects.toMatchObject({
         code: 'BAD_REQUEST',
@@ -623,12 +661,13 @@ describe('user router', () => {
     });
 
     it('should throw INTERNAL_SERVER_ERROR when revoke fails', async () => {
+      mockDb.session.findUnique.mockResolvedValue({ token: 'other-token' });
       mockRevokeUserSession.mockResolvedValue({ success: false });
 
       await expect(
         call(userRouter.revokeUserSession, {
           id: 'target-user-1',
-          sessionToken: 'other-token',
+          sessionId: 'other-session',
         })
       ).rejects.toMatchObject({
         code: 'INTERNAL_SERVER_ERROR',
@@ -641,7 +680,7 @@ describe('user router', () => {
       await expect(
         call(userRouter.revokeUserSession, {
           id: 'target-user-1',
-          sessionToken: 'other-token',
+          sessionId: 'other-session',
         })
       ).rejects.toMatchObject({
         code: 'UNAUTHORIZED',
@@ -649,11 +688,12 @@ describe('user router', () => {
     });
 
     it('should require session revoke permission', async () => {
+      mockDb.session.findUnique.mockResolvedValue({ token: 'other-token' });
       mockRevokeUserSession.mockResolvedValue({ success: true });
 
       await call(userRouter.revokeUserSession, {
         id: 'target-user-1',
-        sessionToken: 'other-token',
+        sessionId: 'other-session',
       });
 
       expect(mockUserHasPermission).toHaveBeenCalledWith({
@@ -674,7 +714,7 @@ describe('user router', () => {
       await expect(
         call(userRouter.revokeUserSession, {
           id: 'target-user-1',
-          sessionToken: 'other-token',
+          sessionId: 'other-session',
         })
       ).rejects.toMatchObject({
         code: 'FORBIDDEN',

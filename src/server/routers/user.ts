@@ -347,19 +347,19 @@ export default {
     .meta(
       openapi({
         method: 'POST',
-        path: '/users/{id}/sessions/{sessionToken}/revoke',
+        path: '/users/{id}/sessions/{sessionId}/revoke',
         tags,
       })
     )
     .input(
       z.object({
         id: z.string(),
-        sessionToken: z.string(),
+        sessionId: z.string(),
       })
     )
     .output(z.void())
     .handler(async ({ context, input }) => {
-      if (context.session?.token === input.sessionToken) {
+      if (context.session?.id === input.sessionId) {
         context.logger.warn(
           'Prevent to revoke the current connected user session'
         );
@@ -368,10 +368,22 @@ export default {
         });
       }
 
+      // Session tokens are secrets: clients only know the session id
+      context.logger.info('Getting user session');
+      const session = await context.db.session.findUnique({
+        where: { id: input.sessionId, userId: input.id },
+        select: { token: true },
+      });
+
+      if (!session) {
+        context.logger.warn('Unable to find session with the provided input');
+        throw new ORPCError('NOT_FOUND');
+      }
+
       context.logger.info('Revoke user session');
       const response = await auth.api.revokeUserSession({
         body: {
-          sessionToken: input.sessionToken,
+          sessionToken: session.token,
         },
         headers: getRequestHeaders(),
       });
