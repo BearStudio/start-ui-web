@@ -26,10 +26,10 @@ import { MCP_RESOURCE } from '@/server/mcp/resource';
 import { getUserLanguage } from '@/server/utils';
 
 /**
- * Scopes of the OAuth authorization server: advertised in its metadata
- * (`scopes_supported`) and granted to the clients that register. One list
- * for both: a client asking for an advertised scope it was not granted is
- * refused (invalid_scope).
+ * Scopes advertised in the OAuth authorization server metadata
+ * (`scopes_supported`) and granted by default to the clients that register.
+ * One list for both: a client asking for an advertised scope it was not
+ * granted is refused (invalid_scope).
  */
 const OAUTH_SCOPES = ['openid', 'offline_access', ...MCP_SCOPES_LIST];
 
@@ -160,7 +160,10 @@ export const auth = betterAuth({
       loginPage: '/login',
       consentPage: '/oauth/consent',
       resource: MCP_RESOURCE,
-      scopes: OAUTH_SCOPES,
+      // `profile` and `email` are not advertised, but stay valid for a client
+      // whose metadata document declares them
+      scopes: [...OAUTH_SCOPES, 'profile', 'email'],
+      advertisedMetadata: { scopes_supported: OAUTH_SCOPES },
       // Required with Prisma on PostgreSQL: declare the MCP resource scopes.
       // offline_access is needed for refresh tokens to be rotated
       resources: [
