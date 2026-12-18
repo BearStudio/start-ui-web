@@ -54,9 +54,12 @@ test.describe('OAuth discovery for MCP clients', () => {
     expect(metadata.issuer).toBe(resource.authorization_servers[0]);
     expect(metadata.client_id_metadata_document_supported).toBe(true);
     expect(metadata.code_challenge_methods_supported).toEqual(['S256']);
-    expect(metadata.scopes_supported).toEqual(
-      expect.arrayContaining(['mcp:read', 'mcp:write'])
-    );
+    expect(metadata.scopes_supported).toEqual([
+      'openid',
+      'offline_access',
+      'mcp:read',
+      'mcp:write',
+    ]);
   });
 
   test('Session JWT endpoint is disabled', async ({ request }) => {
